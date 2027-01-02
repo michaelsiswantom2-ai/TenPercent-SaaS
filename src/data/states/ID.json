@@ -1,0 +1,74 @@
+{
+  "code": "ID",
+  "name": "Idaho",
+  "private": {
+    "capPercent": null,
+    "capNote": "A 5% cap applies between owner and original contractor (bond-refusal and small owner-occupied homes excepted). No cap confirmed for GC-to-sub retainage.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Owner releases to the GC within 35 days after final completion. No sub release period confirmed.",
+    "interestAnnualPercent": null,
+    "interestNote": "No interest rule found.",
+    "citations": [
+      "Idaho Code § 29-115"
+    ]
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "No public retainage cap confirmed.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No sub release period confirmed.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": []
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File with the county recorder within 90 days after completing work or furnishing; serve the owner a copy within 5 business days. Suit within 6 months.",
+    "citations": [
+      "Idaho Code § 45-507"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No bond claim notice needed if you contracted directly with the prime; otherwise 90 days from last furnishing. Suit: after 90 days and within 1 year of last furnishing.",
+    "citations": [
+      "Idaho Code § 54-1927"
+    ]
+  },
+  "preliminaryNotice": "No preliminary notice required for private commercial work.",
+  "sources": [
+    {
+      "url": "https://codes.findlaw.com/id/title-29-contracts/id-st-sect-29-115/",
+      "title": "Idaho Code § 29-115",
+      "supports": "private 5% cap and release"
+    },
+    {
+      "url": "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/S1006.pdf",
+      "title": "S1006 (2025)",
+      "supports": "2025 amendment: forum rule only"
+    },
+    {
+      "url": "https://legislature.idaho.gov/statutesrules/idstat/Title45/T45CH5/SECT45-507/",
+      "title": "Idaho Code § 45-507",
+      "supports": "lien deadline"
+    },
+    {
+      "url": "https://ncscredit.com/education-center/blog/idaho-lien-bond-claim-rights",
+      "title": "NCS Credit (2019)",
+      "supports": "bond notice, no preliminary notice"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Does § 29-115's 5% cap flow down to subcontracts?",
+    "Public works retainage rules were not researched to a source.",
+    "The bond claim source is from 2019."
+  ],
+  "asOf": "2027-01-02"
+}

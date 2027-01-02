@@ -1,0 +1,65 @@
+{
+  "code": "IN",
+  "name": "Indiana",
+  "private": {
+    "capPercent": null,
+    "capNote": "No private retainage cap confirmed.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No private release period confirmed.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "Public jobs over $200,000 (not most road work): 6-10% until 50% complete then none, or 3-5% until substantial completion.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Contractor is paid within 61 days after substantial completion; no fixed sub release period found.",
+    "interestAnnualPercent": null,
+    "interestNote": "The public board need not pay interest on retainage.",
+    "citations": [
+      "Ind. Code § 36-1-12-14"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Commercial: record a notice of intention to hold lien with the county recorder within 90 days of last work. Suit within 1 year of filing. Shorter residential periods differ.",
+    "citations": [
+      "Ind. Code § 32-28-3-3"
+    ]
+  },
+  "bondClaim": {
+    "days": 60,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File the claim with the public body and give the contractor a copy within 60 days of last work. Wait 30 days to sue; suit no later than 60 days after final completion and acceptance.",
+    "citations": [
+      "Ind. Code § 36-1-12-12",
+      "Ind. Code § 5-16-5-1"
+    ]
+  },
+  "preliminaryNotice": "No early-job preliminary notice confirmed for commercial work.",
+  "sources": [
+    {
+      "url": "https://levelset.com/retainage/indiana-retainage-faqs/",
+      "title": "Levelset: Indiana retainage",
+      "supports": "public retainage"
+    },
+    {
+      "url": "https://www.alfainternational.com/wp-content/uploads/2026-ALFA-Construction-Compendium-Indiana.pdf",
+      "title": "ALFA 2026 Indiana compendium",
+      "supports": "lien and bond claim deadlines"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Public bond suit deadline (60 days after final acceptance) is very short; watch for acceptance.",
+    "Does IC 32-28-3.5 or another statute govern private retainage?",
+    "Which bond statute applies to this public owner?"
+  ],
+  "asOf": "2027-01-02"
+}

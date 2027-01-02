@@ -1,0 +1,91 @@
+{
+  "code": "CT",
+  "name": "Connecticut",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% cap on private contracts over $25,000 (excludes residential of 4 units or fewer and HUD projects).",
+    "releaseDays": 25,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "GC pays subs within 25 days after receiving owner payment covering their work. Owner releases retainage within 30 days after final completion certificate.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month; you must send the claim by registered or certified mail, and interest starts 10 days after receipt.",
+    "citations": [
+      "Conn. Gen. Stat. § 42-158k",
+      "Conn. Gen. Stat. § 42-158j"
+    ]
+  },
+  "public": {
+    "capPercent": 7.5,
+    "capNote": "State agency jobs: 7.5%, dropping to 5% at 50% complete. DOT: 2.5%. Municipal: 5%.",
+    "releaseDays": 30,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor pays subs within 30 days after receiving payment from the state or town.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": [
+      "Conn. Gen. Stat. § 49-41b",
+      "Conn. Gen. Stat. § 49-41a"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Lodge the sworn lien certificate with the town clerk within 90 days after ceasing work; serve a copy on the owner within 30 days after lodging.",
+    "citations": [
+      "Conn. Gen. Stat. § 49-34"
+    ]
+  },
+  "lienNotice": {
+    "days": 90,
+    "daysBeforeLien": null,
+    "note": "Give written notice of intent to claim a lien to the owner and original contractor within 90 days after you stop work. Without it the lien fails.",
+    "citations": [
+      "Conn. Gen. Stat. § 49-35"
+    ]
+  },
+  "bondClaim": {
+    "days": 180,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Serve notice of claim on the surety and a copy on the prime within 180 days of last work (for retainage, 180 days from its payment date). You must first be unpaid 60 days. Suit within 1 year.",
+    "citations": [
+      "Conn. Gen. Stat. § 49-42"
+    ]
+  },
+  "preliminaryNotice": "No early-job notice found; the 90-day notice of intent after ceasing work is required for subs.",
+  "sources": [
+    {
+      "url": "https://cga.ct.gov/2025/pub/chap_742b.htm",
+      "title": "Conn. Gen. Stat. ch. 742b",
+      "supports": "private cap, payment timing, interest"
+    },
+    {
+      "url": "https://law.justia.com/codes/connecticut/title-49/chapter-847/section-49-41b/",
+      "title": "Conn. Gen. Stat. § 49-41b",
+      "supports": "public caps"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/connecticut-retainage-faqs/",
+      "title": "Levelset: Connecticut retainage",
+      "supports": "public sub release timing"
+    },
+    {
+      "url": "https://cga.ct.gov/2025/pub/chap_847.htm",
+      "title": "Conn. Gen. Stat. ch. 847",
+      "supports": "lien deadline, notice of intent"
+    },
+    {
+      "url": "https://codes.findlaw.com/ct/title-49-mortgages-and-liens/ct-gen-st-sect-49-42/",
+      "title": "Conn. Gen. Stat. § 49-42",
+      "supports": "bond claim deadlines"
+    }
+  ],
+  "confidence": "high",
+  "openQuestions": [
+    "Which kind of public owner is it? The cap differs.",
+    "Was the notice of intent served on both owner and original contractor within 90 days?",
+    "Confirm interest on late public-work payments to subs."
+  ],
+  "asOf": "2027-01-02"
+}

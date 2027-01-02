@@ -10,7 +10,7 @@
     "interestAnnualPercent": 12,
     "interestNote": "1% per month on late payment and on over-withheld retainage.",
     "citations": [
-      "Ala. Code \u00a7 8-29-3"
+      "Ala. Code § 8-29-3"
     ]
   },
   "public": {
@@ -18,11 +18,11 @@
     "capNote": "Public owner may keep no more than 5%, and nothing further after 50% completion.",
     "releaseDays": null,
     "releaseTrigger": null,
-    "releaseNote": "Held until final completion and acceptance; final payment to the prime is due 35 days after closeout items. No sub-specific period stated in \u00a7 39-2-12.",
+    "releaseNote": "Held until final completion and acceptance; final payment to the prime is due 35 days after closeout items. No sub-specific period stated in § 39-2-12.",
     "interestAnnualPercent": null,
-    "interestNote": "Prime contractor gets interest at the tax underpayment rate (not a fixed rate). No sub rate found in \u00a7 39-2-12.",
+    "interestNote": "Prime contractor gets interest at the tax underpayment rate (not a fixed rate). No sub rate found in § 39-2-12.",
     "citations": [
-      "Ala. Code \u00a7 39-2-12"
+      "Ala. Code § 39-2-12"
     ]
   },
   "lien": {
@@ -31,8 +31,16 @@
     "trigger": "sub_last_furnishing",
     "note": "Record verified statement in probate court within 4 months of last work. (6 months is for original contractors only.) Suit is due within 6 months after the debt matures.",
     "citations": [
-      "Ala. Code \u00a7 35-11-215",
-      "Ala. Code \u00a7 35-11-218"
+      "Ala. Code § 35-11-215",
+      "Ala. Code § 35-11-218"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": null,
+    "note": "A subcontractor must give the owner written notice of intent to claim a lien before recording it. No fixed number of days was found; send it as early as possible.",
+    "citations": [
+      "Ala. Code § 35-11-218"
     ]
   },
   "bondClaim": {
@@ -41,14 +49,14 @@
     "trigger": "other",
     "note": "No fixed notice deadline found. Give written notice to the surety; suit cannot start until 45 days later and must be filed within 1 year of the contract's final settlement.",
     "citations": [
-      "Ala. Code \u00a7 39-1-1"
+      "Ala. Code § 39-1-1"
     ]
   },
-  "preliminaryNotice": "A subcontractor must give the owner written notice of intent to claim a lien before recording it (Ala. Code \u00a7 35-11-218). Send it early; the owner's liability may be limited to what is still unpaid when notice arrives.",
+  "preliminaryNotice": "A subcontractor must give the owner written notice of intent to claim a lien before recording it (Ala. Code § 35-11-218). Send it early; the owner's liability may be limited to what is still unpaid when notice arrives.",
   "sources": [
     {
       "url": "https://law.justia.com/codes/alabama/title-8/chapter-29/section-8-29-3/",
-      "title": "Ala. Code \u00a7 8-29-3",
+      "title": "Ala. Code § 8-29-3",
       "supports": "private cap, release, interest"
     },
     {
@@ -58,12 +66,12 @@
     },
     {
       "url": "https://law.justia.com/codes/alabama/title-39/chapter-2/section-39-2-12",
-      "title": "Ala. Code \u00a7 39-2-12",
+      "title": "Ala. Code § 39-2-12",
       "supports": "public cap, release, interest"
     },
     {
       "url": "https://law.justia.com/codes/alabama/2022/title-35/chapter-11/article-5/division-8/section-35-11-215/",
-      "title": "Ala. Code \u00a7 35-11-215",
+      "title": "Ala. Code § 35-11-215",
       "supports": "4-month lien deadline"
     },
     {
@@ -73,14 +81,14 @@
     },
     {
       "url": "https://law.justia.com/codes/alabama/title-39/chapter-1/section-39-1-1",
-      "title": "Ala. Code \u00a7 39-1-1",
+      "title": "Ala. Code § 39-1-1",
       "supports": "bond notice and suit deadline"
     }
   ],
   "confidence": "medium",
   "openQuestions": [
-    "Statute text was read through summarized copies; confirm current wording and any 2025-2026 amendments to \u00a7 8-29-3.",
-    "Does the 7-day pass-through in \u00a7 8-29-3 reach subs on public projects, and can the subcontract change it?",
+    "Statute text was read through summarized copies; confirm current wording and any 2025-2026 amendments to § 8-29-3.",
+    "Does the 7-day pass-through in § 8-29-3 reach subs on public projects, and can the subcontract change it?",
     "When did 'final settlement' occur? It starts the 1-year bond suit period."
   ],
   "asOf": "2027-01-02"

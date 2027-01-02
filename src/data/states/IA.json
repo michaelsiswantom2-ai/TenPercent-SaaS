@@ -1,0 +1,81 @@
+{
+  "code": "IA",
+  "name": "Iowa",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap on private retainage found.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory release period for private work; the contract controls.",
+    "interestAnnualPercent": null,
+    "interestNote": "No private retainage interest rule found.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": 3,
+    "capNote": "3% maximum since July 1, 2025 (was 5%); the GC may withhold from a sub the lesser of 3% or the subcontract figure.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Pay subs within 7 days after the GC is paid. Retainage is held until 30 days after completion and final acceptance, longer if claims are on file.",
+    "interestAnnualPercent": null,
+    "interestNote": "Variable statutory rate; not a fixed percentage.",
+    "citations": [
+      "Iowa Code § 573.12",
+      "Iowa Code § 573.14"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Post the lien to the state mechanics' notice and lien registry within 90 days for full rights. It can be filed later (up to 2 years and 90 days) with written notice to the owner, with reduced protection.",
+    "citations": [
+      "Iowa Code § 572.9",
+      "Iowa Code § 572.10"
+    ]
+  },
+  "bondClaim": {
+    "days": 30,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "File the claim with the public body before 30 days after completion and final acceptance. A later claim works only if funds remain unpaid and no suit is pending.",
+    "citations": [
+      "Iowa Code § 573.10"
+    ]
+  },
+  "preliminaryNotice": "No general early notice confirmed for commercial work; residential jobs have separate registry notice rules.",
+  "sources": [
+    {
+      "url": "https://www.legis.iowa.gov/docs/code/2026/573.pdf",
+      "title": "Iowa Code ch. 573 (2026)",
+      "supports": "public retainage, sub payment, claim deadline"
+    },
+    {
+      "url": "https://www.fredlaw.com/the-construction-counselor/iowa-lowers-retainage-on-public-construction-projects-from-5-to-3-effective-july-1-2025",
+      "title": "Fredrikson: Iowa 3% retainage",
+      "supports": "2025 change"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/iowa-retainage-faqs/",
+      "title": "Levelset: Iowa retainage",
+      "supports": "no private rule"
+    },
+    {
+      "url": "https://www.legis.iowa.gov/docs/code/2024/572.9.pdf",
+      "title": "Iowa Code § 572.9",
+      "supports": "lien posting period"
+    },
+    {
+      "url": "https://www.legis.iowa.gov/docs/code/2026/572.10.pdf",
+      "title": "Iowa Code § 572.10",
+      "supports": "filing after 90 days"
+    }
+  ],
+  "confidence": "high",
+  "openQuestions": [
+    "Was the public contract let before July 1, 2025 (5% may apply)?",
+    "What does § 572.11 limit for liens posted after 90 days?",
+    "Has the public body finally accepted the work?"
+  ],
+  "asOf": "2027-01-02"
+}

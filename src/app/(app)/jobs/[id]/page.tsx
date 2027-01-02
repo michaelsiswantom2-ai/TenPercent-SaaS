@@ -297,6 +297,12 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                     <dd className="small">We don&apos;t have a date for this in {rule?.name}. {timing.claimNote}</dd>
                   )}
                 </div>
+                {rule && rule.sources.length > 0 && (
+                  <div>
+                    <dt>Notices to have sent early</dt>
+                    <dd className="small">{rule.preliminaryNotice}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>Retainage due</dt>
                   <dd><span className={s.big}>{formatDate(timing.release.on)}</span><br /><span className="small">{timing.release.explain}</span></dd>

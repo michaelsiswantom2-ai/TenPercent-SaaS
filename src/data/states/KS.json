@@ -1,0 +1,70 @@
+{
+  "code": "KS",
+  "name": "Kansas",
+  "private": {
+    "capPercent": 10,
+    "capNote": "5% unless the owner or contractor determines a higher rate is needed; never more than 10%.",
+    "releaseDays": 30,
+    "releaseTrigger": "substantial_completion",
+    "releaseNote": "Released within 30 days after substantial completion as part of the regular payment cycle (held longer only for parties still working). The GC passes your share on in its next payment cycle.",
+    "interestAnnualPercent": 18,
+    "interestNote": "18% a year on retainage not paid when due.",
+    "citations": [
+      "Kan. Stat. § 16-1804"
+    ]
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "Never more than 10% of the contract or subcontract value.",
+    "releaseDays": 30,
+    "releaseTrigger": "substantial_completion",
+    "releaseNote": "Released within 30 days after substantial completion as part of the regular payment cycle (held longer only for parties still working). The GC passes your share on in its next payment cycle.",
+    "interestAnnualPercent": 18,
+    "interestNote": "18% a year on retainage not paid when due.",
+    "citations": [
+      "Kan. Stat. § 16-1904"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": 3,
+    "trigger": "sub_last_furnishing",
+    "note": "File the lien statement within 3 months of your last work (original contractors get 4) and serve it on the owner.",
+    "citations": [
+      "Kan. Stat. § 60-1103"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No bond claim notice deadline found. Suit on a public works bond must be started within 6 months after project completion.",
+    "citations": [
+      "Kan. Stat. § 60-1111"
+    ]
+  },
+  "preliminaryNotice": "Some projects require a warning statement to the owner (K.S.A. § 60-1103a) and new residential property has a notice-of-intent rule (§ 60-1103b); no general early notice found for commercial work.",
+  "sources": [
+    {
+      "url": "https://codes.findlaw.com/ks/chapter-16-contracts-and-promises/ks-st-sect-16-1804/",
+      "title": "K.S.A. § 16-1804",
+      "supports": "private cap, release, interest"
+    },
+    {
+      "url": "https://codes.findlaw.com/ks/chapter-16-contracts-and-promises/ks-st-sect-16-1904/",
+      "title": "K.S.A. § 16-1904",
+      "supports": "public cap, release, interest"
+    },
+    {
+      "url": "https://www.alfainternational.com/wp-content/uploads/2026-ALFA-Construction-Compendium-Kansas.pdf",
+      "title": "ALFA 2026 Kansas compendium",
+      "supports": "lien deadline, bond suit deadline, notices"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Bond suit period is 6 months from project completion: short and easy to miss.",
+    "Statute text was read via FindLaw copies dated 2025; check for later amendments."
+  ],
+  "asOf": "2027-01-02"
+}
