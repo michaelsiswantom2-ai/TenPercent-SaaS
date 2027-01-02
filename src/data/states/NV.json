@@ -1,0 +1,78 @@
+{
+  "code": "NV",
+  "name": "Nevada",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% of each progress payment.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Owner releases retainage within 30 days after occupancy or availability for use; the prime pays subs within 10 days of receiving it.",
+    "interestAnnualPercent": null,
+    "interestNote": "Rate not confirmed.",
+    "citations": [
+      "NRS 624.609",
+      "NRS 624.624"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "5% until 50% complete; then may stop if progress is satisfactory, or drop to 2.5%. Subs cannot be held more than the prime.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Public owner pays final retainage within 30 days of occupancy, use or notice of completion. Sub pass-through day count not confirmed.",
+    "interestAnnualPercent": null,
+    "interestNote": "Public owner pays interest on retainage at a bank-quoted rate, passed to subs within 10 days of receipt; no fixed rate.",
+    "citations": [
+      "NRS 338.515",
+      "NRS 338.555"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "90 days after the latest of project completion, last delivery or last work. Cut to 40 days if the owner records and serves a notice of completion. Then serve the lien within 30 days.",
+    "citations": [
+      "NRS 108.226",
+      "NRS 108.227"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub hired directly by the prime needs no notice. Lower tiers give notice within 30 days of first and 90 days of last work. Check the bond suit deadline.",
+    "citations": [
+      "NRS 339.035"
+    ]
+  },
+  "preliminaryNotice": "Private work: a Notice of Right to Lien to the owner is required unless you contract with the owner. It covers only work from 31 days before it onward, so send it at the start. Residential jobs also need a 15-day notice.",
+  "sources": [
+    {
+      "url": "https://www.levelset.com/retainage/nevada-retainage-faqs/",
+      "title": "Levelset Nevada retainage FAQs",
+      "supports": "5% caps, 30-day owner release, 10 days to subs"
+    },
+    {
+      "url": "https://nevada.public.law/statutes/nrs_108.226",
+      "title": "NRS 108.226",
+      "supports": "90-day lien; 40 days after notice of completion"
+    },
+    {
+      "url": "https://ezel.ai/surveys/mechanics-lien-deadlines/nevada",
+      "title": "Ezel: Nevada lien deadlines",
+      "supports": "Notice of Right to Lien"
+    },
+    {
+      "url": "https://nevada.public.law/statutes/nrs_339.035",
+      "title": "NRS 339.035",
+      "supports": "Bond notice only for lower tiers"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm public sub payment timing (NRS 338).",
+    "Confirm the payment bond suit deadline."
+  ],
+  "asOf": "2027-01-02"
+}

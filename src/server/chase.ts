@@ -5,7 +5,7 @@ import type { Db } from "@/db";
 import { alertSent, blockedEmail, chaseMessage, company, project, projectFile, type ChaseMessage, type Company, type MessageStatus } from "@/db/schema";
 import { CHASE_STEPS, nextStep, plannedDates, writeLetter, type PastStep } from "@/domain/chase";
 import { accessFor } from "@/domain/plans";
-import { dueAlert } from "@/domain/timing";
+import { claimDates, dueAlert } from "@/domain/timing";
 import { formatDate, todayIn } from "@/lib/dates";
 import { env } from "@/lib/env";
 import { formatMoney } from "@/lib/money";
@@ -377,13 +377,15 @@ export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmai
     (await db.select().from(alertSent).where(eq(alertSent.companyId, co.id))).map((a) => `${a.projectId}|${a.key}`),
   );
   for (const r of rows) {
-    const a = dueAlert(r.timing.claim, today);
-    if (!a || already.has(`${r.job.id}|${a.key}`)) continue;
-    const what = r.timing.claim!.kind === "lien" ? "lien filing" : "payment bond claim";
-    lines.push(
-      `DEADLINE: ${r.job.name} (${r.job.state}), ${formatMoney(r.outstandingCents)} held. By our reading the ${what} deadline is ${formatDate(r.timing.claim!.on)}, ${a.daysLeft} day${a.daysLeft === 1 ? "" : "s"} away. Confirm it with a construction attorney now.`,
-    );
-    keys.push({ projectId: r.job.id, key: a.key });
+    for (const d of claimDates(r.timing)) {
+      const a = dueAlert(d, today);
+      if (!a || already.has(`${r.job.id}|${a.key}`)) continue;
+      const what = { notice: "deadline to give the owner notice before a lien", lien: "lien filing deadline", bond: "payment bond claim deadline" }[d.kind];
+      lines.push(
+        `DEADLINE: ${r.job.name} (${r.job.state}), ${formatMoney(r.outstandingCents)} held. By our reading the ${what} is ${formatDate(d.on)}, ${a.daysLeft} day${a.daysLeft === 1 ? "" : "s"} away.${d.kind === "notice" ? " Missing it can lose you the lien." : ""} Confirm it with a construction attorney now.`,
+      );
+      keys.push({ projectId: r.job.id, key: a.key });
+    }
   }
   const waiting = await db
     .select({ id: chaseMessage.id, projectId: chaseMessage.projectId, step: chaseMessage.step, status: chaseMessage.status })

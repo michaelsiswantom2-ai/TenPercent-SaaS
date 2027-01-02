@@ -277,6 +277,15 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             <h2>Dates that matter</h2>
             {timing.release ? (
               <dl className={s.facts}>
+                {timing.notice && (
+                  <div>
+                    <dt>Notice to the owner due</dt>
+                    <dd>
+                      <span className={s.big}>{formatDate(timing.notice.on)}</span>{timing.notice.on < today ? " (passed)" : `, in ${daysBetween(today, timing.notice.on)} days`}
+                      <br /><span className="small">{timing.notice.explain} Miss it and you can lose the lien.</span>
+                    </dd>
+                  </div>
+                )}
                 <div>
                   <dt>{timing.claim?.kind === "bond" || job.sector === "public" ? "Payment bond claim deadline" : "Lien deadline"}</dt>
                   {timing.claim ? (

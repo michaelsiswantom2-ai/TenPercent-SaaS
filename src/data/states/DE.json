@@ -1,0 +1,73 @@
+{
+  "code": "DE",
+  "name": "Delaware",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap on private retainage found.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No fixed retainage release period. If the subcontract is silent, the GC must pay undisputed amounts within 15 days after receiving each owner payment.",
+    "interestAnnualPercent": null,
+    "interestNote": "Late payments bear the 'legal rate' (a floating rate, not fixed), compounding after 30 days.",
+    "citations": [
+      "Del. Code tit. 6, §§ 3506-3507"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Public retainage limited to 5% of completed work.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Agency pays the contractor within 60 days of completion (30 after a required federal approval); no sub-specific release period found.",
+    "interestAnnualPercent": null,
+    "interestNote": "No retainage interest rate found.",
+    "citations": [
+      "Del. Code tit. 29, § 6962"
+    ]
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Subs without a contract with the owner file within 120 days. The source says the period can run from completion of the sub's work or from final payment; count from last work to be safe.",
+    "citations": [
+      "Del. Code tit. 25, § 2711(b)"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No bond claim notice required. Suit: within 3 years of last work, or only 1 year if the bond says so. Read the bond.",
+    "citations": []
+  },
+  "preliminaryNotice": "No preliminary notice required for a mechanics lien outside certain municipal claims.",
+  "sources": [
+    {
+      "url": "https://delcode.delaware.gov/title6/c035/",
+      "title": "6 Del. C. ch. 35",
+      "supports": "private payment timing and interest"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/delaware-retainage-faqs/",
+      "title": "Levelset: Delaware retainage",
+      "supports": "no private cap; public 5%"
+    },
+    {
+      "url": "https://www.alfainternational.com/wp-content/uploads/2026-ALFA-Construction-Compendium-Delaware.pdf",
+      "title": "ALFA 2026 Delaware compendium",
+      "supports": "120-day lien deadline, no notice"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/delaware-bond-claim-faqs/",
+      "title": "Levelset: Delaware bond claims",
+      "supports": "no notice; suit deadline"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm § 2711(b) text, including which event starts the 120 days; Delaware courts read lien statutes strictly.",
+    "Does the payment bond shorten the suit period to 1 year?"
+  ],
+  "asOf": "2027-01-02"
+}

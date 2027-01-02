@@ -1,0 +1,81 @@
+{
+  "code": "DC",
+  "name": "District of Columbia",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap on private retainage found.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "GC pays subs undisputed amounts within 7 days after receiving payment for their work.",
+    "interestAnnualPercent": null,
+    "interestNote": "No private interest rate found.",
+    "citations": [
+      "D.C. Code § 27A-104"
+    ]
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "No statutory retainage cap found in the prompt payment statute.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime must pay the sub its share, or give written notice of withholding, within 7 days of being paid by the District.",
+    "interestAnnualPercent": null,
+    "interestNote": "Interest penalty of at least 1%, rate set by the Mayor's regulation; no fixed annual rate stated.",
+    "citations": [
+      "D.C. Code § 2-221.02"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "Record a notice of intent during construction or within 90 days after the earlier of project completion or termination; mail the owner a copy within 5 business days.",
+    "citations": [
+      "D.C. Code § 40-301.02"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "The 90-day notice applies only to claimants hired by a subcontractor, not by the prime. Suit: after 90 days unpaid and no later than 1 year from last work.",
+    "citations": [
+      "D.C. Code § 2-201.02"
+    ]
+  },
+  "preliminaryNotice": "No preliminary notice required for a mechanics lien.",
+  "sources": [
+    {
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/27A-104",
+      "title": "D.C. Code § 27A-104",
+      "supports": "7-day private pass-through"
+    },
+    {
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/2-221.02",
+      "title": "D.C. Code § 2-221.02",
+      "supports": "public pass-through and interest"
+    },
+    {
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/40-301.02",
+      "title": "D.C. Code § 40-301.02",
+      "supports": "lien deadline"
+    },
+    {
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/2-201.02",
+      "title": "D.C. Code § 2-201.02",
+      "supports": "bond notice and suit deadlines"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/washington-dc-lien-law-faqs/",
+      "title": "Levelset: DC lien law",
+      "supports": "no preliminary notice; suit within 180 days"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Is there any retainage cap in District procurement regulations or the contract?",
+    "Lien enforcement suit is due within 180 days of recording.",
+    "The mechanics lien deadline runs from project completion or termination; find that date."
+  ],
+  "asOf": "2027-01-02"
+}

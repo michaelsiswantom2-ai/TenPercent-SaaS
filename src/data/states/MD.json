@@ -38,6 +38,14 @@
       "Md. Code, Real Prop. 9-105"
     ]
   },
+  "lienNotice": {
+    "days": 120,
+    "daysBeforeLien": null,
+    "note": "Written notice of intent to claim a lien, to the owner, within 120 days of your last work.",
+    "citations": [
+      "Md. Code, Real Prop. 9-104"
+    ]
+  },
   "bondClaim": {
     "days": null,
     "months": null,

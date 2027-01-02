@@ -20,7 +20,7 @@
     "interestAnnualPercent": null,
     "interestNote": "No interest rate found.",
     "citations": [
-      "Ark. Code \u00a7 22-9-604"
+      "Ark. Code § 22-9-604"
     ]
   },
   "lien": {
@@ -29,8 +29,16 @@
     "trigger": "sub_last_furnishing",
     "note": "120 days after last work. Also: a notice of nonpayment to the owner is due within 75 days of last work on commercial jobs, and a 10-day notice of intent before filing.",
     "citations": [
-      "Ark. Code \u00a7 18-44-117",
-      "Ark. Code \u00a7 18-44-115"
+      "Ark. Code § 18-44-117",
+      "Ark. Code § 18-44-115"
+    ]
+  },
+  "lienNotice": {
+    "days": 75,
+    "daysBeforeLien": 10,
+    "note": "Notice of nonpayment to the owner within 75 days of your last work on commercial jobs. A notice of intent is also due at least 10 days before filing.",
+    "citations": [
+      "Ark. Code § 18-44-115"
     ]
   },
   "bondClaim": {
@@ -40,11 +48,11 @@
     "note": "The 90-day notice applies only to claimants with no contract with the prime. Suit on the bond: within 1 year from final payment or the prime ceasing work, whichever is first. ARDOT contracts differ.",
     "citations": []
   },
-  "preliminaryNotice": "Commercial private work: notice of nonpayment to the owner within 75 days after last furnishing (Ark. Code \u00a7 18-44-115), and notice of intent to file lien at least 10 days before filing. No pre-work notice required on commercial jobs.",
+  "preliminaryNotice": "Commercial private work: notice of nonpayment to the owner within 75 days after last furnishing (Ark. Code § 18-44-115), and notice of intent to file lien at least 10 days before filing. No pre-work notice required on commercial jobs.",
   "sources": [
     {
       "url": "https://codes.findlaw.com/ar/title-22-public-property/ar-code-sect-22-9-604/",
-      "title": "Ark. Code \u00a7 22-9-604",
+      "title": "Ark. Code § 22-9-604",
       "supports": "public cap and release"
     },
     {

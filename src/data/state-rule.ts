@@ -48,6 +48,20 @@ export const stateRuleSchema = z.object({
   public: retainage,
   /** Deadline to RECORD/FILE a mechanics lien as a subcontractor on private commercial work. */
   lien: deadline,
+  /**
+   * A written notice a sub must give AFTER finishing and before the lien, or lose the lien.
+   * Leave out when none was found. Notices due early in the job belong in `preliminaryNotice`.
+   */
+  lienNotice: z
+    .object({
+      /** Days after the sub's last work. */
+      days: z.number().int().positive().nullable(),
+      /** Days before filing the lien. Counted back from the lien deadline. */
+      daysBeforeLien: z.number().int().positive().nullable(),
+      note: z.string(),
+      citations: z.array(z.string()),
+    })
+    .optional(),
   /** Deadline to give NOTICE of a payment-bond claim on state/local public work. */
   bondClaim: deadline,
   /** Early notices a sub must already have sent to have lien or bond rights. */

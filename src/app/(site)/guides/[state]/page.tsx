@@ -151,6 +151,12 @@ export default async function StatePage({ params }: Props) {
 
       <h2>Lien deadline on private work</h2>
       <Answer lead={deadlineAnswer(rule.lien)} note={rule.lien.note} citations={rule.lien.citations} />
+      {rule.lienNotice ? (
+        <>
+          <h3>Notice you must give first</h3>
+          <Answer note={rule.lienNotice.note} citations={rule.lienNotice.citations} />
+        </>
+      ) : null}
       <p className="note warn">
         A lien deadline can pass before your retainage is even due. Check it as soon as your work is finished.
       </p>

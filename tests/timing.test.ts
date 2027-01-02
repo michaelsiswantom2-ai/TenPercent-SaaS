@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import type { StateRule } from "@/data/state-rule";
 import { nextStep, plannedDates, projectSchedule, writeLetter } from "@/domain/chase";
-import { accruedInterest, dueAlert, jobTiming, type JobDates } from "@/domain/timing";
+import { accruedInterest, claimDates, dueAlert, jobTiming, type JobDates } from "@/domain/timing";
 import { addMonths, daysBetween } from "@/lib/dates";
 import { parseMoney } from "@/lib/money";
 
@@ -40,6 +40,18 @@ describe("release date", () => {
 });
 
 describe("claim deadline", () => {
+  test("a notice due before the lien is its own, earlier deadline", () => {
+    const withNotice = (days: number | null, daysBeforeLien: number | null) =>
+      jobTiming(job, { ...rule, lienNotice: { days, daysBeforeLien, note: "Notice", citations: [] } });
+    const t = withNotice(60, null);
+    expect(t.notice).toMatchObject({ kind: "notice", on: "2026-10-31" });
+    expect(claimDates(t).map((d) => d.kind)).toEqual(["notice", "lien"]);
+    expect(withNotice(null, 30).notice?.on).toBe("2026-10-16");
+    expect(withNotice(60, 30).notice?.on).toBe("2026-10-16");
+    expect(jobTiming({ ...job, sector: "public" }, { ...rule, lienNotice: { days: 60, daysBeforeLien: null, note: "", citations: [] } }).notice).toBeNull();
+    expect(dueAlert(t.notice, "2026-10-01")).toMatchObject({ key: "notice:2026-10-31:30" });
+  });
+
   test("lien on private work counts from the sub's last day", () => {
     expect(jobTiming(job, rule).claim).toMatchObject({ kind: "lien", on: "2026-11-15", early: false });
   });

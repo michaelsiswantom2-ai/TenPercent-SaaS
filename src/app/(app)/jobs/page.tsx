@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getDb } from "@/db";
 import { chaseMessage } from "@/db/schema";
 import { CHASE_STEPS } from "@/domain/chase";
+import { claimDates, CLAIM_NAMES } from "@/domain/timing";
 import { daysBetween, formatDate, todayIn } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import { listJobs, type JobRow } from "@/server/jobs";
@@ -47,9 +48,9 @@ export default async function Jobs() {
   const received = jobs.reduce((n, j) => n + j.releasedCents, 0);
   const finished = open.filter((j) => j.status === "owed");
   const deadlines = finished
-    .filter((j) => j.outstandingCents > 0 && j.timing.claim && j.timing.claim.on >= today)
-    .map((j) => ({ j, left: daysBetween(today, j.timing.claim!.on) }))
-    .filter((d) => d.left <= URGENT_DAYS)
+    .filter((j) => j.outstandingCents > 0)
+    .flatMap((j) => claimDates(j.timing).map((d) => ({ j, d, left: daysBetween(today, d.on) })))
+    .filter(({ left }) => left >= 0 && left <= URGENT_DAYS)
     .sort((a, b) => a.left - b.left);
   const byId = new Map(jobs.map((j) => [j.job.id, j]));
 
@@ -77,12 +78,12 @@ export default async function Jobs() {
         <section className="stack">
           <h2>Needs you</h2>
           <ul className={s.todo}>
-            {deadlines.map(({ j, left }) => (
-              <li key={j.job.id} className={s.urgent}>
+            {deadlines.map(({ j, d, left }) => (
+              <li key={j.job.id + d.kind} className={s.urgent}>
                 <span>
-                  <span className="strong">{j.timing.claim!.kind === "lien" ? "Lien" : "Bond claim"} deadline in {left} {left === 1 ? "day" : "days"}</span>
+                  <span className="strong">{CLAIM_NAMES[d.kind]} deadline in {left} {left === 1 ? "day" : "days"}</span>
                   <br />
-                  {j.job.name}, {formatDate(j.timing.claim!.on)} by our reading. Confirm it with an attorney.
+                  {j.job.name}, {formatDate(d.on)} by our reading. Confirm it with an attorney.
                 </span>
                 <Link className="btn slim quiet" href={`/jobs/${j.job.id}`}>Open job</Link>
               </li>

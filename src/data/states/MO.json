@@ -10,7 +10,7 @@
     "interestAnnualPercent": null,
     "interestNote": "Rate not confirmed for private retainage.",
     "citations": [
-      "RSMo \u00a7\u00a7 436.303, 436.324"
+      "RSMo §§ 436.303, 436.324"
     ]
   },
   "public": {
@@ -22,7 +22,7 @@
     "interestAnnualPercent": 18,
     "interestNote": "1.5% a month on late payments to subs.",
     "citations": [
-      "RSMo \u00a7 34.057"
+      "RSMo § 34.057"
     ]
   },
   "lien": {
@@ -31,7 +31,15 @@
     "trigger": "sub_last_furnishing",
     "note": "6 months from your last work. Give the owner 10 days' written notice before filing; sue within 6 months after filing.",
     "citations": [
-      "RSMo \u00a7\u00a7 429.080, 429.100, 429.170"
+      "RSMo §§ 429.080, 429.100, 429.170"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": 10,
+    "note": "Written notice to the owner at least 10 days before you file the lien.",
+    "citations": [
+      "RSMo §§ 429.080, 429.100, 429.170"
     ]
   },
   "bondClaim": {
@@ -40,7 +48,7 @@
     "trigger": null,
     "note": "No statutory notice for a sub hired by the prime; only remote suppliers must notify within 90 days. Read the bond and calendar the suit deadline.",
     "citations": [
-      "RSMo \u00a7 107.170"
+      "RSMo § 107.170"
     ]
   },
   "preliminaryNotice": "Written notice to the owner at least 10 days before filing a lien. The general contractor's consent-of-owner and residential rules differ for homes.",

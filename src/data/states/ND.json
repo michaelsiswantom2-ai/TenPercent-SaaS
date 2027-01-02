@@ -10,7 +10,7 @@
     "interestAnnualPercent": null,
     "interestNote": "No late-payment rate for private subcontract retainage was found. The owner owes the contractor any investment earnings on retainage.",
     "citations": [
-      "N.D. Cent. Code \u00a7 43-07-23"
+      "N.D. Cent. Code § 43-07-23"
     ]
   },
   "public": {
@@ -22,7 +22,7 @@
     "interestAnnualPercent": null,
     "interestNote": "Public owner interest on late estimates is 2 points below the Bank of North Dakota prime rate, so it varies. It is owed to the contractor.",
     "citations": [
-      "N.D. Cent. Code \u00a7\u00a7 48-01.2-13, 48-01.2-14"
+      "N.D. Cent. Code §§ 48-01.2-13, 48-01.2-14"
     ]
   },
   "lien": {
@@ -31,7 +31,15 @@
     "trigger": "sub_last_furnishing",
     "note": "Record within 90 days. Late recording does not defeat the lien except against purchasers and certain others; never past 3 years from first furnishing. Written notice to the owner by certified mail at least 10 days before recording.",
     "citations": [
-      "N.D. Cent. Code \u00a7\u00a7 35-27-02, 35-27-14"
+      "N.D. Cent. Code §§ 35-27-02, 35-27-14"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": 10,
+    "note": "Written notice of intent to the owner, by certified mail, at least 10 days before you record the lien.",
+    "citations": [
+      "N.D. Cent. Code §§ 35-27-02, 35-27-14"
     ]
   },
   "bondClaim": {
@@ -40,7 +48,7 @@
     "trigger": null,
     "note": "A sub contracted directly with the prime needs no bond notice (the 90-day notice applies to those who contracted with a subcontractor). Suit must be filed within 1 year after completion and acceptance of the project.",
     "citations": [
-      "N.D. Cent. Code \u00a7\u00a7 48-01.2-11, 48-01.2-12"
+      "N.D. Cent. Code §§ 48-01.2-11, 48-01.2-12"
     ]
   },
   "preliminaryNotice": "Private lien: written notice of intent to claim a lien to the owner, by certified mail, at least 10 days before recording. Public bond: none for a first-tier sub.",
@@ -63,7 +71,7 @@
   ],
   "confidence": "medium",
   "openQuestions": [
-    "Whether \u00a7 43-07-23 limits retainage a prime withholds from a subcontractor.",
+    "Whether § 43-07-23 limits retainage a prime withholds from a subcontractor.",
     "Statute pages were read through a summarizing tool; confirm wording and any 2025 session changes."
   ],
   "asOf": "2027-01-02"

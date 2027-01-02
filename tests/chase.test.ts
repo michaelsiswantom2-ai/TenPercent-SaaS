@@ -282,3 +282,13 @@ test("deadline warnings go out once per threshold, even with the chase off", asy
   expect(outbox).toHaveLength(1);
   expect(outbox[0].text).toContain("Nov 15, 2026");
 });
+
+test("warns about the owner's notice before the lien, as its own deadline", async () => {
+  // Maryland: notice 120 days after Sep 1 is Dec 30; the lien is 180 days.
+  await seedJob(db, co.id, { state: "MD", chaseState: "off" });
+  await runCompanyDay(db, co, mail, day("2026-12-20"));
+  expect(outbox).toHaveLength(1);
+  expect(outbox[0].text).toContain("give the owner notice before a lien is Dec 30, 2026");
+  await runCompanyDay(db, co, mail, day("2027-02-20"));
+  expect(outbox[1].text).toContain("lien filing deadline is Feb 28, 2027");
+});

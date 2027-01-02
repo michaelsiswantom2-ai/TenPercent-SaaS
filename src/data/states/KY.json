@@ -37,6 +37,14 @@
       "KRS 376.080"
     ]
   },
+  "lienNotice": {
+    "days": 120,
+    "daysBeforeLien": null,
+    "note": "Written notice of intent to claim a lien, to the owner, within 120 days of your last work. Only 75 days for claims under $1,000 and for owner-occupied homes.",
+    "citations": [
+      "KRS 376.010"
+    ]
+  },
   "bondClaim": {
     "days": null,
     "months": null,

@@ -20,7 +20,7 @@ export interface ReleaseDate {
   explain: string;
 }
 export interface ClaimDeadline {
-  kind: "lien" | "bond";
+  kind: "notice" | "lien" | "bond";
   on: Ymd;
   /** True when we had to count from an earlier date than the rule does, so the real deadline may be later. */
   early: boolean;
@@ -29,6 +29,8 @@ export interface ClaimDeadline {
 export interface JobTiming {
   release: ReleaseDate | null;
   claim: ClaimDeadline | null;
+  /** A notice to the owner that must go out before the lien, or the lien is lost. */
+  notice: ClaimDeadline | null;
   /** Shown when the claim clock exists but can't be turned into a date. */
   claimNote: string | null;
   /** A date the user could add to get a better answer. */
@@ -43,10 +45,27 @@ const TRIGGER = {
 } as const;
 
 export function jobTiming(job: JobDates, rule: StateRule | null): JobTiming {
-  const none: JobTiming = { release: null, claim: null, claimNote: null, missing: null };
+  const none: JobTiming = { release: null, claim: null, notice: null, claimNote: null, missing: null };
   if (!job.completedOn) return none;
-  return { ...none, ...releaseDate(job, rule), ...claimDeadline(job, rule) };
+  const claim = claimDeadline(job, rule);
+  return { ...none, ...releaseDate(job, rule), ...claim, notice: noticeDeadline(job, rule, claim.claim) };
 }
+
+function noticeDeadline(job: JobDates, rule: StateRule | null, lien: ClaimDeadline | null): ClaimDeadline | null {
+  const n = rule?.lienNotice;
+  if (!n || lien?.kind !== "lien") return null;
+  const dates = [
+    n.days && addDays(job.completedOn!, n.days),
+    n.daysBeforeLien && addDays(lien.on, -n.daysBeforeLien),
+  ].filter((d): d is Ymd => !!d);
+  if (!dates.length) return null;
+  return { kind: "notice", on: minYmd(...(dates as [Ymd, ...Ymd[]])), early: lien.early, explain: n.note };
+}
+
+/** What the sub must not miss, soonest first. */
+export const claimDates = (t: JobTiming) => [t.notice, t.claim].filter((d): d is ClaimDeadline => !!d).sort((a, b) => (a.on < b.on ? -1 : 1));
+
+export const CLAIM_NAMES = { notice: "Notice to the owner", lien: "Lien", bond: "Bond claim" } as const;
 
 function releaseDate(job: JobDates, rule: StateRule | null): Pick<JobTiming, "release" | "missing"> {
   const completedOn = job.completedOn!;
