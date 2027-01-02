@@ -27,8 +27,8 @@
     ]
   },
   "lien": {
-    "days": 2,
-    "months": null,
+    "days": null,
+    "months": 2,
     "trigger": "project_completion",
     "note": "RETAINAGE lien: file by the 15th day of the 3rd month after the month the original contract is completed or ends (2 months used, to be early). It can be much sooner: 40 days after the owner files an affidavit of completion, or 30 days after the owner demands a lien filing in writing. Other unpaid amounts: 15th day of the 4th month after the debt accrues.",
     "citations": [
@@ -45,8 +45,8 @@
     ]
   },
   "bondClaim": {
-    "days": 2,
-    "months": null,
+    "days": null,
+    "months": 2,
     "trigger": "sub_last_furnishing",
     "note": "Mail notice and sworn account to the prime and surety by the 15th day of the 3rd month after EACH month of work (2 months used, to be early).",
     "citations": [

@@ -19,6 +19,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
       if (r.code !== code) problems.push(`code ${r.code} does not match file name`);
       for (const k of ["lien", "bondClaim"] as const) {
         if (r[k].days && r[k].months) problems.push(`${k}: set days or months, not both`);
+        // Texas was once stored as 2 days instead of 2 months. No state gives less than 30 days or more than 2 years.
+        const { days, months } = r[k];
+        if (days && (days < 30 || days > 730)) problems.push(`${k}: ${days} days looks like the wrong unit`);
+        if (months && months > 24) problems.push(`${k}: ${months} months looks like the wrong unit`);
         if ((r[k].days || r[k].months) && !r[k].trigger) problems.push(`${k}: needs a trigger`);
       }
       for (const k of ["private", "public"] as const) {
