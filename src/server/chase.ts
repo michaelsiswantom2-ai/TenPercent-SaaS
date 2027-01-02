@@ -79,6 +79,7 @@ export async function reconcileJob(
     plannedDates(row.job.completedOn!, row.timing),
     pastSteps(detail.messages, co.timezone),
     row.job.promisedOn,
+    row.timing.claim?.on,
   );
   if (!next || next.on > today) return;
 

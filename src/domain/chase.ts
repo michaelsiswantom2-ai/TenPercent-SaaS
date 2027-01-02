@@ -1,5 +1,5 @@
 import type { StateRule } from "@/data/state-rule";
-import { addDays, formatDate, maxYmd, minYmd, type Ymd } from "@/lib/dates";
+import { addDays, daysBetween, formatDate, maxYmd, minYmd, type Ymd } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import type { JobTiming } from "./timing";
 
@@ -14,6 +14,9 @@ export const CHASE_STEPS = [
 
 /** Shortest wait between two emails to the same GC. A skipped step doesn't count. */
 export const STEP_GAP_DAYS = 7;
+/** The wait when a lien or bond deadline is near, so the last request still lands before it. */
+export const RUSHED_GAP_DAYS = 3;
+const RUSHED_WITHIN_DAYS = 45;
 
 /**
  * When each step should go out. Asking for money waits for the release date;
@@ -44,23 +47,32 @@ export interface NextStep {
 }
 
 /** The next step not yet sent or skipped, and when it's due. null = sequence finished. */
-export function nextStep(planned: Ymd[], past: PastStep[], promisedOn: Ymd | null): NextStep | null {
+export function nextStep(planned: Ymd[], past: PastStep[], promisedOn: Ymd | null, claimOn: Ymd | null = null): NextStep | null {
   const resolved = past.filter((p) => p.resolvedOn !== null);
   const step = resolved.length ? Math.max(...resolved.map((p) => p.step)) + 1 : 0;
   if (step >= CHASE_STEPS.length) return null;
   const floor: Ymd[] = [planned[step]];
   const last = resolved.filter((p) => !p.skipped).map((p) => p.resolvedOn!).sort().at(-1);
-  if (last) floor.push(addDays(last, STEP_GAP_DAYS));
+  if (last) {
+    const left = claimOn ? daysBetween(last, claimOn) : -1;
+    floor.push(addDays(last, left >= 0 && left <= RUSHED_WITHIN_DAYS ? RUSHED_GAP_DAYS : STEP_GAP_DAYS));
+  }
   // Give a promise two days' grace before asking again.
   if (promisedOn) floor.push(addDays(promisedOn, 2));
   return { step, on: maxYmd(...floor) };
 }
 
 /** Every remaining step with its projected date, for the timeline. */
-export function projectSchedule(planned: Ymd[], past: PastStep[], promisedOn: Ymd | null, today: Ymd): NextStep[] {
+export function projectSchedule(
+  planned: Ymd[],
+  past: PastStep[],
+  promisedOn: Ymd | null,
+  today: Ymd,
+  claimOn: Ymd | null = null,
+): NextStep[] {
   const out: NextStep[] = [];
   const sim = [...past];
-  for (let n = nextStep(planned, sim, promisedOn); n; n = nextStep(planned, sim, promisedOn)) {
+  for (let n = nextStep(planned, sim, promisedOn, claimOn); n; n = nextStep(planned, sim, promisedOn, claimOn)) {
     const on = maxYmd(n.on, today);
     out.push({ step: n.step, on });
     sim.push({ step: n.step, resolvedOn: on });

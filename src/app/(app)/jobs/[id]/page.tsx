@@ -50,6 +50,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           [...pastSteps(d.messages, co.timezone).filter((p) => p.resolvedOn), ...(current ? [{ step: current.step, resolvedOn: today }] : [])],
           job.promisedOn,
           today,
+          timing.claim?.on,
         )
       : [];
 
@@ -97,7 +98,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                   <div className="row"><Submit busy="Sending…">Approve and send</Submit></div>
                 </ActionForm>
                 {current.status === "draft" && (
-                  <ActionForm action={async () => { "use server"; return act.skipStep(id, current.id); }} className="">
+                  <ActionForm action={async () => { "use server"; return act.skipStep(id, current.id); }} className={s.skip}>
                     <Submit className="link">Skip this one</Submit>
                   </ActionForm>
                 )}
@@ -313,8 +314,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
               {d.closeout.map((c) => (
                 <li key={c.id}>
                   <ActionForm className="" action={async () => { "use server"; return act.toggleCloseout(id, c.id, !c.doneAt); }}>
-                    <Submit className="link" busy={c.label}>{c.doneAt ? `✓ ${c.label}` : c.label}</Submit>
-                    <span className="small muted"> {c.doneAt ? "done" : "to do"}</span>
+                    <Submit className={`link ${s.tick}`} busy={c.label}><span aria-hidden="true">{c.doneAt ? "☑" : "☐"}</span> {c.label}<span className="visually-hidden">{c.doneAt ? ", done" : ", to do"}</span></Submit>
                   </ActionForm>
                 </li>
               ))}

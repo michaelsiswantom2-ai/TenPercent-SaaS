@@ -55,7 +55,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: var(--s5) 0; }
 /* ---- layout helpers ---- */
 .wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
 .narrow { width: min(44rem, 100% - 2.5rem); margin-inline: auto; }
-.stack > * + * { margin-top: var(--gap, var(--s4)); }
+/* Grid gap, not margins, so a nested stack can't change its own distance from its siblings. */
+.stack { --gap: var(--s4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-content: start; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
 .between { justify-content: space-between; }
 .muted { color: var(--muted); }

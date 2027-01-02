@@ -94,6 +94,12 @@ describe("chase plan", () => {
     const s = projectSchedule(planned, [], null, "2027-03-01");
     expect(s.map((x) => x.on)).toEqual(["2027-03-01", "2027-03-08", "2027-03-15", "2027-03-22", "2027-03-29"]);
   });
+  test("a near deadline shortens the gaps so the last request lands first", () => {
+    const today = "2026-10-21"; // 25 days before the Nov 15 lien deadline
+    const s = projectSchedule(planned, [], null, today, "2026-11-15");
+    expect(s).toHaveLength(5);
+    expect(daysBetween(s[4].on, "2026-11-15")).toBeGreaterThanOrEqual(10);
+  });
   test("skipping a step doesn't add a wait; the sequence ends", () => {
     expect(nextStep(planned, [{ step: 0, resolvedOn: "2027-01-01", skipped: true }], null)).toEqual({ step: 1, on: planned[1] });
     expect(nextStep(planned, [{ step: 4, resolvedOn: "2027-01-01" }], null)).toBeNull();

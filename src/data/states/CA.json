@@ -1,0 +1,95 @@
+{
+  "code": "CA",
+  "name": "California",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% cap on private contracts signed on or after Jan 1, 2026 (SB 61). Older contracts have no statutory cap. Exceptions: sub fails to furnish a bond required before bid; certain residential up to 4 stories.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "GC must pay the sub its share within 10 days of receiving retention. A good-faith dispute allows withholding up to 150% of the disputed amount.",
+    "interestAnnualPercent": 24,
+    "interestNote": "2% per month on improperly withheld retention, plus attorney fees.",
+    "citations": [
+      "Cal. Civ. Code § 8811",
+      "Cal. Civ. Code § 8814",
+      "Cal. Civ. Code § 8818"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "5% cap. Exceptions: required sub bond not furnished; projects the public body found substantially complex.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays each sub its share within 7 days of receiving retention. Good-faith disputes allow withholding up to 150%.",
+    "interestAnnualPercent": 24,
+    "interestNote": "2% per month on improperly withheld amount, in lieu of other interest, plus attorney fees.",
+    "citations": [
+      "Cal. Pub. Contract Code § 7201",
+      "Cal. Pub. Contract Code § 7107"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "Record within 90 days after completion of the work of improvement. Only 30 days if the owner records a notice of completion or cessation. Check the county recorder.",
+    "citations": [
+      "Cal. Civ. Code § 8414"
+    ]
+  },
+  "bondClaim": {
+    "days": 75,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "If no preliminary notice was given: 75 days after completion, only 15 days after a recorded notice of completion. A sub hired directly by the prime may not need this notice; we show it to be safe.",
+    "citations": [
+      "Cal. Civ. Code § 9560",
+      "Cal. Civ. Code § 9558"
+    ]
+  },
+  "preliminaryNotice": "Private work: serve a 20-day preliminary notice (Civ. Code § 8200 and following) to protect lien rights; a late notice reaches back only 20 days. Public work: subs of the prime are reported exempt from preliminary notice (§ 9300); send one anyway if unsure.",
+  "sources": [
+    {
+      "url": "https://www.hklaw.com/en/insights/publications/2026/04/california-expands-5-percent-retainage-cap-to-private-projects",
+      "title": "Holland & Knight: 5% private cap",
+      "supports": "private cap, effective date, 2% penalty"
+    },
+    {
+      "url": "https://california.public.law/codes/ca_civ_code_section_8814",
+      "title": "Cal. Civ. Code § 8814",
+      "supports": "10-day sub release"
+    },
+    {
+      "url": "https://california.public.law/codes/ca_pub_cont_code_section_7201",
+      "title": "Cal. PCC § 7201",
+      "supports": "public cap"
+    },
+    {
+      "url": "https://california.public.law/codes/public_contract_code_section_7107",
+      "title": "Cal. PCC § 7107",
+      "supports": "public 7-day release, 2% penalty"
+    },
+    {
+      "url": "https://california.public.law/codes/civil_code_section_8414",
+      "title": "Cal. Civ. Code § 8414",
+      "supports": "lien deadline"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/california-bond-claim-faqs/",
+      "title": "Levelset: California bond claims",
+      "supports": "bond notice and suit deadlines"
+    },
+    {
+      "url": "https://www.levelset.com/blog/california-20-day-preliminary-notice/",
+      "title": "Levelset: California 20-day preliminary notice",
+      "supports": "preliminary notice"
+    }
+  ],
+  "confidence": "high",
+  "openQuestions": [
+    "Was the private contract signed before Jan 1, 2026? Then the 5% cap does not apply.",
+    "Does a sub in direct contract with the prime need to give the § 9560 bond notice when it gave no preliminary notice?",
+    "Private preliminary notice rules (§§ 8200-8216) were not read in full."
+  ],
+  "asOf": "2027-01-02"
+}

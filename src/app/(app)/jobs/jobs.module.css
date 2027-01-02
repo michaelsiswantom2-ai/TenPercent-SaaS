@@ -7,6 +7,7 @@
 @media (max-width: 56rem) { .cols { grid-template-columns: minmax(0, 1fr); } }
 .slip { border: 1.5px solid var(--carbon); padding: var(--s5); }
 .slip textarea { min-height: 19rem; }
+.skip { margin-top: var(--s4); }
 .plan { list-style: none; padding: 0; }
 .plan li { display: grid; grid-template-columns: 7rem 1fr; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
 .facts { display: grid; gap: var(--s4); }
@@ -15,6 +16,8 @@
 .big { font-size: 1.25rem; font-weight: 700; }
 .list { list-style: none; padding: 0; display: grid; gap: var(--s2); }
 .list form { display: inline; }
+.tick { text-decoration: none; text-align: left; color: var(--ink); }
+.tick:hover { text-decoration: underline; }
 .fold > summary { cursor: pointer; font-weight: 650; color: var(--carbon); padding: var(--s2) 0; }
 .fold[open] > summary { margin-bottom: var(--s3); }
 @media (max-width: 40rem) {
