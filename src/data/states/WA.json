@@ -1,0 +1,86 @@
+{
+  "code": "WA",
+  "name": "Washington",
+  "private": {
+    "capPercent": 5,
+    "capNote": "No more than 5% of the contract price of work completed on private projects (2023 and 2024 laws). Does not apply to single-family residential construction under 12 units.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No fixed release date for sub retainage verified. A sub may offer a retainage bond; the prime must release retained funds within 30 days of accepting it.",
+    "interestAnnualPercent": null,
+    "interestNote": "No late-payment rate verified.",
+    "citations": [
+      "RCW 60.30.010",
+      "RCW 60.30.020"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "No more than 5%, including what is held from subs.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "The public body releases retainage to the prime 60 days after completion, subject to claims. No separate date for the sub's share verified. Whoever holds a sub's retainage owes the interest it earns.",
+    "interestAnnualPercent": null,
+    "interestNote": "Interest is what the retained funds earn, not a fixed rate.",
+    "citations": [
+      "RCW 60.28.011"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Record within 90 days after you stop furnishing; send the owner a copy within 14 days of recording.",
+    "citations": [
+      "RCW 60.04.091"
+    ]
+  },
+  "bondClaim": {
+    "days": 30,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "Written notice within 30 days after completion AND the public body's acceptance of the work. A claim against retained funds has a separate 45-day window after completion.",
+    "citations": [
+      "RCW 39.08.030",
+      "RCW 60.28.011"
+    ]
+  },
+  "preliminaryNotice": "Private lien: subs contracted directly with the prime are exempt from the 60-day Notice of Right to Claim Lien (per Levelset). Contractors must be registered to claim a lien.",
+  "sources": [
+    {
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=60.30.010",
+      "title": "RCW 60.30.010",
+      "supports": "Private 5% cap"
+    },
+    {
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=60.30.020",
+      "title": "RCW 60.30.020",
+      "supports": "Sub retainage bond release"
+    },
+    {
+      "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=60.28.011",
+      "title": "RCW 60.28.011",
+      "supports": "Public retainage, release, interest, 45-day claim"
+    },
+    {
+      "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=60.04.091",
+      "title": "RCW 60.04.091",
+      "supports": "90-day lien"
+    },
+    {
+      "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=39.08.030",
+      "title": "RCW 39.08.030",
+      "supports": "30-day bond notice"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/washington-lien-law-faqs",
+      "title": "Levelset Washington lien FAQ",
+      "supports": "Preliminary notice exemption"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "When a private prime must release a sub's retainage, and the effective date of the private cap for existing contracts."
+  ],
+  "asOf": "2027-01-02"
+}

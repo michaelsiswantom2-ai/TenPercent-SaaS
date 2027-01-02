@@ -1,0 +1,109 @@
+{
+  "code": "MD",
+  "name": "Maryland",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% if the contractor gave full payment and performance security; does not apply to contracts under $100,000 or Housing Department funded work. More may be held if performance gives reasonable grounds.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Subs must be paid within 7 days after the contractor receives payment. Owners must pay undisputed retention within 90 days after substantial completion.",
+    "interestAnnualPercent": null,
+    "interestNote": "No fixed statutory rate confirmed.",
+    "citations": [
+      "Md. Code, Real Prop. 9-302",
+      "Md. Code, Real Prop. 9-304"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "5% when 100% payment and performance security is given; subs cannot be held at a higher rate than the prime, unless performance gives reasonable grounds.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "State work: contractor pays subs within 10 days of receiving payment. Under SFP 17-110 retainage is released within 120 days after satisfactory completion (entities under 13-225 differ).",
+    "interestAnnualPercent": null,
+    "interestNote": "No fixed rate found for subs.",
+    "citations": [
+      "Md. Code, State Fin. & Proc. 13-225",
+      "Md. Code, State Fin. & Proc. 15-226",
+      "Md. Code, State Fin. & Proc. 17-110"
+    ]
+  },
+  "lien": {
+    "days": 180,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Notice of intent to the owner is due first, within 120 days of last work. Then file the court petition to establish the lien within 180 days.",
+    "citations": [
+      "Md. Code, Real Prop. 9-104",
+      "Md. Code, Real Prop. 9-105"
+    ]
+  },
+  "lienNotice": {
+    "days": 120,
+    "daysBeforeLien": null,
+    "note": "Written notice of intent to claim a lien, to the owner, within 120 days of your last work.",
+    "citations": [
+      "Md. Code, Real Prop. 9-104"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub with a direct contract with the prime needs no notice; it may sue if unpaid 90 days after last supplying. Lower tiers must give notice within 90 days.",
+    "citations": [
+      "Md. Code, State Fin. & Proc. 17-108"
+    ]
+  },
+  "preliminaryNotice": "Private work: written Notice of Intention to Claim a Lien to the owner within 120 days of last work (certified mail or hand delivery). Without it there is no lien.",
+  "sources": [
+    {
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/grp/9-304.pdf",
+      "title": "Md. Real Prop. 9-304",
+      "supports": "5% cap; owner releases 90 days after substantial completion"
+    },
+    {
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/grp/9-302.pdf",
+      "title": "Md. Real Prop. 9-302",
+      "supports": "7 days to subs"
+    },
+    {
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gsf/17-110.pdf",
+      "title": "Md. SFP 17-110",
+      "supports": "Public 5% cap; 120 days"
+    },
+    {
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gsf/15-226.pdf",
+      "title": "Md. SFP 15-226",
+      "supports": "State work: 10 days to subs"
+    },
+    {
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/grp/9-104.pdf",
+      "title": "Md. Real Prop. 9-104",
+      "supports": "120-day notice of intent"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/maryland-lien-law-faqs",
+      "title": "Levelset Maryland lien FAQs",
+      "supports": "180-day petition deadline"
+    },
+    {
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gsf/17-108.pdf",
+      "title": "Md. SFP 17-108",
+      "supports": "Bond notice and direct-contract claimants"
+    },
+    {
+      "url": "https://mgaleg.maryland.gov/2026RS/bills/hb/hb1336F.pdf",
+      "title": "2026 HB 1336 (bill text)",
+      "supports": "Proposed payment changes"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm whether 2026 HB 1336 (2% a month interest, 15-day withholding notice) was enacted; only the bill text was seen.",
+    "2026 HB 954 would add a 90-day release under SFP 13-225; only a pre-enactment version was seen.",
+    "Confirm the lower-tier and county/municipal sub payment timing.",
+    "Confirm the suit deadline on the payment bond."
+  ],
+  "asOf": "2027-01-02"
+}

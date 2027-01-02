@@ -1,0 +1,84 @@
+{
+  "code": "OK",
+  "name": "Oklahoma",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap on private work was found.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No retainage release period. Private prompt pay: contract terms control; if silent, subs are paid within 10 days after the higher tier is paid (may not cover retainage).",
+    "interestAnnualPercent": null,
+    "interestNote": "No private late-payment interest rate was found.",
+    "citations": [
+      "Okla. Stat. tit. 15"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "5% of each payment on public work. Source says no retainage on Transportation Department and Turnpike Authority contracts.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Public owner releases within 21 days of the substantial completion certificate (conditions apply); prime pays subs within 10 days, lower tiers within 7.",
+    "interestAnnualPercent": 18,
+    "interestNote": "1.5% a month on late or wrongly withheld amounts owed to subs and suppliers.",
+    "citations": [
+      "Okla. Stat. tit. 61, §§ 221-227"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Sub files the lien statement within 90 days after last labor, material or equipment. (Prime has 4 months.)",
+    "citations": [
+      "Okla. Stat. tit. 42, § 143"
+    ]
+  },
+  "lienNotice": {
+    "days": 75,
+    "daysBeforeLien": null,
+    "note": "Pre-lien notice within 75 days of your last work when the claim is over $10,000 and you did not contract with the owner.",
+    "citations": [
+      "Okla. Stat. tit. 42, § 143"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "The 90-day notice in § 61-2 applies to those who contracted with a subcontractor. A sub contracted with the prime was not found to need a notice; confirm the suit deadline.",
+    "citations": [
+      "Okla. Stat. tit. 61, § 2"
+    ]
+  },
+  "preliminaryNotice": "Private commercial lien: a claimant who did not contract with the owner must send a pre-lien notice within 75 days after last supplying, if the claim exceeds $10,000.",
+  "sources": [
+    {
+      "url": "https://www.alfainternational.com/wp-content/uploads/2026-ALFA-Construction-Compendium-Oklahoma.pdf",
+      "title": "ALFA Oklahoma compendium 2026",
+      "supports": "90-day sub lien; 75-day pre-lien notice"
+    },
+    {
+      "url": "https://www.levelset.com/?p=29134",
+      "title": "Levelset Oklahoma retainage FAQ",
+      "supports": "No private rule; 5% public cap; 21 and 10 days"
+    },
+    {
+      "url": "https://www.levelset.com/prompt-payment/oklahoma-prompt-payment-faqs/",
+      "title": "Levelset Oklahoma prompt payment FAQ",
+      "supports": "Private pay timing; 1.5% monthly public"
+    },
+    {
+      "url": "https://law.justia.com/codes/oklahoma/title-61/section-61-2/",
+      "title": "61 O.S. § 2",
+      "supports": "90-day notice for claimants under a subcontractor"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "One-year (or other) deadline to sue on a public payment bond for a first-tier sub was not verified.",
+    "No new private retainage cap was found for 2025-2026; bill SB 739 (2025) status not checked.",
+    "Prompt payment statute numbers for private work were not verified."
+  ],
+  "asOf": "2027-01-02"
+}

@@ -1,0 +1,81 @@
+{
+  "code": "WI",
+  "name": "Wisconsin",
+  "private": {
+    "capPercent": null,
+    "capNote": "No private retainage statute (per Levelset).",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory release period on private work.",
+    "interestAnnualPercent": null,
+    "interestNote": "No private retainage interest rate found.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "State agency contracts: 5% until 50% complete, then none unless progress is unsatisfactory (never over 10% of work completed). Other public bodies may differ.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays the sub retainage within 7 calendar days after receiving payment from the department.",
+    "interestAnnualPercent": null,
+    "interestNote": "Interest is tied to Wis. Stat. \u00a7 71.82; the rate was not verified.",
+    "citations": [
+      "Wis. Stat. \u00a7 16.855(19)"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": 6,
+    "trigger": "sub_last_furnishing",
+    "note": "File within 6 months after your last labor or materials; suit within 2 years of filing.",
+    "citations": [
+      "Wis. Stat. \u00a7 779.06(1)"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": 30,
+    "note": "Serve the owner a written notice of intent to claim a lien at least 30 days before filing.",
+    "citations": [
+      "Wis. Stat. \u00a7 779.06(2)"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No after-completion notice found. A 60-days-from-first-furnishing notice to the prime applies unless exempt (a written contract with the prime is exempt). Suit within 1 year after the contract work is completed.",
+    "citations": [
+      "Wis. Stat. \u00a7 779.14"
+    ]
+  },
+  "preliminaryNotice": "Private: notice to the owner within 60 days after first furnishing, but not on projects over 10,000 usable sq ft that are partly or wholly nonresidential, or wholly residential over 4 units. Public: see bond note.",
+  "sources": [
+    {
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/779.06",
+      "title": "Wis. Stat. \u00a7 779.06",
+      "supports": "6-month filing; 30-day notice of intent"
+    },
+    {
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/1999/779.02",
+      "title": "Wis. Stat. \u00a7 779.02 (1999 text)",
+      "supports": "60-day notice and exemptions"
+    },
+    {
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/779.14(4)",
+      "title": "Wis. Stat. \u00a7 779.14",
+      "supports": "Public bond notice and suit"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/wisconsin-retainage-faqs/",
+      "title": "Levelset Wisconsin retainage FAQ",
+      "supports": "Public retainage; no private rule"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm the current text of \u00a7 779.02; only an older version was read.",
+    "Retainage rules for local (non-state-agency) public work."
+  ],
+  "asOf": "2027-01-02"
+}

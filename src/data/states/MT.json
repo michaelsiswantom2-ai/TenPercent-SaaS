@@ -1,0 +1,76 @@
+{
+  "code": "MT",
+  "name": "Montana",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% maximum, and a contractor cannot hold more from a sub than the owner holds from it. Residential projects under $400,000 are excluded.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Released on final acceptance of each separately priced portion of the work. No day count found for the sub's share.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": [
+      "Mont. Code Ann. \u00a7 28-2-2110"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "5% while the contractor is performing under the contract; subs cannot be held at a higher rate.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Government makes final payment to the contractor within 30 days after final acceptance. No sub day count confirmed.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": [
+      "Mont. Code Ann. \u00a7 18-2-316"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "90 days after your last furnishing (also tied to the owner's notice of completion). Serve the owner before filing. Sue within 2 years.",
+    "citations": [
+      "Mont. Code Ann. \u00a7\u00a7 71-3-531, 71-3-535"
+    ]
+  },
+  "bondClaim": {
+    "days": 90,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "File written notice with the public body within 90 days after the whole contract is completed and formally accepted. Required of all subs. Check for the suit deadline.",
+    "citations": [
+      "Mont. Code Ann. \u00a7 18-2-204"
+    ]
+  },
+  "preliminaryNotice": "Residential: notice of right to claim lien within 20 days of first furnishing (45 if a regulated lender funds). Commercial projects are exempt. Late notice limits the lien to recent work.",
+  "sources": [
+    {
+      "url": "https://archive.legmt.gov/bills/MCA/title_0280/chapter_0020/part_0210/section_0100/0280-0020-0210-0100.html",
+      "title": "MCA 28-2-2110",
+      "supports": "5% cap, same cap for subs, release on acceptance"
+    },
+    {
+      "url": "https://levelset.com/retainage/montana-retainage-faqs",
+      "title": "Levelset Montana retainage FAQs",
+      "supports": "Residential exclusion; public final payment 30 days"
+    },
+    {
+      "url": "https://ezel.ai/surveys/mechanics-lien-deadlines/montana",
+      "title": "Ezel: Montana lien deadlines",
+      "supports": "90-day lien filing and notice of right to claim lien"
+    },
+    {
+      "url": "https://archive.legmt.gov/bills/MCA/title_0180/chapter_0020/part_0020/section_0040/0180-0020-0020-0040.html",
+      "title": "MCA 18-2-204",
+      "supports": "90-day bond notice after acceptance"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm the lien trigger when a notice of completion is filed (71-3-535).",
+    "Confirm bond suit deadline.",
+    "Confirm public retainage section 18-2-316 text."
+  ],
+  "asOf": "2027-01-02"
+}

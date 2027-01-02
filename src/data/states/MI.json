@@ -1,0 +1,79 @@
+{
+  "code": "MI",
+  "name": "Michigan",
+  "private": {
+    "capPercent": null,
+    "capNote": "No private retainage statute; the contract controls.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory period; follow the contract.",
+    "interestAnnualPercent": null,
+    "interestNote": "No statutory rate found for private retainage.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "Up to 10% until work is 50% complete; after that no more unless progress is unsatisfactory. Law covers the public agency-contractor contract, not subs; excludes MDOT, schools, community colleges and small contracts.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Agency releases retainage with the final progress payment. No statutory deadline for the contractor to pay subs was found.",
+    "interestAnnualPercent": null,
+    "interestNote": "No fixed rate.",
+    "citations": [
+      "MCL 125.1561-125.1564"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Record the claim of lien within 90 days of last furnishing, then serve a copy within 15 days.",
+    "citations": [
+      "MCL 570.1111"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub hired directly by the prime needs no bond notice. Others must give notice within 30 days of first furnishing and 90 days of last furnishing. Ask counsel for the suit deadline.",
+    "citations": [
+      "MCL 129.207",
+      "MCL 129.209"
+    ]
+  },
+  "preliminaryNotice": "Private work: if you did not contract with the owner, serve a Notice of Furnishing within 20 days after first furnishing (to the designee and general contractor). Late notice can reduce lien rights.",
+  "sources": [
+    {
+      "url": "https://www.legislature.mi.gov/documents/mcl/archive/2026/September/mcl-Act-524-of-1980.pdf",
+      "title": "MCL 125.1561 et seq. (1980 PA 524)",
+      "supports": "Public retainage limits and release with final payment"
+    },
+    {
+      "url": "https://levelset.com/retainage/michigan-retainage-faqs/",
+      "title": "Levelset Michigan retainage FAQs",
+      "supports": "No private retainage statute"
+    },
+    {
+      "url": "https://ombudsman.legislature.mi.gov/documents/mcl/pdf/MCL-570-1111.pdf",
+      "title": "MCL 570.1111",
+      "supports": "90-day lien recording"
+    },
+    {
+      "url": "https://ombudsman.legislature.mi.gov/documents/mcl/pdf/MCL-570-1109.pdf",
+      "title": "MCL 570.1109",
+      "supports": "20-day notice of furnishing"
+    },
+    {
+      "url": "https://ombudsman.legislature.mi.gov/documents/mcl/pdf/MCL-129-207.pdf",
+      "title": "MCL 129.207",
+      "supports": "Bond claim notices for claimants without a direct contract"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm the bond suit deadline under MCL 129.209 (not read).",
+    "Confirm no 2025-2026 private retainage law was enacted."
+  ],
+  "asOf": "2027-01-02"
+}

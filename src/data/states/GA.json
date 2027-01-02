@@ -1,0 +1,92 @@
+{
+  "code": "GA",
+  "name": "Georgia",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap found; retainage must be reasonable and no higher than the owner-contractor percentage.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Retainage received must be passed to subs within 10 days.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month under the Prompt Pay Act unless the contract sets another rate; owed only if your pay request gave notice of § 13-11-7.",
+    "citations": [
+      "O.C.G.A. tit. 13, ch. 11",
+      "O.C.G.A. § 13-11-7"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "5% of each progress payment; no more once 50% complete with satisfactory work. Contracts from July 1, 2022; excludes DOT road work, small contracts (threshold now $250,000) and jobs of 45 days or less.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Owner pays the GC within 30 days after a proper invoice at substantial completion; GC passes your share on within 10 days.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": [
+      "O.C.G.A. § 13-10-80"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File within 90 days after your work is completed or furnished; send the owner a copy within 2 business days. Suit within 365 days after filing.",
+    "citations": [
+      "O.C.G.A. § 44-14-361.1"
+    ]
+  },
+  "bondClaim": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Written bond claim notice within 90 days of last furnishing. It may legally apply only to claimants without a contract with the GC; send it anyway. Suit within 1 year of completion and acceptance.",
+    "citations": [
+      "O.C.G.A. § 13-10-63"
+    ]
+  },
+  "preliminaryNotice": "If a Notice of Commencement was filed, give a Notice to Contractor within 30 days of first furnishing (O.C.G.A. § 44-14-361.5). Serve one anyway if unsure.",
+  "sources": [
+    {
+      "url": "https://levelset.com/retainage/georgia-retainage-faqs/",
+      "title": "Levelset: Georgia retainage",
+      "supports": "private terms, 10-day pass-through"
+    },
+    {
+      "url": "https://law.justia.com/codes/georgia/title-13/chapter-10/article-2/section-13-10-80",
+      "title": "O.C.G.A. § 13-10-80",
+      "supports": "public cap and release"
+    },
+    {
+      "url": "https://gov.georgia.gov/document/2022-signed-legislation/sb-438/download",
+      "title": "SB 438 (2022)",
+      "supports": "public 5% cap"
+    },
+    {
+      "url": "https://www.nelsonmullins.com/insights/insights/georgia-construction-law-2025-legislative-year-in-review",
+      "title": "Nelson Mullins: 2025 review",
+      "supports": "$250,000 threshold"
+    },
+    {
+      "url": "https://law.justia.com/codes/georgia/2021/title-44/chapter-14/article-8/part-3/section-44-14-361-1/",
+      "title": "O.C.G.A. § 44-14-361.1",
+      "supports": "lien deadline"
+    },
+    {
+      "url": "https://www.handle.com/georgia-bond-claim",
+      "title": "Handle: Georgia bond claim",
+      "supports": "bond notice, suit, notice to contractor"
+    },
+    {
+      "url": "https://law.justia.com/codes/georgia/2021/title-13/chapter-11/section-13-11-7/",
+      "title": "O.C.G.A. § 13-11-7",
+      "supports": "late payment interest"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Levelset still describes a 10% public cap; SB 438 lowered it to 5%.",
+    "Does the 90-day bond notice apply to a sub contracting directly with the GC?",
+    "Did your pay request give the § 13-11-7 notice, and does the subcontract set its own interest rate?"
+  ],
+  "asOf": "2027-01-02"
+}

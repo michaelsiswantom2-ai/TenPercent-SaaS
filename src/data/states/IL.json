@@ -1,0 +1,91 @@
+{
+  "code": "IL",
+  "name": "Illinois",
+  "private": {
+    "capPercent": 10,
+    "capNote": "Up to 10% until the contract is 50% complete, then no more than 5% held. Does not cover public-funds work or residential buildings of 12 or fewer units.",
+    "releaseDays": 15,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "GC must pay the sub within 15 calendar days after receiving payment, including retainage, for accepted work.",
+    "interestAnnualPercent": 10,
+    "interestNote": "10% a year on late payments; you may also suspend work after 7 days' written notice.",
+    "citations": [
+      "815 ILCS 603/10",
+      "815 ILCS 603/15",
+      "815 ILCS 603/20"
+    ]
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "Local government jobs that require a bond (since 2024): 10% until 50% complete, then 5%. A similar rule for state agencies was passed to take effect June 2027.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No sub-specific release period confirmed for public work.",
+    "interestAnnualPercent": null,
+    "interestNote": "Not confirmed from a source.",
+    "citations": [
+      "30 ILCS 550"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": 4,
+    "trigger": "sub_last_furnishing",
+    "note": "To bind later buyers and lenders, file within 4 months of completion (2 years against the original owner only). One source counts from project completion; we count from your last work to be safe.",
+    "citations": [
+      "770 ILCS 60/7"
+    ]
+  },
+  "lienNotice": {
+    "days": 90,
+    "daysBeforeLien": null,
+    "note": "Send written notice of your claim and amount to the owner (and lender if known) within 90 days after finishing, by certified mail, tracked delivery or in person. Missing it can lose the lien.",
+    "citations": [
+      "770 ILCS 60/24"
+    ]
+  },
+  "bondClaim": {
+    "days": 180,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File a verified notice of claim within 180 days of last furnishing and send a copy to the GC within 10 days of filing. Suit within 1 year of last furnishing unless the bond allows longer.",
+    "citations": [
+      "30 ILCS 550/2"
+    ]
+  },
+  "preliminaryNotice": "No early-job notice found for commercial work. The 90-day subcontractor notice after finishing is the critical one. Owner-occupied single-family homes have a 60-day notice.",
+  "sources": [
+    {
+      "url": "https://ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2941",
+      "title": "815 ILCS 603",
+      "supports": "private cap, payment timing, interest"
+    },
+    {
+      "url": "https://saul.com/insights/blog/retainage-reform-illinois",
+      "title": "Saul Ewing: Illinois retainage reform",
+      "supports": "public 10/5% caps and dates"
+    },
+    {
+      "url": "https://ilga.gov/legislation/ilcs/documents/077000600K24.htm",
+      "title": "770 ILCS 60/24",
+      "supports": "90-day notice"
+    },
+    {
+      "url": "https://levelset.com/mechanics-lien/illinois-lien-law-faqs",
+      "title": "Levelset: Illinois lien law",
+      "supports": "4-month filing, suit deadlines"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/illinois-bond-claim-faqs/",
+      "title": "Levelset: Illinois bond claims",
+      "supports": "180-day claim, suit deadline"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Was the state-agency retainage bill (HB1224) signed?",
+    "Does the 4-month period run from your last work or from project completion?",
+    "Confirm interest and release rules for public jobs under the Local Government Prompt Payment Act."
+  ],
+  "asOf": "2027-01-02"
+}

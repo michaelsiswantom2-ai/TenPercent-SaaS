@@ -1,0 +1,80 @@
+{
+  "code": "FL",
+  "name": "Florida",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap on private retainage found.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory release period for private retainage confirmed.",
+    "interestAnnualPercent": null,
+    "interestNote": "No private retainage interest rate confirmed.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Public entity may withhold no more than 5% of each progress payment. Older local-government text allowing 10% appears superseded.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor pays subs within 10 days after receiving payment from the local government; retainage received for sub work must be passed on timely.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month, or the contract rate if higher (local government work under § 218.735).",
+    "citations": [
+      "Fla. Stat. § 255.078",
+      "Fla. Stat. § 218.735"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Record within 90 days after your final furnishing (or after termination of the prime contract, if earlier). Serve the owner before recording or within 15 days after.",
+    "citations": [
+      "Fla. Stat. § 713.08"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "Current § 255.05 notices apply to claimants not in privity with the contractor (45-day notice; notice of nonpayment within 90 days). A direct sub need not, but suit is due within 1 year of last work.",
+    "citations": [
+      "Fla. Stat. § 255.05"
+    ]
+  },
+  "preliminaryNotice": "Private work: serve a Notice to Owner within 45 days after first furnishing (and before the owner's final payment), by certified mail or actual delivery (§ 713.06). Without it a sub loses lien rights.",
+  "sources": [
+    {
+      "url": "https://m.flsenate.gov/statutes/255.078",
+      "title": "Fla. Stat. § 255.078",
+      "supports": "public 5% cap"
+    },
+    {
+      "url": "https://flsenate.gov/Laws/Statutes/2019/218.735",
+      "title": "Fla. Stat. § 218.735 (2019)",
+      "supports": "public sub payment and interest"
+    },
+    {
+      "url": "https://m.flsenate.gov/statutes/713.08",
+      "title": "Fla. Stat. § 713.08",
+      "supports": "90-day lien deadline"
+    },
+    {
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/255.05",
+      "title": "Fla. Stat. § 255.05",
+      "supports": "bond notices and suit"
+    },
+    {
+      "url": "https://www.floridabar.org/the-florida-bar-journal/here-comes-the-money-a-subcontractors-and-material-suppliers-guide-to-perfecting-construction-lien-and-bond-rights-under-florida-law/",
+      "title": "Florida Bar Journal (2002)",
+      "supports": "notice to owner; older bond view"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "A 2002 Florida Bar article says even a direct sub must serve a notice of nonpayment within 90 days on public bonds. Confirm; serving it anyway is cheap.",
+    "Confirm the sub payment timing and interest in the current § 218.735 and § 255.073 (the copy read was 2019).",
+    "Did any 2026 bill change private retainage?"
+  ],
+  "asOf": "2027-01-02"
+}

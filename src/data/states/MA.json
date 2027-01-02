@@ -1,0 +1,82 @@
+{
+  "code": "MA",
+  "name": "Massachusetts",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% of each progress payment. Applies only where the prime contract is $3,000,000 or more and not a 1-4 unit home. No statutory cap on smaller jobs.",
+    "releaseDays": 97,
+    "releaseTrigger": "substantial_completion",
+    "releaseNote": "Covered jobs only: retention can be applied for 60 days after substantial completion and is paid 30 days after the application, plus up to 7 days to reach a sub (about 97 days). Smaller jobs: follow the contract.",
+    "interestAnnualPercent": null,
+    "interestNote": "No statutory interest rate found for private retainage.",
+    "citations": [
+      "M.G.L. c.149, \u00a7 29F"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Retention limited to 5% of each periodic payment on covered public contracts.",
+    "releaseDays": 65,
+    "releaseTrigger": "sub_completion",
+    "releaseNote": "Sub's balance is due by the 65th day after the sub substantially completes, less the estimated cost of incomplete or unsatisfactory work. After day 70 a sub may demand direct payment from the public owner.",
+    "interestAnnualPercent": null,
+    "interestNote": "Variable: 3 points above the Boston Federal Reserve discount rate (reported for c.30 s.39K).",
+    "citations": [
+      "M.G.L. c.30, \u00a7 39F",
+      "M.G.L. c.30, \u00a7 39K"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Record a Notice of Contract by 90 days after last work (sooner if a notice of substantial completion is recorded: 60 days after it). Then record a Statement of Account (120 days after last work) and sue within 90 days of that.",
+    "citations": [
+      "M.G.L. c.254, \u00a7\u00a7 4, 8, 11"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub contracting directly with the general contractor needs no notice: file the petition in court within 1 year of last work if unpaid 65 days after due. Lower tiers must give written notice within 65 days of last work.",
+    "citations": [
+      "M.G.L. c.149, \u00a7 29"
+    ]
+  },
+  "preliminaryNotice": "Lower-tier claimants should send a Notice of Identification to the general contractor within 30 days of starting work. The recorded Notice of Contract is the key early step for all subs.",
+  "sources": [
+    {
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section29F",
+      "title": "M.G.L. c.149 s.29F",
+      "supports": "Private 5% cap and retention timeline"
+    },
+    {
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIII/Chapter30/Section39F",
+      "title": "M.G.L. c.30 s.39F",
+      "supports": "Public: sub balance due 65 days after sub completion"
+    },
+    {
+      "url": "https://levelset.com/retainage/massachusetts-retainage-faqs",
+      "title": "Levelset Massachusetts retainage FAQs",
+      "supports": "Public 5% cap and interest formula"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/massachusetts-lien-law-faqs/",
+      "title": "Levelset Massachusetts lien FAQs",
+      "supports": "Notice of contract and statement of account deadlines"
+    },
+    {
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section29",
+      "title": "M.G.L. c.149 s.29",
+      "supports": "Bond notice and one-year petition"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm the notice of contract deadlines against M.G.L. c.254 s.4 (secondary source only).",
+    "The 97-day private figure is computed from s.29F steps and assumes no dispute.",
+    "Public retainage items for incomplete work are paid later; confirm timing."
+  ],
+  "asOf": "2027-01-02"
+}

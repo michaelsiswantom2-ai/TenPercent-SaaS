@@ -1,0 +1,75 @@
+{
+  "code": "UT",
+  "name": "Utah",
+  "private": {
+    "capPercent": 5,
+    "capNote": "No more than 5% of each payment, and 5% of the total price.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Pay each sub its share within 10 days after receiving retention.",
+    "interestAnnualPercent": null,
+    "interestNote": "Retention sits in an interest-bearing account and the interest is shared pro rata with subs. No fixed late rate verified.",
+    "citations": [
+      "Utah Code \u00a7 13-8-5"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "No more than 5% of each payment, and 5% of the total price.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Pay each sub its share within 10 days after receiving retention.",
+    "interestAnnualPercent": null,
+    "interestNote": "Retention sits in an interest-bearing account and the interest is shared pro rata with subs. No fixed late rate verified.",
+    "citations": [
+      "Utah Code \u00a7 13-8-5"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "180 days after final completion, but only 90 days after a Notice of Completion is filed. 90 days from final completion is used to be early.",
+    "citations": [
+      "Utah Code \u00a7 38-1a-502"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No bond notice found. Suit within 1 year after your last work, once unpaid 90 days.",
+    "citations": [
+      "Utah Code \u00a7 63G-6a-1103"
+    ]
+  },
+  "preliminaryNotice": "File a preliminary notice in the State Construction Registry within 20 days after starting work; late filing only protects work from 5 days after filing.",
+  "sources": [
+    {
+      "url": "https://le.utah.gov/xcode/Title13/Chapter8/C13-8-S5_2023022720230227.html",
+      "title": "Utah Code \u00a7 13-8-5",
+      "supports": "5% cap, 10-day release"
+    },
+    {
+      "url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0040.pdf",
+      "title": "Utah H.B. 40 (2026)",
+      "supports": "Amends \u00a7 13-8-5; cap and 10-day rule unchanged"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/utah-lien-law-faqs/",
+      "title": "Levelset Utah lien FAQ",
+      "supports": "Lien deadlines, preliminary notice"
+    },
+    {
+      "url": "https://codes.findlaw.com/ut/title-63g-general-government/ut-code-sect-63g-6a-1103/",
+      "title": "Utah Code \u00a7 63G-6a-1103",
+      "supports": "Public bond suit limit"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "The \u00a7 13-8-5 page read is marked superseded on 1/1/2027; the H.B. 40 excerpt shows only technical changes, but read the current text.",
+    "Whether local-government bond claims follow Utah Code title 14 instead."
+  ],
+  "asOf": "2027-01-02"
+}

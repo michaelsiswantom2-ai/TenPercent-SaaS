@@ -1,0 +1,86 @@
+{
+  "code": "ME",
+  "name": "Maine",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap found.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor pays subs within 7 days after receiving retainage. Owner must pay retainage to the contractor within 30 days after final acceptance.",
+    "interestAnnualPercent": null,
+    "interestNote": "Late sub payments bear the variable judgment rate (14 M.R.S. 1602-C). Wrongfully withheld sums also carry a 1% a month penalty and attorney fees.",
+    "citations": [
+      "10 M.R.S. 1114",
+      "10 M.R.S. 1116",
+      "10 M.R.S. 1118"
+    ]
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "No statutory cap found.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor pays subs within 7 days after receiving retainage. Owner must pay retainage to the contractor within 30 days after final acceptance. The chapter covers state and local owners but not Transportation Department contracts.",
+    "interestAnnualPercent": null,
+    "interestNote": "Late sub payments bear the variable judgment rate (14 M.R.S. 1602-C). Wrongfully withheld sums also carry a 1% a month penalty and attorney fees.",
+    "citations": [
+      "10 M.R.S. 1114",
+      "10 M.R.S. 1116",
+      "10 M.R.S. 1118"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Record a sworn lien statement within 90 days of last work and mail a copy to the owner. A lawsuit must be filed within 120 days of last work, so do not wait.",
+    "citations": [
+      "10 M.R.S. 3253",
+      "10 M.R.S. 3255"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub hired directly by the general contractor needs no bond notice. Lower tiers must send written notice within 90 days of last work. Suit on the bond is due within 1 year of last work.",
+    "citations": [
+      "14 M.R.S. 871"
+    ]
+  },
+  "preliminaryNotice": "None required. Optional written notice to the owner (with statutory warning) can protect the amount available to your lien. Owners can disclaim future liability by written notice.",
+  "sources": [
+    {
+      "url": "https://legislature.maine.gov/statutes/10/title10ch201-A.pdf",
+      "title": "10 M.R.S. ch. 201-A",
+      "supports": "Retainage release, 7 days to subs, interest and penalty, no cap"
+    },
+    {
+      "url": "https://www.legislature.maine.gov/legis/statutes/14/title14sec871.html",
+      "title": "14 M.R.S. 871",
+      "supports": "Bond notice and one-year suit"
+    },
+    {
+      "url": "https://legislature.maine.gov/statutes/10/title10sec3255.html",
+      "title": "10 M.R.S. 3255",
+      "supports": "120 days to sue on lien"
+    },
+    {
+      "url": "https://ezel.ai/surveys/mechanics-lien-deadlines/maine",
+      "title": "Ezel: Maine lien deadlines",
+      "supports": "90-day recording under 3253"
+    },
+    {
+      "url": "https://www.siteline.com/mechanics-lien-rights/maine",
+      "title": "Siteline: Maine lien rights",
+      "supports": "90 days to record, 120 to sue"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "A lien lawsuit is due 120 days after last work.",
+    "Confirm no retainage cap has been enacted since the official text shown (no 2023-2026 amendments listed).",
+    "Transportation Department contracts follow separate rules."
+  ],
+  "asOf": "2027-01-02"
+}

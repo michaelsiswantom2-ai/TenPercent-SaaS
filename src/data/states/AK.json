@@ -1,0 +1,80 @@
+{
+  "code": "AK",
+  "name": "Alaska",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap found for private work; the contract controls.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory period found for private work.",
+    "interestAnnualPercent": null,
+    "interestNote": "No private retainage interest rule found.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "No statutory cap found on retainage withheld from subs.",
+    "releaseDays": 8,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Within 8 WORKING days after the prime gets final payment, or after the AS 36.25.020(b) notice period expires, whichever is later.",
+    "interestAnnualPercent": 10.5,
+    "interestNote": "Late payments accrue interest at the AS 45.45.010(a) rate, 10.5% a year; interest also applies to retainage withheld.",
+    "citations": [
+      "Alaska Stat. \u00a7 36.90.210",
+      "Alaska Stat. \u00a7 45.45.010(a)"
+    ]
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "120 days after last work. If the owner records a notice of completion, some claimants (e.g., no notice of right to lien given) have only 15 days from that recording to record a lien or notice. Check for one.",
+    "citations": [
+      "Alaska Stat. \u00a7 34.35.068"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No bond notice required if you contracted directly with the bonded prime. Claimants without a contract with the prime must give notice within 90 days of last work. Suit: within 1 year after final settlement of the contract.",
+    "citations": [
+      "Alaska Stat. \u00a7 36.25.020"
+    ]
+  },
+  "preliminaryNotice": "Recording a Notice of Right to Lien (AS 34.35.064) is optional but protects against the 15-day window after an owner's notice of completion; record it early.",
+  "sources": [
+    {
+      "url": "https://codes.findlaw.com/ak/title-36-public-contracts/ak-st-sect-36-90-210/",
+      "title": "AS 36.90.210",
+      "supports": "public release and interest"
+    },
+    {
+      "url": "https://law.justia.com/codes/alaska/2022/title-45/chapter-45/article-1/section-45-45-010",
+      "title": "AS 45.45.010",
+      "supports": "10.5% rate"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/alaska-retainage-faqs",
+      "title": "Levelset: Alaska retainage",
+      "supports": "no private regulation"
+    },
+    {
+      "url": "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-35-068/",
+      "title": "AS 34.35.068",
+      "supports": "lien deadline and notice of completion"
+    },
+    {
+      "url": "https://codes.findlaw.com/ak/title-36-public-contracts/ak-st-sect-36-25-020/",
+      "title": "AS 36.25.020",
+      "supports": "bond notice and suit deadline"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Levelset describes the public sub release as the later of 8 working days after final payment or 90 days after last furnishing; confirm.",
+    "Confirm no private prompt-payment or retainage statute applies.",
+    "The app counts releaseDays as calendar days; the statute uses working days."
+  ],
+  "asOf": "2027-01-02"
+}

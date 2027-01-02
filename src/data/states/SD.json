@@ -1,0 +1,69 @@
+{
+  "code": "SD",
+  "name": "South Dakota",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap on private work (per Levelset).",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory release deadline on private work.",
+    "interestAnnualPercent": null,
+    "interestNote": "No private retainage interest rule found.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "No general cap verified. A county-building statute (\u00a7 7-25-10) uses a sliding scale; it does not apply to all public work.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "County work: final payment due 60 days after completion. No general sub release date verified.",
+    "interestAnnualPercent": null,
+    "interestNote": "No general fixed rate verified.",
+    "citations": [
+      "S.D. Codified Laws \u00a7 7-25-10"
+    ]
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File within 120 days after your last labor or materials. Suit within 30 days if the owner serves a written demand.",
+    "citations": [
+      "S.D. Codified Laws \u00a7 44-9-15"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No bond notice period appears in ch. 5-21 as read. If the public body does not sue within 6 months of final settlement, a supplier may sue; claims must be filed within 1 year of completion.",
+    "citations": [
+      "S.D. Codified Laws \u00a7\u00a7 5-21-5, 5-21-6"
+    ]
+  },
+  "preliminaryNotice": "None for a sub contracted with the prime (per Levelset). Lower tiers need notice only if a Notice of Commencement was posted.",
+  "sources": [
+    {
+      "url": "https://sdlegislature.gov/api/Statutes/5-21.html?all=true",
+      "title": "SDCL ch. 5-21",
+      "supports": "Bond claim process and 1-year limit"
+    },
+    {
+      "url": "https://levelset.com/retainage/south-dakota-retainage-faqs/",
+      "title": "Levelset South Dakota retainage FAQ",
+      "supports": "No private rule; county retainage schedule"
+    },
+    {
+      "url": "https://levelset.com/mechanics-lien/south-dakota-lien-law-faqs",
+      "title": "Levelset South Dakota lien FAQ",
+      "supports": "120-day filing and preliminary notice"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Whether any public payment-bond claim notice applies (Levelset bond page not read).",
+    "Current public retainage rules for state and local work.",
+    "Whether a 2024-2026 law added a retainage cap."
+  ],
+  "asOf": "2027-01-02"
+}

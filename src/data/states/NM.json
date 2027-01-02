@@ -1,0 +1,70 @@
+{
+  "code": "NM",
+  "name": "New Mexico",
+  "private": {
+    "capPercent": 0,
+    "capNote": "Retainage is prohibited on private work.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Subs must be paid within 7 days after the contractor receives payment. A contractual closeout payment after substantial completion may be allowed.",
+    "interestAnnualPercent": 18,
+    "interestNote": "1.5% a month on late payments to subs, from the 8th day.",
+    "citations": [
+      "NMSA \u00a7 57-28-5"
+    ]
+  },
+  "public": {
+    "capPercent": 0,
+    "capNote": "Retainage is generally prohibited on public work; road projects may hold up to 5%.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Subs must be paid within 7 days after the contractor receives payment. A contractual closeout payment after substantial completion may be allowed.",
+    "interestAnnualPercent": 18,
+    "interestNote": "1.5% a month on late payments to subs, from the 8th day.",
+    "citations": [
+      "NMSA \u00a7 57-28-5"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "File within 90 days after completion of the building or improvement (not your own last work). File earlier if unsure when the project was completed.",
+    "citations": [
+      "NMSA \u00a7 48-2-6"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub hired directly by the prime has no fixed notice deadline (90 days is recommended). Lower tiers must notify the prime within 90 days. Suit within 1 year after final settlement of the contract.",
+    "citations": [
+      "NMSA \u00a7 13-4-19"
+    ]
+  },
+  "preliminaryNotice": "Claimants not contracting directly with the original contractor (claims over $5,000, not small residential) should give a notice of right to claim a lien within 60 days of first furnishing.",
+  "sources": [
+    {
+      "url": "https://www.levelset.com/retainage/new-mexico-retainage-faqs/",
+      "title": "Levelset New Mexico retainage FAQs",
+      "supports": "Retainage ban, 7 days to subs, 1.5% a month"
+    },
+    {
+      "url": "https://ezel.ai/surveys/mechanics-lien-deadlines/new-mexico",
+      "title": "Ezel: New Mexico lien deadlines",
+      "supports": "90 days after completion; 60-day notice"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/new-mexico-bond-claim-faqs/",
+      "title": "Levelset New Mexico bond claim FAQs",
+      "supports": "No notice for direct subs; 1-year suit"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Read NMSA 57-28-5 text to confirm the retainage ban and closeout payment rules.",
+    "Confirm the lien completion trigger under NMSA 48-2-6."
+  ],
+  "asOf": "2027-01-02"
+}

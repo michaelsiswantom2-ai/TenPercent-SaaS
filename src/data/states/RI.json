@@ -1,0 +1,80 @@
+{
+  "code": "RI",
+  "name": "Rhode Island",
+  "private": {
+    "capPercent": 5,
+    "capNote": "No more than 5% of any progress payment. RIDOT contracts are exempt.",
+    "releaseDays": 90,
+    "releaseTrigger": "substantial_completion",
+    "releaseNote": "A party may apply for retainage 60 days after substantial completion; payment is due within 30 days of the application. Lower tiers may get up to 7 extra days. You must apply.",
+    "interestAnnualPercent": null,
+    "interestNote": "The statute page showed no interest rule. Levelset states 10% a year; unconfirmed for private work.",
+    "citations": [
+      "R.I. Gen. Laws \u00a7 37-12-10.1"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "5% cap on public work (\u00a7 37-12-10 for certain sewer, water and smaller contracts; \u00a7 37-12-10.1 for others).",
+    "releaseDays": 90,
+    "releaseTrigger": "substantial_completion",
+    "releaseNote": "Apply 60 days after substantial completion, paid within 30 days. Levelset gives 90 days after acceptance for \u00a7 37-12-10 contracts. Primes pay subs within 7 days of state payment (2024).",
+    "interestAnnualPercent": 10,
+    "interestNote": "10% a year on late public retainage under \u00a7 37-12-10, per Levelset; not checked in statute.",
+    "citations": [
+      "R.I. Gen. Laws \u00a7\u00a7 37-12-10, 37-12-10.1, 42-11.1-3"
+    ]
+  },
+  "lien": {
+    "days": 200,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Mail a sworn notice of intention to the owner (registered or certified) and file a copy in the land evidence records within 200 days after your work. Then file suit and lis pendens within 40 days of recording.",
+    "citations": [
+      "R.I. Gen. Laws \u00a7 34-28-4"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "The 90-day notice applies to those without a direct contract with the prime, so a first-tier sub needs none. Sue more than 90 days and less than 2 years after your last work (the bond may set other limits).",
+    "citations": [
+      "R.I. Gen. Laws \u00a7 37-12-2"
+    ]
+  },
+  "preliminaryNotice": "No early notice found for subcontractors.",
+  "sources": [
+    {
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE37/37-12/37-12-10.1.htm",
+      "title": "R.I. Gen. Laws \u00a7 37-12-10.1",
+      "supports": "5% cap; release by application; exemptions"
+    },
+    {
+      "url": "https://webserver.rilegislature.gov/PublicLaws/law24/law24229.htm",
+      "title": "R.I. P.L. 2024 ch. 229",
+      "supports": "2024: prime pays subs within 7 days of state payment"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/rhode-island-retainage-faqs/",
+      "title": "Levelset Rhode Island retainage FAQ",
+      "supports": "10% interest; 90 days after acceptance"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/rhode-island-lien-law-faqs/",
+      "title": "Levelset Rhode Island lien FAQ",
+      "supports": "200-day notice of intention, 40-day suit"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/rhode-island-bond-claim-faqs/",
+      "title": "Levelset Rhode Island bond claim FAQ",
+      "supports": "Bond notice and suit limits"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Private late-payment interest: Levelset says 10%, the statute page shows none.",
+    "Which private contracts \u00a7 37-12-10.1 reaches, and its effective date."
+  ],
+  "asOf": "2027-01-02"
+}

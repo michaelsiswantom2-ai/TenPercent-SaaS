@@ -1,0 +1,1 @@
+ALTER TABLE "accounting_connection" ADD COLUMN "last_attempt_at" timestamp with time zone;

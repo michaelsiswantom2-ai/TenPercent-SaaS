@@ -1,0 +1,64 @@
+{
+  "code": "NH",
+  "name": "New Hampshire",
+  "private": {
+    "capPercent": null,
+    "capNote": "No private retainage statute found; the contract controls.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory release period for a sub found; follow the contract.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "No statutory percentage cap found. State contracts over $500,000 allow securities in place of retainage.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory release period for a sub found; follow the contract.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": [
+      "N.H. RSA 21-I:20"
+    ]
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "The lien lasts only 120 days after last work and must be secured by court attachment within that time. This is not a simple recording; see a lawyer early.",
+    "citations": [
+      "N.H. RSA 447:9"
+    ]
+  },
+  "bondClaim": {
+    "days": 90,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "File the claim within 90 days after the project is completed and accepted (with the office matching the public owner), mail copies to contractor and surety, then petition superior court within 1 year of filing.",
+    "citations": [
+      "N.H. RSA 447:17",
+      "N.H. RSA 447:18"
+    ]
+  },
+  "preliminaryNotice": "Subs must give the owner written notice of a lien claim, ideally before starting. Late notice reaches only amounts still owed the contractor. Give an account every 30 days.",
+  "sources": [
+    {
+      "url": "https://gc.nh.gov/rsa/html/XLI/447/447-mrg.htm",
+      "title": "N.H. RSA ch. 447",
+      "supports": "120-day lien, subcontractor notice, 90-day public bond claim"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/new-hampshire-retainage-faqs/",
+      "title": "Levelset New Hampshire retainage FAQs",
+      "supports": "No private retainage statute; public has no rate cap"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm how the lien is perfected by attachment (RSA 447:10).",
+    "Retainage points come from a secondary source."
+  ],
+  "asOf": "2027-01-02"
+}

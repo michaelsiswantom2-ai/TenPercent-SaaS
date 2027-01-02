@@ -1,0 +1,89 @@
+{
+  "code": "CO",
+  "name": "Colorado",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% of completed work on private contracts of $150,000 or more (subcontracts under a covered prime are covered whatever their size). Excludes residences of 4 units or fewer.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No fixed release period found; retainage is tied to satisfactory completion, which the contract should define.",
+    "interestAnnualPercent": null,
+    "interestNote": "No retainage interest rate found for private work.",
+    "citations": [
+      "Colo. Rev. Stat. §§ 38-46-102, 38-46-103"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Up to 5% on public contracts over $150,000.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor pays subs within 7 calendar days of receiving payment for amounts in the sub's request (after the sub supplies its supplier list). Owner settles within 60 days of final acceptance.",
+    "interestAnnualPercent": 15,
+    "interestNote": "15% a year or the contract rate if higher, on late payments to subs.",
+    "citations": [
+      "Colo. Rev. Stat. § 24-91-103"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": 4,
+    "trigger": "sub_last_furnishing",
+    "note": "File the lien statement within 4 months after your last labor or materials. Day or piece laborers without materials have a shorter period.",
+    "citations": [
+      "Colo. Rev. Stat. § 38-22-109"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": 10,
+    "note": "Serve a notice of intent on the owner and prime contractor at least 10 days before filing the lien, by personal service or certified/registered mail, and file proof of service with the lien.",
+    "citations": [
+      "Colo. Rev. Stat. § 38-22-109(3)"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": "other",
+    "note": "File a verified statement of claim with the public body any time up to final settlement (watch for the published date). Suit within 90 days after final settlement.",
+    "citations": [
+      "Colo. Rev. Stat. § 38-26-107"
+    ]
+  },
+  "preliminaryNotice": "No early-job preliminary notice found. A notice of intent is required at least 10 days before filing a lien.",
+  "sources": [
+    {
+      "url": "https://www.womblebonddickinson.com/sites/default/files/2026-11/Construction%20Laws%20and%20Customs%20Colorado.pdf",
+      "title": "Womble Bond Dickinson: Colorado",
+      "supports": "private 5% cap, public interest"
+    },
+    {
+      "url": "https://bhfs.com/insights/alerts-articles/2021/practical-implications-of-colorado-s-new-retainage-law-for-private-construction-projects",
+      "title": "Brownstein: Colorado retainage law",
+      "supports": "private thresholds and exclusions"
+    },
+    {
+      "url": "https://colorado.public.law/statutes/crs_24-91-103",
+      "title": "C.R.S. § 24-91-103",
+      "supports": "public cap, sub payment, interest"
+    },
+    {
+      "url": "https://colorado.public.law/statutes/crs_38-22-109",
+      "title": "C.R.S. § 38-22-109",
+      "supports": "lien deadline, notice of intent"
+    },
+    {
+      "url": "https://law.justia.com/codes/colorado/2021/title-38/article-26/section-38-26-107/",
+      "title": "C.R.S. § 38-26-107",
+      "supports": "bond claim timing"
+    }
+  ],
+  "confidence": "high",
+  "openQuestions": [
+    "When is final settlement scheduled? Missing it can end the bond claim.",
+    "How does the contract define satisfactory completion for retainage release?",
+    "The $150,000 threshold: one source says over, another excludes only under."
+  ],
+  "asOf": "2027-01-02"
+}

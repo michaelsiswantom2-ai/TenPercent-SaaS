@@ -1,0 +1,81 @@
+{
+  "code": "AR",
+  "name": "Arkansas",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap found for private work.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory period found; the contract controls.",
+    "interestAnnualPercent": null,
+    "interestNote": "No private retainage interest rule found.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Public owner retains 5% and contractor retains 5% from subs; no further retainage from a sub once it is 50% complete and the contractor approves.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Agency pays the prime within 30 days after completion. No period stated for the prime to pay subs.",
+    "interestAnnualPercent": null,
+    "interestNote": "No interest rate found.",
+    "citations": [
+      "Ark. Code § 22-9-604"
+    ]
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "120 days after last work. Also: a notice of nonpayment to the owner is due within 75 days of last work on commercial jobs, and a 10-day notice of intent before filing.",
+    "citations": [
+      "Ark. Code § 18-44-117",
+      "Ark. Code § 18-44-115"
+    ]
+  },
+  "lienNotice": {
+    "days": 75,
+    "daysBeforeLien": 10,
+    "note": "Notice of nonpayment to the owner within 75 days of your last work on commercial jobs. A notice of intent is also due at least 10 days before filing.",
+    "citations": [
+      "Ark. Code § 18-44-115"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "The 90-day notice applies only to claimants with no contract with the prime. Suit on the bond: within 1 year from final payment or the prime ceasing work, whichever is first. ARDOT contracts differ.",
+    "citations": []
+  },
+  "preliminaryNotice": "Commercial private work: notice of nonpayment to the owner within 75 days after last furnishing (Ark. Code § 18-44-115), and notice of intent to file lien at least 10 days before filing. No pre-work notice required on commercial jobs.",
+  "sources": [
+    {
+      "url": "https://codes.findlaw.com/ar/title-22-public-property/ar-code-sect-22-9-604/",
+      "title": "Ark. Code § 22-9-604",
+      "supports": "public cap and release"
+    },
+    {
+      "url": "https://levelset.com/retainage/arkansas-retainage-faqs/",
+      "title": "Levelset: Arkansas retainage",
+      "supports": "no private cap"
+    },
+    {
+      "url": "https://jdsupra.com/legalnews/deadlines-for-mechanics-liens-and-62278",
+      "title": "JD Supra: Arkansas lien deadlines",
+      "supports": "lien 120 days, 75-day notice, 10-day notice"
+    },
+    {
+      "url": "https://levelset.com/bond-claim/arkansas-bond-claim-faqs",
+      "title": "Levelset: Arkansas bond claims",
+      "supports": "bond notice and suit deadline"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Treat the 75-day notice of nonpayment as the real first deadline for a lien; confirm it applies to your project.",
+    "Confirm no private retainage law was enacted in 2025.",
+    "Which statute governs the bond on this public job (ARDOT is excluded from the general one)?"
+  ],
+  "asOf": "2027-01-02"
+}

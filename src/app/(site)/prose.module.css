@@ -1,0 +1,17 @@
+/* Long reading pages: guides, terms and privacy. */
+.prose { padding-block: var(--s6) var(--s8); }
+.prose h2 { margin-top: var(--s7); }
+.prose h3 { margin-top: var(--s5); }
+.prose ul, .prose ol { max-width: 68ch; padding-left: 1.25rem; }
+.prose li + li { margin-top: var(--s2); }
+.prose li { overflow-wrap: anywhere; }
+.crumbs { font-size: 0.875rem; }
+.letter {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  padding: var(--s4);
+  margin-bottom: 0;
+}

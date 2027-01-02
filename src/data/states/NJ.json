@@ -1,0 +1,75 @@
+{
+  "code": "NJ",
+  "name": "New Jersey",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory private retainage cap; the contract controls.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "If the contract is silent, each tier passes payment down within 10 days of receiving it.",
+    "interestAnnualPercent": null,
+    "interestNote": "Rate not confirmed.",
+    "citations": [
+      "N.J.S.A. 2A:30A-2"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Varies by owner: county/municipal 2%; state highway 2% (can rise to 4%); school boards 2% or 5% depending on bond and balance.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Subs paid within 10 days of the contractor's receipt. County/municipal owners release within 45 days of final acceptance.",
+    "interestAnnualPercent": null,
+    "interestNote": "Rate not confirmed.",
+    "citations": [
+      "N.J.S.A. 40A:11-16.3",
+      "N.J.S.A. 27:7-34",
+      "N.J.S.A. 18A:18A-40.3",
+      "N.J.S.A. 2A:30A-2"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Record the lien claim with the county clerk within 90 days of last work, then serve it within 10 days. Suit within 1 year of last work.",
+    "citations": [
+      "N.J.S.A. 2A:44A-6",
+      "N.J.S.A. 2A:44A-14"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": 9,
+    "trigger": "sub_last_furnishing",
+    "note": "Send a statement of amount due to the sureties. The law allows 1 year from last work, but suit cannot start until 90 days after the statement and must start within that same year, so send it by 9 months.",
+    "citations": [
+      "N.J.S.A. 2A:44-145"
+    ]
+  },
+  "preliminaryNotice": "Commercial lien claims need no preliminary notice. Residential work requires a Notice of Unpaid Balance. Lower-tier bond claimants should give written notice before starting, or rights run only from the notice date.",
+  "sources": [
+    {
+      "url": "https://levelset.com/retainage/new-jersey-retainage-faqs",
+      "title": "Levelset New Jersey retainage FAQs",
+      "supports": "No private cap; public caps; 10 days to subs"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/new-jersey-lien-law-faqs",
+      "title": "Levelset New Jersey lien FAQs",
+      "supports": "90-day lien filing"
+    },
+    {
+      "url": "https://law.justia.com/codes/new-jersey/title-2a/section-2a-44-145/",
+      "title": "N.J.S.A. 2A:44-145",
+      "supports": "Bond statement and suit timing"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "The 9-month figure is derived, not stated in the statute; confirm.",
+    "Confirm public caps for the particular owner.",
+    "Confirm no 2025-2026 bill on retainage was enacted."
+  ],
+  "asOf": "2027-01-02"
+}

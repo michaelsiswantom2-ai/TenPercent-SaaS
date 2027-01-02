@@ -1,0 +1,74 @@
+{
+  "code": "NE",
+  "name": "Nebraska",
+  "private": {
+    "capPercent": 10,
+    "capNote": "Up to 10%; after 50% completion no more than 5% of later payments if assurances of performance are given.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Owner releases within 45 days after substantial completion; contractor pays subs within 10 days of receiving it. Up to 125% of unfinished work may be held.",
+    "interestAnnualPercent": null,
+    "interestNote": "Late-payment rate not confirmed.",
+    "citations": [
+      "Neb. Rev. Stat. \u00a7\u00a7 45-1204"
+    ]
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "No public retainage statute found; check the contract.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory period confirmed for public work.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate confirmed.",
+    "citations": []
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Record the construction lien within 120 days after final furnishing.",
+    "citations": [
+      "Neb. Rev. Stat. \u00a7 52-137"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub hired directly by the prime needs no notice. Lower tiers must give notice to the contractor within 4 months of last work. Check the bond for the suit deadline.",
+    "citations": [
+      "Neb. Rev. Stat. \u00a7 52-118.01"
+    ]
+  },
+  "preliminaryNotice": "No general preliminary notice confirmed for commercial subs. Residential projects have separate owner-notice rules.",
+  "sources": [
+    {
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=45-1204",
+      "title": "Neb. Rev. Stat. 45-1204",
+      "supports": "10% cap, 5% after half done, 125% after completion"
+    },
+    {
+      "url": "https://levelset.com/retainage/nebraska-retainage-faqs",
+      "title": "Levelset Nebraska retainage FAQs",
+      "supports": "45-day owner release, 10 days to subs; no public retainage statute"
+    },
+    {
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=52-137",
+      "title": "Neb. Rev. Stat. 52-137",
+      "supports": "120-day lien recording"
+    },
+    {
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=52-118.01",
+      "title": "Neb. Rev. Stat. 52-118.01",
+      "supports": "Bond notice only for claimants without a prime contract"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm whether the Nebraska Construction Prompt Pay Act (interest, public work) applies to your contract.",
+    "Confirm public-work retainage rules.",
+    "Confirm the bond suit deadline."
+  ],
+  "asOf": "2027-01-02"
+}

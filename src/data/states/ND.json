@@ -1,0 +1,78 @@
+{
+  "code": "ND",
+  "name": "North Dakota",
+  "private": {
+    "capPercent": 10,
+    "capNote": "Owner may hold 10% of each estimate until the work is 50% complete, then nothing further. The statute speaks of the contractor, not expressly of subcontracts.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "No statutory date for paying a sub's retainage on private work was found.",
+    "interestAnnualPercent": null,
+    "interestNote": "No late-payment rate for private subcontract retainage was found. The owner owes the contractor any investment earnings on retainage.",
+    "citations": [
+      "N.D. Cent. Code § 43-07-23"
+    ]
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "10% of each estimate until the project is 50% complete; no more after that unless progress is unsatisfactory. Up to 95% of retained funds may be paid at 95% completion.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Final payment to the prime follows completion, acceptance and releases. No set date for the sub's share was found.",
+    "interestAnnualPercent": null,
+    "interestNote": "Public owner interest on late estimates is 2 points below the Bank of North Dakota prime rate, so it varies. It is owed to the contractor.",
+    "citations": [
+      "N.D. Cent. Code §§ 48-01.2-13, 48-01.2-14"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Record within 90 days. Late recording does not defeat the lien except against purchasers and certain others; never past 3 years from first furnishing. Written notice to the owner by certified mail at least 10 days before recording.",
+    "citations": [
+      "N.D. Cent. Code §§ 35-27-02, 35-27-14"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": 10,
+    "note": "Written notice of intent to the owner, by certified mail, at least 10 days before you record the lien.",
+    "citations": [
+      "N.D. Cent. Code §§ 35-27-02, 35-27-14"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub contracted directly with the prime needs no bond notice (the 90-day notice applies to those who contracted with a subcontractor). Suit must be filed within 1 year after completion and acceptance of the project.",
+    "citations": [
+      "N.D. Cent. Code §§ 48-01.2-11, 48-01.2-12"
+    ]
+  },
+  "preliminaryNotice": "Private lien: written notice of intent to claim a lien to the owner, by certified mail, at least 10 days before recording. Public bond: none for a first-tier sub.",
+  "sources": [
+    {
+      "url": "https://www.ndlegis.gov/cencode/T43C07.pdf",
+      "title": "N.D.C.C. ch. 43-07",
+      "supports": "10% retainage until 50% complete"
+    },
+    {
+      "url": "https://ndlegis.gov/cencode/t48c01-2.pdf",
+      "title": "N.D.C.C. ch. 48-01.2",
+      "supports": "Public retainage, interest, bond notice and suit limit"
+    },
+    {
+      "url": "https://ndlegis.gov/api/cencode/t35c27.pdf",
+      "title": "N.D.C.C. ch. 35-27",
+      "supports": "10-day notice, 90-day filing, 3-year limit"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Whether § 43-07-23 limits retainage a prime withholds from a subcontractor.",
+    "Statute pages were read through a summarizing tool; confirm wording and any 2025 session changes."
+  ],
+  "asOf": "2027-01-02"
+}

@@ -1,0 +1,79 @@
+{
+  "code": "MO",
+  "name": "Missouri",
+  "private": {
+    "capPercent": 10,
+    "capNote": "No more than 10% of each payment unless there is a default. Check which residential jobs are excluded.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Owner releases retainage within 30 days of substantial completion, less 150% of remaining work; contractor then pays each sub within 7 days.",
+    "interestAnnualPercent": null,
+    "interestNote": "Rate not confirmed for private retainage.",
+    "citations": [
+      "RSMo §§ 436.303, 436.324"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Generally 5% of contract or subcontract value; up to 10% where no bond is required (contract of $50,000 or less).",
+    "releaseDays": 15,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor pays subs within 15 days after receiving payment. Owner pays retainage within 30 days of the due date.",
+    "interestAnnualPercent": 18,
+    "interestNote": "1.5% a month on late payments to subs.",
+    "citations": [
+      "RSMo § 34.057"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": 6,
+    "trigger": "sub_last_furnishing",
+    "note": "6 months from your last work. Give the owner 10 days' written notice before filing; sue within 6 months after filing.",
+    "citations": [
+      "RSMo §§ 429.080, 429.100, 429.170"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": 10,
+    "note": "Written notice to the owner at least 10 days before you file the lien.",
+    "citations": [
+      "RSMo §§ 429.080, 429.100, 429.170"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No statutory notice for a sub hired by the prime; only remote suppliers must notify within 90 days. Read the bond and calendar the suit deadline.",
+    "citations": [
+      "RSMo § 107.170"
+    ]
+  },
+  "preliminaryNotice": "Written notice to the owner at least 10 days before filing a lien. The general contractor's consent-of-owner and residential rules differ for homes.",
+  "sources": [
+    {
+      "url": "https://www.levelset.com/retainage/missouri-retainage-faqs/",
+      "title": "Levelset Missouri retainage FAQs",
+      "supports": "Private 10% and public 5% caps, sub timing, interest"
+    },
+    {
+      "url": "https://ezel.ai/surveys/mechanics-lien-deadlines/missouri",
+      "title": "Ezel: Missouri lien deadlines",
+      "supports": "6-month lien and 10-day notice"
+    },
+    {
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=107.170",
+      "title": "RSMo 107.170",
+      "supports": "Only remote suppliers need bond notice"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm the private statute (RSMo 436.300-436.336) text, exclusions and any late-payment interest.",
+    "Confirm suit deadline on the payment bond (RSMo 522.300).",
+    "2026 bills (e.g. SB 1452) were seen but not checked for enactment."
+  ],
+  "asOf": "2027-01-02"
+}

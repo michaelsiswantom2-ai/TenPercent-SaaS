@@ -1,0 +1,82 @@
+{
+  "code": "NY",
+  "name": "New York",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% of the contract sum on private contracts of $150,000 or more (since Nov. 17, 2023; higher retainage clauses are void in contracts from Dec. 19, 2025).",
+    "releaseDays": 30,
+    "releaseTrigger": "final_completion",
+    "releaseNote": "Owner must release retainage to the contractor within 30 days after final approval of the work. The contractor then passes down the sub's share; no sub day count confirmed.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month on retainage not released as required.",
+    "citations": [
+      "N.Y. Gen. Bus. Law \u00a7\u00a7 756-a, 756-c"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Local public work: 5% from subs, up to 10% if the sub could not provide both bonds.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor must pay each sub within 7 calendar days of receiving payment from the public owner.",
+    "interestAnnualPercent": null,
+    "interestNote": "Statutory rate under GBL 756-b; figure not confirmed here.",
+    "citations": [
+      "N.Y. Gen. Mun. Law \u00a7 106-b",
+      "N.Y. State Fin. Law \u00a7 139-f"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": 8,
+    "trigger": "sub_last_furnishing",
+    "note": "8 months after last work or materials (4 months for a single-family home). A lien for retainage only may be filed within 90 days after it was due for release.",
+    "citations": [
+      "N.Y. Lien Law \u00a7 10"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub with a direct contract with the prime needs no notice. Lower tiers must notify within 120 days of last work. Suit within 1 year after the public work is completed and accepted.",
+    "citations": [
+      "N.Y. State Fin. Law \u00a7 137"
+    ]
+  },
+  "preliminaryNotice": "No preliminary notice is generally needed for a sub's lien; check local rules.",
+  "sources": [
+    {
+      "url": "https://www.hklaw.com/en/insights/publications/2024/01/new-yorks-5-percent-retainage-law-underscores-construction",
+      "title": "Holland & Knight: NY 5% retainage law",
+      "supports": "5% cap, $150,000 threshold, 30-day owner release, 1% a month"
+    },
+    {
+      "url": "https://www.troutman.com/insights/new-york-further-tightens-2023-retainage-law-5-cap-on-retainage-cannot-be-increased-in-private-construction-contracts/",
+      "title": "Troutman: 2025 amendment",
+      "supports": "Dec. 2025 change voiding higher retainage"
+    },
+    {
+      "url": "https://www.nysenate.gov/legislation/laws/GMU/106-B",
+      "title": "N.Y. Gen. Mun. Law 106-b",
+      "supports": "Local public work: 5%/10%, 7 days to subs"
+    },
+    {
+      "url": "https://newyork.public.law/laws/n.y._lien_law_section_10",
+      "title": "N.Y. Lien Law 10",
+      "supports": "8-month lien filing"
+    },
+    {
+      "url": "https://www.nysenate.gov/legislation/laws/STF/137",
+      "title": "N.Y. State Fin. Law 137",
+      "supports": "Bond notice and 1-year suit"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "State-agency work (State Fin. Law 139-f) was not read.",
+    "Confirm the $150,000 threshold wording after the 2025 amendment.",
+    "No preliminary notice statement is from general reading of the lien law; confirm."
+  ],
+  "asOf": "2027-01-02"
+}

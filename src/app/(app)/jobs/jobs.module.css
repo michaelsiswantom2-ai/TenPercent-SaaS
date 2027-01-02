@@ -1,0 +1,28 @@
+.total { display: grid; gap: var(--s5); align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); padding-bottom: var(--s5); border-bottom: 2px solid var(--carbon); }
+.held { font-size: clamp(2.4rem, 1.6rem + 3.4vw, 3.9rem); font-weight: 800; font-stretch: 115%; line-height: 1; letter-spacing: -0.02em; color: var(--carbon-deep); }
+.todo { list-style: none; padding: 0; display: grid; gap: var(--s3); }
+.todo li { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: space-between; align-items: center; padding: var(--s3) var(--s4); background: var(--desk); }
+.todo li.urgent { background: #fbe9ec; }
+.cols { display: grid; gap: var(--s6) var(--s7); grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); align-items: start; }
+@media (max-width: 56rem) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.slip { border: 1.5px solid var(--carbon); padding: var(--s5); }
+.slip textarea { min-height: 19rem; }
+.skip { margin-top: var(--s4); }
+.plan { list-style: none; padding: 0; }
+.plan li { display: grid; grid-template-columns: 7rem 1fr; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.facts { display: grid; gap: var(--s4); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.big { font-size: 1.25rem; font-weight: 700; }
+.list { list-style: none; padding: 0; display: grid; gap: var(--s2); }
+.list form { display: inline; }
+.tick { text-decoration: none; text-align: left; color: var(--ink); }
+.tick:hover { text-decoration: underline; }
+.fold > summary { cursor: pointer; font-weight: 650; color: var(--carbon); padding: var(--s2) 0; }
+.fold[open] > summary { margin-bottom: var(--s3); }
+@media (max-width: 40rem) {
+  .jobs thead { display: none; }
+  .jobs, .jobs tbody { display: block; }
+  .jobs tr { display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+  .jobs td { border: 0; padding: 0; }
+}

@@ -1,0 +1,81 @@
+{
+  "code": "MN",
+  "name": "Minnesota",
+  "private": {
+    "capPercent": 5,
+    "capNote": "Retainage may not exceed 5% on private contracts.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor pays subs within 10 days of receiving retainage, except disputed work. Owner must release within 60 days after substantial completion (some holdbacks for unfinished work and paperwork).",
+    "interestAnnualPercent": 18,
+    "interestNote": "1.5% a month on late undisputed payments to subs ($10 monthly minimum on balances of $100 or more).",
+    "citations": [
+      "Minn. Stat. \u00a7 337.10"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Public agency may hold up to 5% of each progress payment.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor pays subs within 10 days of receiving retainage from the agency, except disputed work. Agency releases within 60 days after substantial completion.",
+    "interestAnnualPercent": null,
+    "interestNote": "Rate for public work not confirmed.",
+    "citations": [
+      "Minn. Stat. \u00a7 15.72"
+    ]
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File the lien statement and serve a copy on the owner (or contractor) within 120 days of last work.",
+    "citations": [
+      "Minn. Stat. \u00a7 514.08"
+    ]
+  },
+  "bondClaim": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Serve written notice on the surety and the contractor within 120 days of last work (not needed if the bond omits their addresses). Suit within 1 year of last work.",
+    "citations": [
+      "Minn. Stat. \u00a7 574.31"
+    ]
+  },
+  "preliminaryNotice": "Subs with no contract with the owner must give the owner written prelien notice within 45 days of first furnishing. Not required on many nonresidential jobs (over 5,000 sq ft) or residential buildings of more than 4 units.",
+  "sources": [
+    {
+      "url": "https://www.revisor.mn.gov/statutes/?id=337.10",
+      "title": "Minn. Stat. 337.10",
+      "supports": "Private 5% cap, 60-day release, 10 days to subs, 1.5% a month"
+    },
+    {
+      "url": "https://www.revisor.mn.gov/statutes/2024/2024-11-01%2014:30:38+00:00/cite/15.72/pdf",
+      "title": "Minn. Stat. 15.72",
+      "supports": "Public 5% cap, 60-day release, 10 days to subs"
+    },
+    {
+      "url": "https://www.revisor.mn.gov/statutes/cite/514.08/version/2020-10-29%2020:46:59+00:00",
+      "title": "Minn. Stat. 514.08",
+      "supports": "120-day lien filing and service"
+    },
+    {
+      "url": "https://www.revisor.mn.gov/statutes/cite/574.31/version/2023-11-11%2012:00:55+00:00",
+      "title": "Minn. Stat. 574.31",
+      "supports": "120-day bond notice, 1-year suit"
+    },
+    {
+      "url": "https://www.revisor.mn.gov/statutes/2025/2025-10-19%2014:10:14+00:00/cite/514.011/pdf",
+      "title": "Minn. Stat. 514.011",
+      "supports": "45-day prelien notice and exceptions"
+    }
+  ],
+  "confidence": "high",
+  "openQuestions": [
+    "Confirm the public-work late interest rate (Minn. Stat. 471.425).",
+    "Bond and lien pages read were dated versions; check for later amendments.",
+    "Check whether the commercial prelien exception applies to the specific property."
+  ],
+  "asOf": "2027-01-02"
+}

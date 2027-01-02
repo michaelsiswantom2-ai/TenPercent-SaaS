@@ -1,0 +1,76 @@
+{
+  "code": "NC",
+  "name": "North Carolina",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory private retainage cap found; the contract controls.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Subs must be paid within 7 days after the higher tier receives payment. Release from the owner follows the contract.",
+    "interestAnnualPercent": null,
+    "interestNote": "Private-work rate not confirmed.",
+    "citations": [
+      "N.C. Gen. Stat. ch. 22C"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "5% of each periodic payment on public contracts of $150,000 or more; may stop at 50% complete. No retainage on smaller contracts.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime must pay subs within 7 days of receiving payment. Owner releases within 60 days of a pay request after substantial completion, less up to 2.5 times remaining work. Some early trades can be paid sooner.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month on late payments to subs, from the 8th day.",
+    "citations": [
+      "N.C. Gen. Stat. \u00a7 143-134.1"
+    ]
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File the claim of lien within 120 days after you last furnished labor or materials at the site.",
+    "citations": [
+      "N.C. Gen. Stat. \u00a7 44A-12(b)"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub with a direct contract with the prime needs no bond notice. Lower tiers must notify the prime within 120 days of last work. Check the suit deadline in G.S. 44A-28.",
+    "citations": [
+      "N.C. Gen. Stat. \u00a7 44A-27"
+    ]
+  },
+  "preliminaryNotice": "Private jobs may have a designated lien agent; check the building permit and send the lien agent notice early. Lower-tier bond claimants have a notice requirement.",
+  "sources": [
+    {
+      "url": "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_143/gs_143-134.1.html",
+      "title": "G.S. 143-134.1",
+      "supports": "Public 5% cap, release, 7 days to subs, 1% a month"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/north-carolina-retainage-faqs/",
+      "title": "Levelset North Carolina retainage FAQs",
+      "supports": "No private cap; 7 days to subs"
+    },
+    {
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_44A/GS_44A-12.pdf",
+      "title": "G.S. 44A-12",
+      "supports": "120-day lien filing"
+    },
+    {
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_44A/GS_44A-27.pdf",
+      "title": "G.S. 44A-27",
+      "supports": "Bond notice only for lower tiers"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Confirm the lien agent notice rules and timing.",
+    "Confirm the private late-payment interest rate (G.S. 22C-5).",
+    "Confirm the payment bond suit deadline and lien enforcement deadline."
+  ],
+  "asOf": "2027-01-02"
+}

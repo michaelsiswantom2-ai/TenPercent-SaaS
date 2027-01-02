@@ -1,0 +1,73 @@
+{
+  "code": "SC",
+  "name": "South Carolina",
+  "private": {
+    "capPercent": null,
+    "capNote": "No percentage cap; the prompt pay chapter allows a reasonable retainage amount.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays subs within 7 days after receiving each periodic or final payment.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month. Owed only if the payer was notified of this law when payment was requested.",
+    "citations": [
+      "S.C. Code \u00a7\u00a7 29-6-30, 29-6-40, 29-6-50"
+    ]
+  },
+  "public": {
+    "capPercent": 3.5,
+    "capNote": "No more than 3.5% of each progress payment on state procurement contracts (per Levelset).",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Retainage for a certified division of work goes to the prime, who pays the sub within 10 days of receipt.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month under the same chapter, with the same notice condition.",
+    "citations": [
+      "S.C. Code \u00a7\u00a7 11-35-3030, 29-6-50"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Within 90 days after you stop furnishing, BOTH serve the owner and file a sworn statement of account, or the lien dissolves.",
+    "citations": [
+      "S.C. Code \u00a7 29-5-90"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "The 90-day notice is required of those without a direct contract with the prime (good practice for all). Suit generally within 1 year after your last work.",
+    "citations": []
+  },
+  "preliminaryNotice": "Private lien: give the owner written notice of your work and its value; the lien reaches only what the owner still owes (\u00a7 29-5-40). Send it early.",
+  "sources": [
+    {
+      "url": "https://www.scstatehouse.gov/code/t29c006.php",
+      "title": "S.C. Code Title 29, ch. 6",
+      "supports": "7-day sub payment, 1% monthly interest, payment bond"
+    },
+    {
+      "url": "https://www.scstatehouse.gov/code/t29c005.php",
+      "title": "S.C. Code Title 29, ch. 5",
+      "supports": "90-day lien, owner notice"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/south-carolina-bond-claim-faqs/",
+      "title": "Levelset South Carolina bond claim FAQ",
+      "supports": "Bond notice and suit"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/south-carolina-retainage-faqs/",
+      "title": "Levelset South Carolina retainage FAQ",
+      "supports": "Public 3.5% cap, 10 days"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Whether local (non-state) public work follows the 3.5% cap.",
+    "Levelset says there is no private retainage statute; confirm the 7-day rule in \u00a7 29-6-30 reaches retainage."
+  ],
+  "asOf": "2027-01-02"
+}
