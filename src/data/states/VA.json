@@ -3,43 +3,69 @@
   "name": "Virginia",
   "private": {
     "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
-    "releaseDays": null,
-    "releaseTrigger": null,
-    "releaseNote": "Not researched.",
+    "capNote": "No statutory cap on private retainage; SB 550 did not limit it.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Subcontracts from 2023: prime pays first-tier subs by the earlier of 60 days after satisfactory completion of the invoiced work or 7 days after the owner pays. Confirm this reaches retainage.",
     "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "interestNote": "Late payments carry interest tied to Va. Code \u00a7 2.2-4355; the rate for sub payments was not verified.",
+    "citations": [
+      "Va. Code \u00a7 11-4.6"
+    ]
   },
   "public": {
-    "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
-    "releaseDays": null,
-    "releaseTrigger": null,
-    "releaseNote": "Not researched.",
+    "capPercent": 5,
+    "capNote": "No more than 5% of each progress payment.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Payments down the chain are due within 7 days of receipt. No fixed date for the public body to release retainage was found.",
     "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "interestNote": "Late-payment rate not verified.",
+    "citations": [
+      "Va. Code \u00a7\u00a7 2.2-4333, 2.2-4354"
+    ]
   },
   "lien": {
-    "days": null,
+    "days": 90,
     "months": null,
-    "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "trigger": "sub_last_furnishing",
+    "note": "File within 90 days from the last day of the month you last worked (counted here from last work, to be early), and never more than 90 days after the project is completed or ends. Amounts for work over 150 days before your last work cannot be included (retainage excepted).",
+    "citations": [
+      "Va. Code \u00a7 43-4"
+    ]
   },
   "bondClaim": {
     "days": null,
     "months": null,
     "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "note": "No notice found for a first-tier sub. Suit on the bond no sooner than 90 days and no later than 1 year after your last labor or material.",
+    "citations": [
+      "Va. Code \u00a7 2.2-4341"
+    ]
   },
-  "preliminaryNotice": "Not researched. Preliminary notices may be required.",
-  "sources": [],
-  "confidence": "low",
+  "preliminaryNotice": "A lien claimant other than the general contractor must give the owner written notice of the amount and nature of the claim (Va. Code \u00a7\u00a7 43-7 to 43-10); do it when you file.",
+  "sources": [
+    {
+      "url": "https://www.alfainternational.com/wp-content/uploads/2026-ALFA-Construction-Compendium-Virginia.pdf",
+      "title": "ALFA Virginia compendium 2026",
+      "supports": "Lien filing, 150-day rule, owner notice, bond suit limits"
+    },
+    {
+      "url": "https://seyfarth.com/news-insights/new-statutory-payment-regime-for-public-and-private-works-in-virginia.html",
+      "title": "Seyfarth: Virginia SB 550",
+      "supports": "Private and public sub payment timing"
+    },
+    {
+      "url": "https://www.levelset.com/?p=29148",
+      "title": "Levelset Virginia retainage FAQ",
+      "supports": "Public 5% cap; no private cap"
+    }
+  ],
+  "confidence": "medium",
   "openQuestions": [
-    "Not researched yet. Every field is empty."
+    "Official Virginia statute pages were not readable; verify the statute text.",
+    "Whether the 60-day/7-day rule covers retainage.",
+    "Whether the owner notice has its own deadline."
   ],
   "asOf": "2027-01-02"
 }

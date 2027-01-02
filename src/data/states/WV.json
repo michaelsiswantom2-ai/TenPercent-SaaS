@@ -3,43 +3,64 @@
   "name": "West Virginia",
   "private": {
     "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
+    "capNote": "A secondary source says there is no retainage statute or cap.",
     "releaseDays": null,
     "releaseTrigger": null,
-    "releaseNote": "Not researched.",
+    "releaseNote": "No statutory release period found; check your contract.",
     "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
+    "interestNote": "No late-payment rate verified.",
     "citations": []
   },
   "public": {
     "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
+    "capNote": "A secondary source says there is no retainage statute or cap.",
     "releaseDays": null,
     "releaseTrigger": null,
-    "releaseNote": "Not researched.",
+    "releaseNote": "No statutory release period found; check your contract.",
     "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
+    "interestNote": "No late-payment rate verified.",
     "citations": []
   },
   "lien": {
-    "days": null,
+    "days": 100,
     "months": null,
-    "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "trigger": "sub_last_furnishing",
+    "note": "Within 100 days after completing your subcontract, BOTH serve a sworn notice of lien on the owner and record it with the county commission clerk, or the lien is lost.",
+    "citations": [
+      "W. Va. Code \u00a7 38-2-9"
+    ]
   },
   "bondClaim": {
     "days": null,
     "months": null,
     "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "note": "No statutory claim deadline found: the payment bond itself sets it. Get a copy of the bond early.",
+    "citations": [
+      "W. Va. Code \u00a7 38-2-39"
+    ]
   },
-  "preliminaryNotice": "Not researched. Preliminary notices may be required.",
-  "sources": [],
-  "confidence": "low",
+  "preliminaryNotice": "No early preliminary notice found. Suppliers have a separate lien section (\u00a7 38-2-11).",
+  "sources": [
+    {
+      "url": "https://code.wvlegislature.gov/38-2-9/",
+      "title": "W. Va. Code \u00a7 38-2-9",
+      "supports": "100-day notice and recording"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/west-virginia-retainage-faqs/",
+      "title": "Levelset West Virginia retainage FAQ",
+      "supports": "No retainage statute"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/west-virginia-bond-claim-faqs/",
+      "title": "Levelset West Virginia bond claim FAQ",
+      "supports": "Bond sets the deadline"
+    }
+  ],
+  "confidence": "medium",
   "openQuestions": [
-    "Not researched yet. Every field is empty."
+    "Check for prompt pay statutes and public-agency retainage rules; the source says there are none.",
+    "Public bond terms for each project."
   ],
   "asOf": "2027-01-02"
 }

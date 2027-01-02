@@ -3,43 +3,74 @@
   "name": "Wyoming",
   "private": {
     "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
+    "capNote": "No private retainage statute (per Levelset).",
     "releaseDays": null,
     "releaseTrigger": null,
-    "releaseNote": "Not researched.",
+    "releaseNote": "No statutory release period on private work.",
     "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
+    "interestNote": "No late-payment rate verified.",
     "citations": []
   },
   "public": {
-    "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
+    "capPercent": 5,
+    "capNote": "No more than 5% of the value of completed work.",
     "releaseDays": null,
     "releaseTrigger": null,
-    "releaseNote": "Not researched.",
+    "releaseNote": "Public body pays the prime its retainage 41 days after the substantial completion notice is first published. No sub pass-through period verified.",
     "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "interestNote": "No fixed rate; contracts over $50,000 may use an interest-bearing deposit at the prime's request.",
+    "citations": [
+      "Wyo. Stat. \u00a7\u00a7 16-6-116, 16-6-702"
+    ]
   },
   "lien": {
-    "days": null,
+    "days": 120,
     "months": null,
-    "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "trigger": "sub_last_furnishing",
+    "note": "File within 120 days after your last work, or after substantial completion if that is earlier.",
+    "citations": [
+      "Wyo. Stat. \u00a7 29-2-106"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": 20,
+    "note": "Send notice of intent to lien at least 20 days before filing the lien statement; it does not extend the deadline.",
+    "citations": [
+      "Wyo. Stat. \u00a7 29-2-107"
+    ]
   },
   "bondClaim": {
     "days": null,
     "months": null,
     "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "note": "No after-completion notice found. Suit within 1 year after final completion; check the bond.",
+    "citations": [
+      "Wyo. Stat. \u00a7 16-6-115"
+    ]
   },
-  "preliminaryNotice": "Not researched. Preliminary notices may be required.",
-  "sources": [],
-  "confidence": "low",
+  "preliminaryNotice": "Private lien: notice to the owner (copy to contractor) within 30 days after first furnishing, or no lien. Public bond, prime contracts over $150,000: notice to the prime within 60 days after first furnishing.",
+  "sources": [
+    {
+      "url": "https://www.levelset.com/mechanics-lien/wyoming-lien-law-faqs",
+      "title": "Levelset Wyoming lien FAQ",
+      "supports": "Lien and notice deadlines"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/wyoming-bond-claim-faqs/",
+      "title": "Levelset Wyoming bond claim FAQ",
+      "supports": "Bond notice, suit, public retainage release"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/wyoming-retainage-faqs/",
+      "title": "Levelset Wyoming retainage FAQ",
+      "supports": "Public 5% cap"
+    }
+  ],
+  "confidence": "medium",
   "openQuestions": [
-    "Not researched yet. Every field is empty."
+    "Confirm commercial projects follow the same lien deadlines.",
+    "Statute text was not read."
   ],
   "asOf": "2027-01-02"
 }

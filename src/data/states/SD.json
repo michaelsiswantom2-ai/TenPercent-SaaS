@@ -24,11 +24,13 @@
     ]
   },
   "lien": {
-    "days": null,
+    "days": 120,
     "months": null,
-    "trigger": null,
-    "note": "Not verified: the web research budget ran out before a source for this could be read. Check S.D. Codified Laws ch. 44-9.",
-    "citations": []
+    "trigger": "sub_last_furnishing",
+    "note": "File within 120 days after your last labor or materials. Suit within 30 days if the owner serves a written demand.",
+    "citations": [
+      "S.D. Codified Laws \u00a7 44-9-15"
+    ]
   },
   "bondClaim": {
     "days": null,
@@ -39,7 +41,7 @@
       "S.D. Codified Laws \u00a7\u00a7 5-21-5, 5-21-6"
     ]
   },
-  "preliminaryNotice": "Not verified: the web research budget ran out before a source for this could be read.",
+  "preliminaryNotice": "None for a sub contracted with the prime (per Levelset). Lower tiers need notice only if a Notice of Commencement was posted.",
   "sources": [
     {
       "url": "https://sdlegislature.gov/api/Statutes/5-21.html?all=true",
@@ -50,12 +52,18 @@
       "url": "https://levelset.com/retainage/south-dakota-retainage-faqs/",
       "title": "Levelset South Dakota retainage FAQ",
       "supports": "No private rule; county retainage schedule"
+    },
+    {
+      "url": "https://levelset.com/mechanics-lien/south-dakota-lien-law-faqs",
+      "title": "Levelset South Dakota lien FAQ",
+      "supports": "120-day filing and preliminary notice"
     }
   ],
-  "confidence": "low",
+  "confidence": "medium",
   "openQuestions": [
-    "Mechanics lien deadline (ch. 44-9) needs research urgently.",
-    "Whether a 2024-2026 law added a retainage cap was not determined."
+    "Whether any public payment-bond claim notice applies (Levelset bond page not read).",
+    "Current public retainage rules for state and local work.",
+    "Whether a 2024-2026 law added a retainage cap."
   ],
   "asOf": "2027-01-02"
 }

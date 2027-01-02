@@ -26,20 +26,24 @@
     ]
   },
   "lien": {
-    "days": null,
+    "days": 200,
     "months": null,
-    "trigger": null,
-    "note": "Not verified: the web research budget ran out before a source for this could be read.",
-    "citations": []
+    "trigger": "sub_last_furnishing",
+    "note": "Mail a sworn notice of intention to the owner (registered or certified) and file a copy in the land evidence records within 200 days after your work. Then file suit and lis pendens within 40 days of recording.",
+    "citations": [
+      "R.I. Gen. Laws \u00a7 34-28-4"
+    ]
   },
   "bondClaim": {
     "days": null,
     "months": null,
     "trigger": null,
-    "note": "Not verified: the web research budget ran out before a source for this could be read.",
-    "citations": []
+    "note": "The 90-day notice applies to those without a direct contract with the prime, so a first-tier sub needs none. Sue more than 90 days and less than 2 years after your last work (the bond may set other limits).",
+    "citations": [
+      "R.I. Gen. Laws \u00a7 37-12-2"
+    ]
   },
-  "preliminaryNotice": "Not verified: the web research budget ran out before a source for this could be read.",
+  "preliminaryNotice": "No early notice found for subcontractors.",
   "sources": [
     {
       "url": "https://webserver.rilegislature.gov/Statutes/TITLE37/37-12/37-12-10.1.htm",
@@ -55,13 +59,22 @@
       "url": "https://www.levelset.com/retainage/rhode-island-retainage-faqs/",
       "title": "Levelset Rhode Island retainage FAQ",
       "supports": "10% interest; 90 days after acceptance"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/rhode-island-lien-law-faqs/",
+      "title": "Levelset Rhode Island lien FAQ",
+      "supports": "200-day notice of intention, 40-day suit"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/rhode-island-bond-claim-faqs/",
+      "title": "Levelset Rhode Island bond claim FAQ",
+      "supports": "Bond notice and suit limits"
     }
   ],
-  "confidence": "low",
+  "confidence": "medium",
   "openQuestions": [
-    "Mechanics lien deadline and notice of intention (ch. 34-28) still need research.",
-    "Public payment bond claim notice (\u00a7 37-12-2 area) still needs research.",
-    "Which contracts \u00a7 37-12-10.1 reaches on the private side, and its effective date."
+    "Private late-payment interest: Levelset says 10%, the statute page shows none.",
+    "Which private contracts \u00a7 37-12-10.1 reaches, and its effective date."
   ],
   "asOf": "2027-01-02"
 }

@@ -3,43 +3,69 @@
   "name": "Vermont",
   "private": {
     "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
-    "releaseDays": null,
-    "releaseTrigger": null,
-    "releaseNote": "Not researched.",
-    "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "capNote": "No percentage cap found.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Pay down within 7 days of receiving retainage. Retainage due on final completion is payable within 30 days after final acceptance, including where only your prime holds it.",
+    "interestAnnualPercent": 12,
+    "interestNote": "12% a year on late payments to subs under the Prompt Pay Act; penalty and attorney fees can also apply.",
+    "citations": [
+      "9 V.S.A. \u00a7\u00a7 4002, 4005"
+    ]
   },
   "public": {
     "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
-    "releaseDays": null,
-    "releaseTrigger": null,
-    "releaseNote": "Not researched.",
-    "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "capNote": "No percentage cap found. Application of the Prompt Pay Act to your public contract should be confirmed.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Pay down within 7 days of receiving retainage. Retainage due on final completion is payable within 30 days after final acceptance, including where only your prime holds it.",
+    "interestAnnualPercent": 12,
+    "interestNote": "12% a year on late payments to subs under the Prompt Pay Act; penalty and attorney fees can also apply.",
+    "citations": [
+      "9 V.S.A. \u00a7\u00a7 4002, 4005"
+    ]
   },
   "lien": {
-    "days": null,
+    "days": 180,
     "months": null,
-    "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "trigger": "sub_last_furnishing",
+    "note": "Record with the town clerk within 180 days after payment became due for your last work (counted here from last work, to be early). Suit and attachment within 180 days of recording.",
+    "citations": [
+      "9 V.S.A. \u00a7\u00a7 1921-1924"
+    ]
+  },
+  "lienNotice": {
+    "days": null,
+    "daysBeforeLien": null,
+    "note": "Send the owner written notice of your lien claim as early as possible; it caps the lien at the amount the owner still owes. No set day count found.",
+    "citations": [
+      "9 V.S.A. \u00a7 1921"
+    ]
   },
   "bondClaim": {
-    "days": null,
+    "days": 90,
     "months": null,
-    "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
+    "trigger": "project_completion",
+    "note": "State highway projects: file with the Transportation Secretary within 90 days after final acceptance. Other public projects: the bond or contract controls.",
     "citations": []
   },
-  "preliminaryNotice": "Not researched. Preliminary notices may be required.",
-  "sources": [],
-  "confidence": "low",
+  "preliminaryNotice": "Private lien: give the owner written notice that you will claim a lien. The lien reaches only what is still unpaid when the owner receives it, so send it early.",
+  "sources": [
+    {
+      "url": "https://www.alfainternational.com/wp-content/uploads/2026-ALFA-Construction-Compendium-Vermont.pdf",
+      "title": "ALFA Vermont compendium 2026",
+      "supports": "Lien steps, 180 days, 12% interest, highway bond claims"
+    },
+    {
+      "url": "https://legislature.vermont.gov/statutes/section/09/102/04005",
+      "title": "9 V.S.A. \u00a7 4005",
+      "supports": "Retainage release"
+    }
+  ],
+  "confidence": "medium",
   "openQuestions": [
-    "Not researched yet. Every field is empty."
+    "Bond claim deadline on non-highway public work.",
+    "Exact statute for the highway bond claim."
   ],
   "asOf": "2027-01-02"
 }

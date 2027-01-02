@@ -2,44 +2,77 @@
   "code": "TN",
   "name": "Tennessee",
   "private": {
-    "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
-    "releaseDays": null,
-    "releaseTrigger": null,
-    "releaseNote": "Not researched.",
-    "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "capPercent": 5,
+    "capNote": "5% maximum on contracts covered by the Prompt Pay Act. Some private projects (small residential, and one source says under $500,000) may fall outside it. Escrow required on larger contracts.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Each tier pays retainage down within 10 days of receiving it. The owner's final release is due within 90 days of completion or substantial completion.",
+    "interestAnnualPercent": 18,
+    "interestNote": "Contract rate, or 1.5% a month if the contract is silent.",
+    "citations": [
+      "Tenn. Code \u00a7\u00a7 66-34-103, 66-34-601"
+    ]
   },
   "public": {
-    "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
-    "releaseDays": null,
-    "releaseTrigger": null,
-    "releaseNote": "Not researched.",
-    "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "capPercent": 5,
+    "capNote": "5% maximum on contracts covered by the Prompt Pay Act. Applies to public contracts too; public bodies are exempt from escrow damages.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Each tier pays retainage down within 10 days of receiving it. The owner's final release is due within 90 days of completion or substantial completion.",
+    "interestAnnualPercent": 18,
+    "interestNote": "Contract rate, or 1.5% a month if the contract is silent.",
+    "citations": [
+      "Tenn. Code \u00a7\u00a7 66-34-103, 66-34-601"
+    ]
   },
   "lien": {
-    "days": null,
+    "days": 30,
     "months": null,
-    "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "trigger": "project_completion",
+    "note": "Normally 90 days after completion or abandonment of the project, but only 30 days after a Notice of Completion is filed. 30 days from completion is used so you are never late.",
+    "citations": [
+      "Tenn. Code \u00a7 66-11-115"
+    ]
+  },
+  "lienNotice": {
+    "days": 90,
+    "daysBeforeLien": null,
+    "note": "Serve a Notice of Nonpayment on the owner and prime within 90 days of the end of EACH month of unpaid work. Without it there is no lien right.",
+    "citations": [
+      "Tenn. Code \u00a7 66-11-145"
+    ]
   },
   "bondClaim": {
-    "days": null,
+    "days": 90,
     "months": null,
-    "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "trigger": "project_completion",
+    "note": "Written notice within 90 days after the public work is completed, by certified mail or hand delivery, to the bonded contractor or contracting official. Suit within 6 months.",
+    "citations": [
+      "Tenn. Code \u00a7\u00a7 12-4-205, 12-4-206"
+    ]
   },
-  "preliminaryNotice": "Not researched. Preliminary notices may be required.",
-  "sources": [],
-  "confidence": "low",
+  "preliminaryNotice": "No early-job notice found. The monthly notice of nonpayment below is critical.",
+  "sources": [
+    {
+      "url": "https://www.chamblisslaw.com/wp-content/uploads/2025/10/Construction-Laws-and-Customs-Tennessee-w-036-3003-002.pdf",
+      "title": "Chambliss: Tennessee construction law",
+      "supports": "Retainage cap, release, interest, bond notice"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/tennessee-retainage-faqs/",
+      "title": "Levelset Tennessee retainage FAQ",
+      "supports": "10-day sub payment, escrow"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/tennessee-lien-law-faqs/",
+      "title": "Levelset Tennessee lien FAQ",
+      "supports": "Notice of nonpayment and lien deadlines"
+    }
+  ],
+  "confidence": "medium",
   "openQuestions": [
-    "Not researched yet. Every field is empty."
+    "Which private projects are outside the Prompt Pay Act.",
+    "Whether a Notice of Completion was filed on the project; it sets the real lien date."
   ],
   "asOf": "2027-01-02"
 }

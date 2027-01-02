@@ -3,64 +3,88 @@
   "name": "Texas",
   "private": {
     "capPercent": null,
-    "capNote": "No cap on what a prime may hold from a sub was confirmed. Private law requires the OWNER to reserve retainage (about 10%) until 30 days after completion.",
-    "releaseDays": null,
-    "releaseTrigger": null,
-    "releaseNote": "Levelset: owner retainage appears releasable about 30 days after completion. No sub release date confirmed.",
-    "interestAnnualPercent": null,
-    "interestNote": "No late-payment rate confirmed.",
+    "capNote": "No cap on what a prime may hold from a sub was confirmed. The OWNER must reserve about 10% retainage.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays subs within 7 days after receiving payment from the owner.",
+    "interestAnnualPercent": 18,
+    "interestNote": "1.5% a month on undisputed amounts paid late or wrongly withheld.",
     "citations": [
+      "Tex. Prop. Code ch. 28",
       "Tex. Prop. Code ch. 53, subch. E"
     ]
   },
   "public": {
     "capPercent": 10,
-    "capNote": "Up to 10% on contracts under $5 million, 5% at $5 million or more (dams 10%). A prime may not hold a higher percentage from a sub than the public entity holds from the prime.",
-    "releaseDays": null,
-    "releaseTrigger": null,
-    "releaseNote": "Entity may not keep withholding after the prime completes its work, with limited exceptions. No sub release period confirmed.",
+    "capNote": "Up to 10% on contracts under $5 million, 5% at $5 million or more (dams 10%). A prime may not hold a higher percentage from a sub than is held from it.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays subs within 10 days after receiving payment.",
     "interestAnnualPercent": null,
-    "interestNote": "No fixed late-payment rate confirmed.",
+    "interestNote": "Wall Street Journal prime rate plus 1%, so it varies.",
     "citations": [
-      "Tex. Gov't Code ch. 2252, subch. B"
+      "Tex. Gov't Code chs. 2251, 2252"
     ]
   },
   "lien": {
     "days": 2,
     "months": null,
     "trigger": "project_completion",
-    "note": "RETAINAGE lien: file by the 15th day of the 3rd month after the month the original contract is completed, terminated or abandoned (2 months used, to be early). Other unpaid amounts: 15th day of the 4th month after your last month of work. Notices are also required.",
+    "note": "RETAINAGE lien: file by the 15th day of the 3rd month after the month the original contract is completed or ends (2 months used, to be early). It can be much sooner: 40 days after the owner files an affidavit of completion, or 30 days after the owner demands a lien filing in writing. Other unpaid amounts: 15th day of the 4th month after the debt accrues.",
     "citations": [
-      "Tex. Prop. Code \u00a7 53.052(b), (d)"
+      "Tex. Prop. Code § 53.052",
+      "Tex. Prop. Code § 53.057(f)"
+    ]
+  },
+  "lienNotice": {
+    "days": 30,
+    "daysBeforeLien": null,
+    "note": "RETAINAGE notice: send the owner and original contractor notice by the EARLIER of 30 days after your subcontract is completed or ends, or 30 days after the original contract is terminated or abandoned.",
+    "citations": [
+      "Tex. Prop. Code § 53.057"
     ]
   },
   "bondClaim": {
-    "days": null,
+    "days": 2,
     "months": null,
-    "trigger": null,
-    "note": "Not verified. Texas public bond claims have short monthly notice deadlines (Gov't Code \u00a7 2253.041); read it now and do not rely on this app.",
+    "trigger": "sub_last_furnishing",
+    "note": "Mail notice and sworn account to the prime and surety by the 15th day of the 3rd month after EACH month of work (2 months used, to be early).",
     "citations": [
-      "Tex. Gov't Code \u00a7 2253.041"
+      "Tex. Gov't Code § 2253.041"
     ]
   },
-  "preliminaryNotice": "Texas requires written notices from subs to preserve lien claims, including a separate retainage notice (Prop. Code ch. 53). Their deadlines were not verified here.",
+  "preliminaryNotice": "Private lien on monthly amounts: notice to the owner and original contractor by the 15th day of the 3rd month after each month of work (Prop. Code § 53.056). Retainage notice is below.",
   "sources": [
     {
+      "url": "https://statutes.capitol.texas.gov/Docs/PR/pdf/PR.53.pdf",
+      "title": "Tex. Prop. Code ch. 53",
+      "supports": "Sub notices and affidavit deadline"
+    },
+    {
       "url": "https://texas.public.law/statutes/tex._prop._code_section_53.052",
-      "title": "Tex. Prop. Code \u00a7 53.052",
-      "supports": "Lien affidavit deadlines, including retainage"
+      "title": "Tex. Prop. Code § 53.052",
+      "supports": "Retainage lien deadline"
+    },
+    {
+      "url": "https://texas.public.law/statutes/tex._gov%27t_code_section_2253.041",
+      "title": "Tex. Gov't Code § 2253.041",
+      "supports": "Bond notice deadline"
+    },
+    {
+      "url": "https://www.levelset.com/prompt-payment/texas-prompt-payment-faqs/",
+      "title": "Levelset Texas prompt payment FAQ",
+      "supports": "7 and 10 day sub payment, interest"
     },
     {
       "url": "https://www.levelset.com/?p=29145",
       "title": "Levelset Texas retainage FAQ",
-      "supports": "Owner retainage; public caps by contract size"
+      "supports": "Owner retainage, public caps"
     }
   ],
-  "confidence": "low",
+  "confidence": "medium",
   "openQuestions": [
-    "Payment bond notice deadline (Gov't Code \u00a7 2253.041, and retainage notice rules) must be verified.",
-    "Pre-lien notice deadlines (Prop. Code \u00a7\u00a7 53.056, 53.057) must be verified.",
-    "Private prompt payment timing and interest (Prop. Code ch. 28) must be verified."
+    "Two pages summarised § 53.052 differently on how retainage claims are timed; read the current text.",
+    "Whether a separate public retainage bond notice (90 days after final completion) applies."
   ],
   "asOf": "2027-01-02"
 }
