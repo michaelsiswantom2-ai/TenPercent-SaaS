@@ -444,6 +444,14 @@ export const externalInvoice = pgTable(
   ],
 );
 
+/** Addresses nobody may email through us: they reported spam or asked us to stop. */
+export const blockedEmail = pgTable("blocked_email", {
+  /** Lower case. */
+  email: text("email").primaryKey(),
+  reason: text("reason").notNull(),
+  createdAt: createdAt(),
+});
+
 /** Webhook events already handled (Stripe, Resend). */
 export const webhookEvent = pgTable("webhook_event", {
   id: text("id").primaryKey(),

@@ -8,6 +8,13 @@
       "when": 1798875014245,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798875647787,
+      "tag": "0001_blocked_email",
+      "breakpoints": true
     }
   ]
 }

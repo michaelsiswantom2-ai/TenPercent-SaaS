@@ -6,7 +6,6 @@ export interface Email {
   /** Display name; the address is always ours so SPF and DKIM pass. */
   fromName: string;
   replyTo?: string;
-  cc?: string;
   subject: string;
   text: string;
   attachments?: { name: string; content: Uint8Array }[];
@@ -43,7 +42,6 @@ export const sendEmail: Mailer = async (email) => {
       body: JSON.stringify({
         from,
         to: [email.to],
-        cc: email.cc ? [email.cc] : undefined,
         reply_to: email.replyTo,
         subject: headerSafe(email.subject),
         text: email.text,

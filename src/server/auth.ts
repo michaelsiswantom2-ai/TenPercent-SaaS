@@ -23,11 +23,12 @@ function create() {
         expiresIn: 60 * 15,
         storeToken: "hashed",
         sendMagicLink: async ({ email, url }) => {
+          const link = `${e.APP_URL}/sign-in/confirm${new URL(url).search}`;
           const sent = await sendEmail({
             to: email,
             fromName: "TenPercent",
             subject: "Your TenPercent sign-in link",
-            text: `Open this link to sign in to TenPercent:\n\n${url}\n\nIt works once and expires in 15 minutes. If you didn't ask for it, ignore this email.`,
+            text: `Open this link to sign in to TenPercent:\n\n${link}\n\nIt works once and expires in 15 minutes. If you didn't ask for it, ignore this email.`,
           });
           if (!sent.ok) throw new Error(`Sign-in email failed: ${sent.error}`);
         },

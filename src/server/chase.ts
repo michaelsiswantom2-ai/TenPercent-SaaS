@@ -1,8 +1,8 @@
 import "server-only";
-import { and, count, eq, inArray, isNull, lt, ne, or } from "drizzle-orm";
+import { and, count, eq, gt, inArray, isNull, lt, ne, or } from "drizzle-orm";
 import { getStateRule } from "@/data/states";
 import type { Db } from "@/db";
-import { alertSent, chaseMessage, company, project, projectFile, type ChaseMessage, type Company } from "@/db/schema";
+import { alertSent, blockedEmail, chaseMessage, company, project, projectFile, type ChaseMessage, type Company } from "@/db/schema";
 import { CHASE_STEPS, nextStep, plannedDates, writeLetter, type PastStep } from "@/domain/chase";
 import { accessFor } from "@/domain/plans";
 import { dueAlert } from "@/domain/timing";
@@ -113,6 +113,9 @@ export async function reconcileJob(
     .onConflictDoNothing();
 }
 
+/** Emails a company may send to GCs in 24 hours. Low in the trial, so a throwaway account can't be used to spam. */
+const DAILY_SENDS = { trial: 10, paid: 150 };
+
 export type SendOutcome = { ok: true } | { ok: false; error: string };
 
 /**
@@ -126,6 +129,15 @@ export async function sendMessage(
   mail: Mailer = sendEmail,
   now = new Date(),
 ): Promise<SendOutcome> {
+  const [recent] = await db
+    .select({ n: count() })
+    .from(chaseMessage)
+    .where(and(eq(chaseMessage.companyId, co.id), gt(chaseMessage.sentAt, new Date(now.getTime() - 86_400_000))));
+  const limit = accessFor(co, now).state === "trial" ? DAILY_SENDS.trial : DAILY_SENDS.paid;
+  if (recent.n >= limit) {
+    return { ok: false, error: `You've sent ${limit} requests in the last 24 hours, the most allowed. This one is approved and will go out with tomorrow's run.` };
+  }
+
   const [msg] = await db
     .update(chaseMessage)
     .set({ status: "sending", claimedAt: now })
@@ -153,6 +165,13 @@ export async function sendMessage(
     return { ok: false, error: blocker! };
   }
 
+  const [blocked] = await db.select().from(blockedEmail).where(eq(blockedEmail.email, msg.toEmail.toLowerCase()));
+  if (blocked) {
+    const error = "This address asked not to get email from TenPercent. Write to them directly, or use another contact.";
+    await settle({ status: "failed", error });
+    return { ok: false, error };
+  }
+
   const files = await db
     .select({ name: projectFile.name, content: projectFile.content })
     .from(projectFile)
@@ -163,7 +182,6 @@ export async function sendMessage(
     to: msg.toEmail,
     fromName: `${co.senderName}, ${co.name}`,
     replyTo: co.replyToEmail,
-    cc: co.replyToEmail,
     subject: msg.subject,
     text: `${msg.body}\n\n--\nSent for ${footer} with TenPercent. Replies go straight to ${co.replyToEmail}.`,
     attachments: files,
@@ -173,6 +191,15 @@ export async function sendMessage(
   if (result.ok) {
     await settle({ status: "sent", sentAt: now, providerId: result.id, attempts: msg.attempts + 1, error: null });
     await logActivity(db, co.id, msg.projectId, `${CHASE_STEPS[msg.step].name} sent to ${msg.toEmail}`);
+    // A separate email rather than a cc, so a bounce report is always about the GC's address.
+    const copy = await mail({
+      to: co.replyToEmail,
+      fromName: "TenPercent",
+      subject: `Sent: ${msg.subject}`,
+      text: `We sent this to ${msg.toEmail}. Their reply will come to you.\n\n${msg.body}`,
+      idempotencyKey: `copy-${msg.id}`,
+    });
+    if (!copy.ok) console.error(`Copy of message ${msg.id} not sent: ${copy.error}`);
     return { ok: true };
   }
   const attempts = msg.attempts + 1;
@@ -180,6 +207,39 @@ export async function sendMessage(
   await settle({ status: retry ? "approved" : "failed", attempts, error: result.error });
   if (!retry) await logActivity(db, co.id, msg.projectId, `${CHASE_STEPS[msg.step].name} could not be sent: ${result.error}`);
   return { ok: false, error: retry ? `${result.error}. We'll try again on the next daily run.` : result.error };
+}
+
+/**
+ * Approves a waiting message with the user's edits. A failed one is replaced by
+ * a fresh copy, because the email provider ties its id to the original text.
+ */
+export async function approveMessage(
+  db: Db,
+  companyId: string,
+  messageId: string,
+  edit: { subject: string; body: string },
+): Promise<string | null> {
+  return db.transaction(async (tx) => {
+    const mine = and(eq(chaseMessage.id, messageId), eq(chaseMessage.companyId, companyId));
+    const [ok] = await tx
+      .update(chaseMessage)
+      .set({ ...edit, status: "approved" })
+      .where(and(mine, eq(chaseMessage.status, "draft")))
+      .returning({ id: chaseMessage.id });
+    if (ok) return ok.id;
+    const [old] = await tx
+      .update(chaseMessage)
+      .set({ status: "cancelled" })
+      .where(and(mine, eq(chaseMessage.status, "failed")))
+      .returning();
+    if (!old) return null;
+    const { companyId: c, projectId, step, dueOn, toEmail } = old;
+    const [copy] = await tx
+      .insert(chaseMessage)
+      .values({ companyId: c, projectId, step, dueOn, toEmail, ...edit, status: "approved" })
+      .returning({ id: chaseMessage.id });
+    return copy.id;
+  });
 }
 
 /** Jobs being chased right now, for the plan limit. */

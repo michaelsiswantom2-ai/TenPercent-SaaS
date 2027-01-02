@@ -1,0 +1,76 @@
+{
+  "code": "MS",
+  "name": "Mississippi",
+  "private": {
+    "capPercent": 5,
+    "capNote": "5% for private contracts after July 1, 2024. Excludes contracts of $10,000 or less and residential work of 16 or fewer units. Interest of 1% a month applies to amounts held over 5%.",
+    "releaseDays": 60,
+    "releaseTrigger": "final_completion",
+    "releaseNote": "Owner must release retainage within 60 days after final completion if certificates of occupancy are issued. Contractors must pass it down; no separate sub day count confirmed.",
+    "interestAnnualPercent": null,
+    "interestNote": "1% a month is reported for over-withholding only; no late-release rate confirmed.",
+    "citations": [
+      "Miss. Code \u00a7\u00a7 87-7-1 et seq.",
+      "Miss. Code \u00a7 87-7-5"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "State contracts 5% (2.5% after 50% complete on contracts of $250,000+). County contracts can be 2.5% to 10%. Subs cannot be held at more than the prime.",
+    "releaseDays": 45,
+    "releaseTrigger": "other",
+    "releaseNote": "Contractor is paid within 45 days of the earliest of completion, occupancy or certification. No separate sub deadline confirmed.",
+    "interestAnnualPercent": null,
+    "interestNote": "No rate found.",
+    "citations": [
+      "Miss. Code \u00a7 31-5-33"
+    ]
+  },
+  "lien": {
+    "days": 90,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File the claim of lien with the chancery clerk within 90 days of last furnishing; sue within 180 days after filing.",
+    "citations": [
+      "Miss. Code \u00a7\u00a7 85-7-405, 85-7-423"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "A sub hired directly by the prime needs no notice; suit on the bond must start within 1 year of last work. Lower tiers give written notice within 90 days.",
+    "citations": [
+      "Miss. Code \u00a7 31-5-51"
+    ]
+  },
+  "preliminaryNotice": "Commercial: if you have no contract with the general contractor, notify it in writing within 30 days of starting work. Residential jobs need a pre-lien notice to the owner.",
+  "sources": [
+    {
+      "url": "https://www.buildsmartbradley.com/2024/05/mississippi-passes-new-retainage-law-governing-private-construction-jobs/",
+      "title": "Bradley: 2024 Mississippi retainage law",
+      "supports": "Private 5% cap, 60-day release (SB 2762)"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/mississippi-retainage-faqs/",
+      "title": "Levelset Mississippi retainage FAQs",
+      "supports": "Public caps and 45-day release"
+    },
+    {
+      "url": "https://www.butlersnow.com/news-and-events/deadlines-for-mechanics-liens-and-construction-liens-mississippi",
+      "title": "Butler Snow: Mississippi lien deadlines",
+      "supports": "90-day lien claim and notices"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/mississippi-bond-claim-faqs/",
+      "title": "Levelset Mississippi bond claim FAQs",
+      "supports": "90-day lower-tier notice and 1-year suit"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Public rules differ by state versus county owner; check \u00a7 31-5-33 text.",
+    "Confirm the sub pass-down timing under \u00a7 87-7-5."
+  ],
+  "asOf": "2027-01-02"
+}
