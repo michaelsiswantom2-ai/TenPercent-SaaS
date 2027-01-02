@@ -1,0 +1,76 @@
+{
+  "code": "OH",
+  "name": "Ohio",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap. A prime may hold retainage from a sub only if the owner holds it, and in the same amount (per Levelset).",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays the sub its share within 10 calendar days after receiving retainage from the owner, or sooner if the contract says so. Work must be satisfactory and approved by the owner.",
+    "interestAnnualPercent": 18,
+    "interestNote": "18% a year on late payment to the sub. Does not apply to 1-3 family detached homes.",
+    "citations": [
+      "Ohio Rev. Code \u00a7 4113.61"
+    ]
+  },
+  "public": {
+    "capPercent": 8,
+    "capNote": "Up to 8% of progress payments until the contract is 50% complete; nothing more retained after that.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Public owner releases within 30 days of substantial completion, occupancy or acceptance; prime pays subs within 10 days of receipt.",
+    "interestAnnualPercent": 18,
+    "interestNote": "18% a year under \u00a7 4113.61 on late payment to the sub. Owner owes the contractor 8% compounded daily on funds not paid or escrowed.",
+    "citations": [
+      "Ohio Rev. Code \u00a7\u00a7 153.12, 153.14, 153.63, 4113.61"
+    ]
+  },
+  "lien": {
+    "days": 75,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Commercial: file the lien affidavit within 75 days from last labor or material. Residential is 60 days; liens under \u00a7 1311.021 are 120 days.",
+    "citations": [
+      "Ohio Rev. Code \u00a7 1311.06"
+    ]
+  },
+  "bondClaim": {
+    "days": 90,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "Statement of amount due goes to the sureties no later than 90 days after the prime completes the contract and the work is accepted. Suit waits 60 days after that and must start within 1 year of acceptance.",
+    "citations": [
+      "Ohio Rev. Code \u00a7 153.56"
+    ]
+  },
+  "preliminaryNotice": "Public bond: a sub not contracted with the prime supplying over $30,000 must serve a notice of furnishing on the prime. Private lien: a notice of furnishing may be required when a notice of commencement is recorded (\u00a7 1311.05); not verified here.",
+  "sources": [
+    {
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4113.61",
+      "title": "ORC 4113.61",
+      "supports": "10-day sub payment and 18% interest"
+    },
+    {
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-1311.06",
+      "title": "ORC 1311.06",
+      "supports": "75-day lien filing"
+    },
+    {
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-153.56",
+      "title": "ORC 153.56",
+      "supports": "90-day bond claim statement"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/ohio-retainage-faqs/",
+      "title": "Levelset Ohio retainage FAQ",
+      "supports": "No private cap; 8% public cap; 30-day release"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Private preliminary notice under \u00a7 1311.05 (timing of notice of furnishing) was not verified.",
+    "Public retainage 8% and 30-day release come from a secondary source; \u00a7\u00a7 153.12 and 153.63 text not confirmed.",
+    "Check pending Ohio retainage bills (e.g. HB 203 of 2023, HB 288 of the 136th General Assembly) were not enacted."
+  ],
+  "asOf": "2027-01-02"
+}

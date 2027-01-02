@@ -1,0 +1,97 @@
+{
+  "code": "OR",
+  "name": "Oregon",
+  "private": {
+    "capPercent": 5,
+    "capNote": "Up to 5% of the contract price of completed work. A retainage bond may replace withholding (HB 4006, 2024).",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays the sub within 7 days after receiving the owner's payment; a compliant invoice and lien waiver are required.",
+    "interestAnnualPercent": 18,
+    "interestNote": "1.5% a month from the eighth day, or a higher agreed rate.",
+    "citations": [
+      "ORS 701.420",
+      "ORS 701.630"
+    ]
+  },
+  "public": {
+    "capPercent": 5,
+    "capNote": "Not over 5% of each progress payment.",
+    "releaseDays": 10,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contract must require the prime to pay first-tier subs within 10 days of the agency's payment. Retainage reaches the prime with final payment.",
+    "interestAnnualPercent": null,
+    "interestNote": "Sub interest is at the rate in ORS 279C.515(2), not verified. Agency owes the prime 1.5% a month on late final payment.",
+    "citations": [
+      "ORS 279C.570",
+      "ORS 279C.580"
+    ]
+  },
+  "lien": {
+    "days": 75,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "File within 75 days after you stop furnishing or 75 days after construction is completed, whichever is EARLIER.",
+    "citations": [
+      "ORS 87.035"
+    ]
+  },
+  "bondClaim": {
+    "days": 180,
+    "months": null,
+    "trigger": "sub_last_furnishing",
+    "note": "Notice of claim within 180 days after last labor or materials, by registered or certified mail or hand delivery.",
+    "citations": [
+      "ORS 279C.605"
+    ]
+  },
+  "preliminaryNotice": "Commercial work: a secondary source says only material suppliers must send a Notice of Right to Lien, within 8 days of first furnishing; sending one anyway is advised. Residential rules differ.",
+  "sources": [
+    {
+      "url": "https://oregon.public.law/statutes/ors_701.420",
+      "title": "ORS 701.420",
+      "supports": "5% retainage cap"
+    },
+    {
+      "url": "https://oregon.public.law/statutes/ors_701.630",
+      "title": "ORS 701.630",
+      "supports": "7-day payment and 1.5% monthly interest"
+    },
+    {
+      "url": "https://oregon.public.law/statutes/ors_87.035",
+      "title": "ORS 87.035",
+      "supports": "75-day lien filing"
+    },
+    {
+      "url": "https://oregon.public.law/statutes/ors_279C.605",
+      "title": "ORS 279C.605",
+      "supports": "180-day bond notice"
+    },
+    {
+      "url": "https://oregon.public.law/statutes/ors_279C.570",
+      "title": "ORS 279C.570",
+      "supports": "Public 5% retainage"
+    },
+    {
+      "url": "https://oregon.public.law/statutes/ors_279C.580",
+      "title": "ORS 279C.580",
+      "supports": "10-day payment to first-tier subs"
+    },
+    {
+      "url": "https://imacorp.com/wp-content/uploads/2026/08/Navigating-Oregons-New-Retainage-Law_Flyer_081426.pdf",
+      "title": "IMA flyer on HB 4006",
+      "supports": "2024 retainage bond change"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/oregon-lien-law-faqs/",
+      "title": "Levelset Oregon lien FAQ",
+      "supports": "Preliminary notice"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "The legislature's site says 2026 session laws amended or repealed some ORS 701 sections; check current text of 701.420-701.630.",
+    "Confirm the interest rate under ORS 279C.515(2)."
+  ],
+  "asOf": "2027-01-02"
+}

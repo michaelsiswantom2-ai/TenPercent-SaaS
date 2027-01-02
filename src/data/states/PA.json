@@ -1,0 +1,81 @@
+{
+  "code": "PA",
+  "name": "Pennsylvania",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap on private work; the contract sets it.",
+    "releaseDays": 14,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays subs within 14 days after receiving retainage. If the owner withholds none, the sub's retainage is due within 30 days after final acceptance.",
+    "interestAnnualPercent": null,
+    "interestNote": "Interest applies at the CASPA \u00a7 5(d) rate (73 P.S. \u00a7 505); the rate was not verified.",
+    "citations": [
+      "73 P.S. \u00a7 509"
+    ]
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "Up to 10% until the contract is 50% complete, then up to 5%; half of retained funds is returned at 50%. Dept. of General Services contracts: 6%, then 3%.",
+    "releaseDays": 20,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "A secondary source gives 20 days after the prime is paid for public work; confirm, as a shorter 14-day period may apply.",
+    "interestAnnualPercent": null,
+    "interestNote": "No verified late-payment rate for sub retainage on public work.",
+    "citations": [
+      "62 Pa.C.S. \u00a7\u00a7 3921, 3922"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": 6,
+    "trigger": "sub_last_furnishing",
+    "note": "File the claim with the prothonotary within 6 months after completing your work, then serve the owner within 1 month. A 30-day formal notice before filing applies to subs (not verified here), so act early.",
+    "citations": [
+      "49 P.S. \u00a7 1502"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "The 90-day written notice applies to those contracted with a subcontractor. A sub contracted with the prime needs no notice and may sue once unpaid 90 days after last work; confirm the suit deadline.",
+    "citations": [
+      "8 P.S. \u00a7 194"
+    ]
+  },
+  "preliminaryNotice": "Private lien: subs generally must give the owner formal notice at least 30 days before filing (49 P.S. \u00a7 1501), and large projects in the state registry may need a Notice of Furnishing within 45 days. Neither was verified here.",
+  "sources": [
+    {
+      "url": "https://codes.findlaw.com/pa/title-73-ps-trade-and-commerce/pa-st-sect-73-509/",
+      "title": "73 P.S. \u00a7 509",
+      "supports": "14 days to subs; 30 days after acceptance"
+    },
+    {
+      "url": "https://codes.findlaw.com/pa/title-49-ps-mechanics-liens/pa-st-sect-49-1502/",
+      "title": "49 P.S. \u00a7 1502",
+      "supports": "6-month lien filing"
+    },
+    {
+      "url": "https://codes.findlaw.com/pa/title-8-ps-bonds-and-recognizances/pa-st-sect-8-194/",
+      "title": "8 P.S. \u00a7 194",
+      "supports": "Bond notice only for sub-subs"
+    },
+    {
+      "url": "https://law.justia.com/codes/pennsylvania/title-62/chapter-39/section-3921/",
+      "title": "62 Pa.C.S. \u00a7 3921",
+      "supports": "Public retainage caps"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/pennsylvania-retainage-faqs/",
+      "title": "Levelset Pennsylvania retainage FAQ",
+      "supports": "Private no cap; public sub pay period"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Verify the 30-day formal notice (\u00a7 1501) and the 45-day Notice of Furnishing for registry projects.",
+    "Public sub payment period: 20 days (secondary) versus what 62 Pa.C.S. \u00a7 3933 says.",
+    "Public payment bond suit deadline (commonly stated as one year) not verified."
+  ],
+  "asOf": "2027-01-02"
+}

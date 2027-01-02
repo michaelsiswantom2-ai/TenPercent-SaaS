@@ -1,0 +1,61 @@
+{
+  "code": "UT",
+  "name": "Utah",
+  "private": {
+    "capPercent": null,
+    "capNote": "Not researched. Do not read this as 'no cap'.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Not researched.",
+    "interestAnnualPercent": null,
+    "interestNote": "Not researched.",
+    "citations": []
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "Not researched. Do not read this as 'no cap'.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Not researched.",
+    "interestAnnualPercent": null,
+    "interestNote": "Not researched.",
+    "citations": []
+  },
+  "lien": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
+    "citations": []
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
+    "citations": []
+  },
+  "preliminaryNotice": "Not researched. Preliminary notices may be required.",
+  "sources": [
+    {
+      "url": "https://www.levelset.com/tools/lien-and-notice-deadline-chart-for-subcontractors/",
+      "title": "Levelset lien deadline chart (not read)",
+      "supports": "Nothing yet; starting point for research"
+    },
+    {
+      "url": "https://www.levelset.com/tools/bond-claim-and-notice-deadline-chart-for-subcontractors/",
+      "title": "Levelset bond claim chart (not read)",
+      "supports": "Nothing yet; starting point for research"
+    },
+    {
+      "url": "https://www.seyfarth.com/dir_docs/brochure/seyfarth-shaw-50-state-lien-guide-2025-final.pdf",
+      "title": "Seyfarth 50-state lien guide 2025 (not read)",
+      "supports": "Nothing yet; starting point for research"
+    }
+  ],
+  "confidence": "low",
+  "openQuestions": [
+    "This state has NOT been researched: the web-fetch budget ran out. All fields are placeholders."
+  ],
+  "asOf": "2027-01-02"
+}

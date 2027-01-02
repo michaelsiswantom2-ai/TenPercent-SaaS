@@ -1,0 +1,99 @@
+{
+  "code": "KY",
+  "name": "Kentucky",
+  "private": {
+    "capPercent": 10,
+    "capNote": "10% of undisputed payments until the project is 50% done; after that, total held may not exceed 5% of the contract.",
+    "releaseDays": 21,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor must pay subs their share within 15 business days (about 21 calendar days) of receiving retainage. Owner must release within 30 days after certified substantial completion, less 200% of unfinished work.",
+    "interestAnnualPercent": 12,
+    "interestNote": "12% a year on late retainage, from the first business day after it is due.",
+    "citations": [
+      "KRS 371.405",
+      "KRS 371.410"
+    ]
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "10% of undisputed payments until the project is 50% done; after that, total held may not exceed 5% of the contract.",
+    "releaseDays": 21,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor must pay subs their share within 15 business days (about 21 calendar days) of receiving retainage. Owner must release within 30 days after certified substantial completion, less 200% of unfinished work.",
+    "interestAnnualPercent": 12,
+    "interestNote": "12% a year on late retainage, from the first business day after it is due.",
+    "citations": [
+      "KRS 371.405",
+      "KRS 371.410"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": 6,
+    "trigger": "sub_last_furnishing",
+    "note": "6 months after your last work or delivery. Send a copy to the owner within 7 days of filing; sue within 12 months. The 75/120-day notice to owner comes much earlier.",
+    "citations": [
+      "KRS 376.010",
+      "KRS 376.080"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "No statutory bond notice deadline found: read the payment bond. A separate lien on public contract funds is due 60 days after the last day of the month you last furnished, or by substantial completion if later.",
+    "citations": [
+      "KRS 376.230"
+    ]
+  },
+  "preliminaryNotice": "Private work: if you did not contract with the owner, give written notice of intent to lien within 75 days of last furnishing (claim under $1,000) or 120 days (over $1,000). Owner-occupied 1-2 family homes: 75 days.",
+  "sources": [
+    {
+      "url": "https://law.justia.com/codes/kentucky/chapter-371/section-371-410/",
+      "title": "KRS 371.410",
+      "supports": "Caps, 30-day release, 15 business days to subs, 12% interest"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/kentucky-retainage-faqs",
+      "title": "Levelset Kentucky retainage FAQs",
+      "supports": "Applies to private and public work, not residential or utility"
+    },
+    {
+      "url": "https://apps.legislature.ky.gov/LAW/STATUTES/statute.aspx?id=56548",
+      "title": "KRS 371.405",
+      "supports": "12% interest and payment timing"
+    },
+    {
+      "url": "https://apps.legislature.ky.gov/recorddocuments/bill/25RS/sb76/bill.pdf",
+      "title": "2025 SB 76",
+      "supports": "Escrow of retainage on private contracts of $2M or more"
+    },
+    {
+      "url": "https://www.stites.com/?p=18525",
+      "title": "Stites: Kentucky retainage update",
+      "supports": "2025 change, effective June 27, 2025"
+    },
+    {
+      "url": "https://www.levelset.com/mechanics-lien/kentucky-lien-law-faqs/",
+      "title": "Levelset Kentucky lien FAQs",
+      "supports": "6-month lien deadline; 75/120-day notice"
+    },
+    {
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54156",
+      "title": "KRS 376.010",
+      "supports": "75/120-day notice to owner"
+    },
+    {
+      "url": "https://www.levelset.com/bond-claim/kentucky-bond-claim-faqs/",
+      "title": "Levelset Kentucky bond claim FAQs",
+      "supports": "No statutory bond notice deadline; 60-day lien on contract funds"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "2025 SB 76 raised the escrow threshold to $2,000,000 on private jobs; a secondary source also describes the 10%/5% cap in that update. Confirm which projects the cap covers.",
+    "Confirm the public-work exclusions from KRS 371.405/.410.",
+    "One Levelset page mentions a 60-day bond claim recording; it conflicts with its own FAQ."
+  ],
+  "asOf": "2027-01-02"
+}

@@ -1,0 +1,58 @@
+{
+  "code": "SC",
+  "name": "South Carolina",
+  "private": {
+    "capPercent": null,
+    "capNote": "No percentage cap found; the statute allows a reasonable retainage amount.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays subs within 7 days after receiving each periodic or final payment.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month. Owed only if the payer was notified of this law when payment was requested.",
+    "citations": [
+      "S.C. Code \u00a7\u00a7 29-6-30, 29-6-40, 29-6-50"
+    ]
+  },
+  "public": {
+    "capPercent": null,
+    "capNote": "Public cap not verified; a separate procurement rule may set one (check S.C. Code \u00a7 11-35-3030).",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "7 days under the general prompt pay chapter; its application to this public contract was not separately verified.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% a month under the same chapter, with the same notice condition.",
+    "citations": [
+      "S.C. Code \u00a7\u00a7 29-6-30, 29-6-50"
+    ]
+  },
+  "lien": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "Not verified: the web research budget ran out before a source for this could be read. Check S.C. Code \u00a7 29-5-90.",
+    "citations": []
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "Not verified: the web research budget ran out before a source for this could be read. Public work over $50,000 requires a payment bond.",
+    "citations": [
+      "S.C. Code \u00a7 29-6-250"
+    ]
+  },
+  "preliminaryNotice": "Not verified: the web research budget ran out before a source for this could be read.",
+  "sources": [
+    {
+      "url": "https://www.scstatehouse.gov/code/t29c006.php",
+      "title": "S.C. Code Title 29, ch. 6",
+      "supports": "7-day sub payment, 1% monthly interest, payment bond"
+    }
+  ],
+  "confidence": "low",
+  "openQuestions": [
+    "Lien filing deadline (\u00a7 29-5-90) and notice rules need research urgently.",
+    "Bond claim notice deadline and public retainage cap need research."
+  ],
+  "asOf": "2027-01-02"
+}

@@ -1,0 +1,87 @@
+{
+  "code": "AZ",
+  "name": "Arizona",
+  "private": {
+    "capPercent": null,
+    "capNote": "No percentage cap found for private work. A contractor may not withhold more from a sub than the owner withholds for that sub's work.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Retention release must reach the sub within 7 days after the contractor receives it; withholding allowed for reasons listed in the statute.",
+    "interestAnnualPercent": 18,
+    "interestNote": "1.5% per month from the 8th day, or a higher agreed rate.",
+    "citations": [
+      "Ariz. Rev. Stat. \u00a7 32-1183"
+    ]
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "10% retained; after 50% complete no more than 5% of later payments if progress is satisfactory. Job-order contracts under \u00a7 34-609 have no retention.",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Prime pays subs within 7 days of receiving payment (may be changed in writing). Owner releases to prime within 60 days after completion or notice of completion.",
+    "interestAnnualPercent": 12,
+    "interestNote": "1% per month on payments to subs from the 8th day.",
+    "citations": [
+      "Ariz. Rev. Stat. \u00a7 34-221",
+      "Ariz. Rev. Stat. \u00a7 34-609"
+    ]
+  },
+  "lien": {
+    "days": 120,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "120 days after completion of the project; only 60 days after a recorded notice of completion. 'Completion' is 30 days after final inspection/acceptance, or 60 days without labor.",
+    "citations": [
+      "Ariz. Rev. Stat. \u00a7 33-993"
+    ]
+  },
+  "bondClaim": {
+    "days": null,
+    "months": null,
+    "trigger": null,
+    "note": "The statutory 90-day notice applies to claimants hired by a subcontractor, not those contracting directly with the prime. Suit: after 90 days from last work and within 1 year of last work.",
+    "citations": [
+      "Ariz. Rev. Stat. \u00a7 34-223"
+    ]
+  },
+  "preliminaryNotice": "Private lien: serve a 20-day preliminary notice on the owner, original contractor, construction lender and your hiring party within 20 days of first furnishing (A.R.S. \u00a7 33-992.01). A late notice covers only work from 20 days before service.",
+  "sources": [
+    {
+      "url": "https://www.azleg.gov/ars/32/01183.htm",
+      "title": "A.R.S. \u00a7 32-1183",
+      "supports": "private release, interest, retention limit"
+    },
+    {
+      "url": "https://azleg.gov/ars/34/00221.htm",
+      "title": "A.R.S. \u00a7 34-221",
+      "supports": "public retention, sub payment, interest"
+    },
+    {
+      "url": "https://www.azleg.gov/ars/34/00609.htm",
+      "title": "A.R.S. \u00a7 34-609",
+      "supports": "alternative delivery retention"
+    },
+    {
+      "url": "https://azleg.gov/ars/33/00993.htm",
+      "title": "A.R.S. \u00a7 33-993",
+      "supports": "lien deadline"
+    },
+    {
+      "url": "https://www.azleg.gov/ars/33/00992-01.htm",
+      "title": "A.R.S. \u00a7 33-992.01",
+      "supports": "preliminary notice"
+    },
+    {
+      "url": "https://www.azleg.gov/ars/34/00223.htm",
+      "title": "A.R.S. \u00a7 34-223",
+      "supports": "bond notice and suit deadline"
+    }
+  ],
+  "confidence": "high",
+  "openQuestions": [
+    "Confirm which public procurement statute governs (\u00a7 34-221 vs. \u00a7 34-609/title 41); amounts differ by delivery method.",
+    "The 1-year bond suit period runs from last furnishing; calendar it.",
+    "Has a notice of completion been recorded? It cuts the lien period to 60 days."
+  ],
+  "asOf": "2027-01-02"
+}

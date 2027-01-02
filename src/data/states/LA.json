@@ -1,0 +1,91 @@
+{
+  "code": "LA",
+  "name": "Louisiana",
+  "private": {
+    "capPercent": null,
+    "capNote": "No statutory cap on private retainage; the contract controls. Escrow is required if the contract is $50,000 or more (some residential and industrial jobs exempt).",
+    "releaseDays": 7,
+    "releaseTrigger": "gc_receives_payment",
+    "releaseNote": "Contractor must pay subs within 7 days of being paid by the owner (14 days before the Aug. 1, 2026 amendment).",
+    "interestAnnualPercent": 18,
+    "interestNote": "Penalty of 1.5% a month on late undisputed amounts, plus attorney fees.",
+    "citations": [
+      "La. R.S. 9:2784",
+      "La. R.S. 9:4815"
+    ]
+  },
+  "public": {
+    "capPercent": 10,
+    "capNote": "Public owner may hold up to 10% if the project is under $500,000, and 5% if $500,000 or more.",
+    "releaseDays": null,
+    "releaseTrigger": null,
+    "releaseNote": "Owner may hold until 45 days after formal acceptance is recorded or notice of default. No separate sub deadline confirmed: R.S. 9:2784 defers to R.S. 38:2191 for public contracts.",
+    "interestAnnualPercent": null,
+    "interestNote": "No fixed rate confirmed for subs on public work.",
+    "citations": [
+      "La. R.S. 38:2248",
+      "La. R.S. 38:2191",
+      "La. R.S. 9:2784(G)"
+    ]
+  },
+  "lien": {
+    "days": 60,
+    "months": null,
+    "trigger": "project_completion",
+    "note": "60 days after substantial completion or abandonment (or after a filed notice of termination). If a notice of contract was filed: 30 days after notice of termination, or 6 months after completion if none.",
+    "citations": [
+      "La. R.S. 9:4822"
+    ]
+  },
+  "bondClaim": {
+    "days": 45,
+    "months": null,
+    "trigger": "other",
+    "note": "45 days after the public owner records acceptance of the work or notice of default. Suit on the bond is generally within 1 year. Check the parish mortgage records for the acceptance date.",
+    "citations": [
+      "La. R.S. 38:2242",
+      "La. R.S. 38:2247"
+    ]
+  },
+  "preliminaryNotice": "Most subcontractors need no preliminary notice. Lessors and some material suppliers have extra notice rules. You can ask the owner in writing to tell you when a notice of termination is filed.",
+  "sources": [
+    {
+      "url": "https://legis.la.gov/Legis/Law.aspx?d=107211",
+      "title": "La. R.S. 9:2784",
+      "supports": "7 days to subs, 1.5% a month, not for public works"
+    },
+    {
+      "url": "https://www.cozen.com/news-resources/publications/2026/louisiana-overhauls-prompt-payment-requirements-for-private-construction-projects",
+      "title": "Cozen: 2026 Act 822",
+      "supports": "Effective Aug. 1, 2026 changes"
+    },
+    {
+      "url": "https://www.levelset.com/retainage/louisiana-retainage-faqs",
+      "title": "Levelset Louisiana retainage FAQs",
+      "supports": "No private cap; escrow; public caps"
+    },
+    {
+      "url": "https://legis.la.gov/Legis/Law.aspx?d=94968",
+      "title": "La. R.S. 38:2248",
+      "supports": "Public caps 10%/5% and 45 days"
+    },
+    {
+      "url": "https://legis.la.gov/legis/Law.aspx?d=180047",
+      "title": "La. R.S. 9:4822",
+      "supports": "Private lien filing periods"
+    },
+    {
+      "url": "https://www.legis.la.gov/legis/Law.aspx?d=166842",
+      "title": "La. R.S. 38:2242",
+      "supports": "45 days after recorded acceptance for public claims"
+    }
+  ],
+  "confidence": "medium",
+  "openQuestions": [
+    "Check the lien period if a notice of contract was filed: it can be 30 days after a notice of termination.",
+    "Act 822 of 2026 changed private prompt payment from Aug. 1, 2026; confirm which rules apply to older contracts.",
+    "Confirm sub payment timing and interest on public work.",
+    "Confirm whether a first-tier sub keeps bond rights if the 45-day filing is missed."
+  ],
+  "asOf": "2027-01-02"
+}
