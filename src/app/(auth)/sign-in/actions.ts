@@ -30,7 +30,7 @@ export async function requestLink(_: FormState, data: FormData): Promise<FormSta
         }),
       }),
     );
-    if (res.status === 429) return { error: "Too many sign-in emails. Wait a minute, then try again." };
+    if (res.status === 429) return { error: "Too many sign-in emails. Use the latest one we sent, or try again in an hour." };
     if (!res.ok) throw new Error(`Sign-in answered ${res.status}: ${await res.text()}`);
   } catch (e) {
     console.error(e);

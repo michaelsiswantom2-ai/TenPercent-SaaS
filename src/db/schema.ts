@@ -122,6 +122,9 @@ export const company = pgTable("company", {
   /** `created` of the newest Stripe event applied, so late events can't roll state back. */
   stripeEventAt: at("stripe_event_at"),
 
+  /** Last finished daily run, so a run that ran out of time picks up the rest. */
+  lastRunAt: at("last_run_at"),
+
   createdAt: createdAt(),
 });
 
@@ -287,7 +290,8 @@ export type MessageStatus =
   | "approved" // will go out on the next send
   | "sending" // claimed by a sender
   | "sent"
-  | "failed"
+  | "failed" // certainly not delivered to the provider
+  | "unknown" // may have gone out; only the sub decides what happens next
   | "skipped" // the sub chose not to send this step
   | "cancelled"; // no longer needed (paid, closed, switched off)
 
@@ -308,6 +312,10 @@ export const chaseMessage = pgTable(
     toEmail: text("to_email").notNull(),
     subject: text("subject").notNull(),
     body: text("body").notNull(),
+    /** What the message was written from. If the job no longer matches, it must not be sent. */
+    basis: text("basis"),
+    /** Approved by the auto-send setting, not by a person. */
+    autoApproved: boolean("auto_approved").notNull().default(false),
     attempts: integer("attempts").notNull().default(0),
     claimedAt: at("claimed_at"),
     sentAt: at("sent_at"),
@@ -327,6 +335,27 @@ export const chaseMessage = pgTable(
       .where(sql`${t.status} <> 'cancelled'`),
   ],
 );
+
+/**
+ * One row per email sent, per limit it counts against. Kept apart from jobs and
+ * companies so deleting either doesn't reset a limit. Rows are cleared after two days.
+ */
+export const emailLog = pgTable(
+  "email_log",
+  {
+    id: id(),
+    /** e.g. "company:<id>", "trials", "signin:<hash>" */
+    bucket: text("bucket").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("email_log_bucket_idx").on(t.bucket, t.createdAt)],
+);
+
+/** Trials already started, by hashed email, so a new account doesn't start another. */
+export const trialUsed = pgTable("trial_used", {
+  emailHash: text("email_hash").primaryKey(),
+  trialEndsAt: at("trial_ends_at").notNull(),
+});
 
 /** Deadline warnings already emailed to the sub, so each goes out once. */
 export const alertSent = pgTable(

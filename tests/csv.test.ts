@@ -71,3 +71,9 @@ test("safeCell defuses formulas but not negative numbers", () => {
   for (const bad of ["=1+1", "+1", "-1+2", "@x", "\tx", "\rx", "-cmd"]) expect(safeCell(bad)).toBe(`'${bad}`);
   for (const ok of ["-200", "-200.50", "12", "Apex", ""]) expect(safeCell(ok)).toBe(ok);
 });
+
+test("a finish date in the future is refused, since the lien clock runs from it", () => {
+  const csv = "GC,Job,State,Retainage held,Finished\nApex,Clinic,TX,50,9/1/2027\n";
+  expect(parseCsv(csv, "2026-10-01")).toMatchObject({ rows: [], errors: [{ row: 2 }] });
+  expect(parseCsv(csv, "2027-10-01").rows).toHaveLength(1);
+});

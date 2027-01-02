@@ -12,7 +12,8 @@ import { accessFor } from "@/domain/plans";
 import { formatDate, isYmd, todayIn } from "@/lib/dates";
 import { formatMoney, parseMoney } from "@/lib/money";
 import type { FormState } from "@/ui/form";
-import { approveMessage, chaseBlocker, countChasing, reconcileJob, sendMessage } from "./chase";
+import { recountProject } from "./accounting/sync";
+import { approveMessage, chaseBlocker, confirmSent, countChasing, reconcileJob, sendMessage } from "./chase";
 import { getJob, logActivity } from "./jobs";
 import { addDefaultCloseout, findOrCreateContractor, lockCompany, TYPED_TOTAL } from "./contractors";
 import { requireCompany } from "./session";
@@ -54,6 +55,9 @@ const dates = z.object({
   gcPaidOn: optionalDate,
 });
 
+/** A wrong year here would show the lien deadline a year late. */
+const FUTURE_FINISH = "The day your work finished can't be in the future. Leave it empty if you're still working.";
+
 const fail = (e: z.ZodError): FormState => ({ error: e.issues[0].message });
 const path = (id: string) => `/jobs/${id}`;
 
@@ -77,6 +81,7 @@ export async function createJob(_: FormState, data: FormData): Promise<FormState
     })
     .safeParse(Object.fromEntries(data));
   if (!input.success) return fail(input.error);
+  if (input.data.completedOn && input.data.completedOn > todayIn(co.timezone)) return { error: FUTURE_FINISH };
   const { gcName, retained, contactName, contactEmail, ...job } = input.data;
 
   const id = await getDb().transaction(async (tx) => {
@@ -120,7 +125,7 @@ export async function saveDates(projectId: string, _: FormState, data: FormData)
   const input = dates.safeParse(Object.fromEntries(data));
   if (!input.success) return fail(input.error);
   if (input.data.completedOn && input.data.completedOn > todayIn(co.timezone)) {
-    return { error: "The day your work finished can't be in the future." };
+    return { error: FUTURE_FINISH };
   }
   await db.update(project).set(input.data).where(mine(co, projectId));
   await reconcileJob(db, co, projectId, { redraft: true });
@@ -173,9 +178,11 @@ export async function recordPayment(projectId: string, _: FormState, data: FormD
   if (amount > row.outstandingCents) {
     return { error: `That's more than the ${formatMoney(row.outstandingCents)} still held. Enter only the retainage part of the check.` };
   }
+  if (receivedOn > todayIn(co.timezone)) return { error: "The day the payment arrived can't be in the future." };
   await db.insert(release).values({ companyId: co.id, projectId, amountCents: amount, receivedOn, note });
+  await recountProject(db, co.id, projectId);
   await logActivity(db, co.id, projectId, `${formatMoney(amount)} retainage received`);
-  const paidOff = amount === row.outstandingCents;
+  const paidOff = (await getJob(db, co.id, projectId))?.status === "paid";
   // A partial payment answers any earlier promise.
   await db
     .update(project)
@@ -191,6 +198,7 @@ export async function deletePayment(projectId: string, releaseId: string): Promi
   await db
     .delete(release)
     .where(and(eq(release.id, releaseId), eq(release.projectId, projectId), eq(release.companyId, co.id)));
+  await recountProject(db, co.id, projectId);
   await reconcileJob(db, co, projectId, { redraft: true });
   revalidatePath(path(projectId));
   return null;
@@ -253,6 +261,14 @@ export async function approveAndSend(projectId: string, messageId: string, _: Fo
   const sent = await sendMessage(db, co, id);
   revalidatePath(path(projectId));
   return sent.ok ? { ok: "Sent. A copy is on its way to your inbox." } : { error: sent.error };
+}
+
+export async function markSent(projectId: string, messageId: string): Promise<FormState> {
+  const { co, db } = await own(projectId);
+  await confirmSent(db, co.id, messageId);
+  await reconcileJob(db, co, projectId);
+  revalidatePath(path(projectId));
+  return null;
 }
 
 export async function skipStep(projectId: string, messageId: string): Promise<FormState> {

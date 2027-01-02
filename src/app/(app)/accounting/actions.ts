@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
 import { getStateRule } from "@/data/states";
-import { isYmd } from "@/lib/dates";
+import { isYmd, todayIn } from "@/lib/dates";
 import { disconnect, ignoreJob, mapJob, MatchError, syncCompany } from "@/server/accounting/sync";
 import { requireCompany } from "@/server/session";
 import type { FormState } from "@/ui/form";
@@ -43,6 +43,10 @@ export async function matchJob(_prev: FormState, data: FormData): Promise<FormSt
   const { externalJobId, projectId } = picked.data;
   const created = projectId ? null : newJob.safeParse(form);
   if (created && !created.success) return { error: created.error.issues[0].message };
+
+  if (created?.data.completedOn && created.data.completedOn > todayIn(co.timezone)) {
+    return { error: "The day your work finished can't be in the future. Leave it empty if you're still working." };
+  }
 
   try {
     await mapJob(getDb(), co.id, externalJobId, created ? { create: created.data } : { projectId });

@@ -446,9 +446,11 @@ export async function applyJob(db: Db, companyId: string, externalJobId: string)
   }
 
   const releasedByHand = releases.filter((r) => r.source !== source).reduce((total, r) => total + r.amountCents, 0);
-  let room = Math.max(0, retained - releasedByHand);
+  // The same check is often typed here and entered in the books, so only count what the books have beyond it.
+  const inBooks = invoices.reduce((total, inv) => total + (inv.releasedOn ? inv.releasedCents : 0), 0);
+  let room = Math.max(0, Math.min(retained, inBooks) - releasedByHand);
   for (const inv of invoices) {
-    const amountCents = Math.min(inv.releasedCents, room);
+    const amountCents = inv.releasedOn ? Math.min(inv.releasedCents, room) : 0;
     room -= amountCents;
     if (!amountCents || !inv.releasedOn) {
       await db
@@ -462,6 +464,16 @@ export async function applyJob(db: Db, companyId: string, externalJobId: string)
       .values({ companyId, source, externalId: inv.externalId, note: "From QuickBooks", ...values })
       .onConflictDoUpdate({ target: [release.companyId, release.source, release.externalId], set: values });
   }
+}
+
+/** Re-counts the books against payments typed by hand. Call after adding or removing one. */
+export async function recountProject(db: Db, companyId: string, projectId: string) {
+  const [job] = await db
+    .select({ id: externalJob.id })
+    .from(externalJob)
+    .where(and(eq(externalJob.companyId, companyId), eq(externalJob.projectId, projectId)))
+    .limit(1);
+  if (job) await applyJob(db, companyId, job.id);
 }
 
 /* ---------- Matching ---------- */

@@ -24,7 +24,7 @@ export default async function Jobs() {
     db
       .select()
       .from(chaseMessage)
-      .where(and(eq(chaseMessage.companyId, co.id), inArray(chaseMessage.status, ["draft", "failed"]))),
+      .where(and(eq(chaseMessage.companyId, co.id), inArray(chaseMessage.status, ["draft", "failed", "unknown"]))),
   ]);
 
   if (!jobs.length) {
@@ -93,11 +93,11 @@ export default async function Jobs() {
                 <li key={m.id}>
                   <span>
                     <StepTag step={m.step}>{CHASE_STEPS[m.step].name}</StepTag>{" "}
-                    <span className="strong">{m.status === "failed" ? "couldn't be sent" : "is ready to send"}</span>
+                    <span className="strong">{m.status === "draft" ? "is ready to send" : m.status === "failed" ? "couldn't be sent" : "may not have been sent"}</span>
                     <br />
                     {j.job.name}, {formatMoney(j.outstandingCents)} held by {j.gc.name}
                   </span>
-                  <Link className="btn slim" href={`/jobs/${m.projectId}#request`}>{m.status === "failed" ? "Fix it" : "Review and send"}</Link>
+                  <Link className="btn slim" href={`/jobs/${m.projectId}#request`}>{m.status === "draft" ? "Review and send" : m.status === "failed" ? "Fix it" : "Check it"}</Link>
                 </li>
               );
             })}

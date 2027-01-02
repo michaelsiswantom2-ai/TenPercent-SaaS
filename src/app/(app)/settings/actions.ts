@@ -1,11 +1,12 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
-import { company, user } from "@/db/schema";
+import { chaseMessage, company } from "@/db/schema";
+import { closeAccount } from "@/server/account";
 import { auth } from "@/server/auth";
 import { companyInput } from "@/server/company";
 import { requireCompany } from "@/server/session";
@@ -19,6 +20,13 @@ export async function saveCompany(_: FormState, data: FormData): Promise<FormSta
     .update(company)
     .set({ ...input.data, autoSend: data.get("autoSend") === "on" })
     .where(eq(company.id, co.id));
+  if (data.get("autoSend") !== "on") {
+    // Nothing the setting approved should go out now that it's off.
+    await getDb()
+      .update(chaseMessage)
+      .set({ status: "draft", autoApproved: false })
+      .where(and(eq(chaseMessage.companyId, co.id), eq(chaseMessage.status, "approved"), eq(chaseMessage.autoApproved, true)));
+  }
   revalidatePath("/settings");
   return { ok: "Settings saved. Requests already drafted keep their wording." };
 }
@@ -30,10 +38,8 @@ export async function signOut(): Promise<FormState> {
 
 export async function deleteAccount(): Promise<FormState> {
   const co = await requireCompany();
-  if (["active", "trialing", "past_due"].includes(co.subscriptionStatus ?? "") && !co.cancelAtPeriodEnd) {
-    return { error: "Cancel your plan on the Plan page first, so you aren't charged again." };
-  }
+  const error = await closeAccount(getDb(), co);
+  if (error) return { error };
   await auth().api.signOut({ headers: await headers() });
-  await getDb().delete(user).where(eq(user.id, co.ownerId));
   redirect("/");
 }

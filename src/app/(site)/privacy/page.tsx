@@ -70,7 +70,8 @@ export default function PrivacyPage() {
       <p>
         We keep your data while your account exists. To delete your account and data, email{" "}
         <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from your account address. We may keep records the law
-        requires, such as billing records. Copies in backups and logs take longer to expire. Deleting our data does not
+        requires, such as billing records. We keep a scrambled code made from your sign-in email, so a new account continues
+        the same free trial. Copies in backups and logs take longer to expire. Deleting our data does not
         recall emails already delivered.
       </p>
 

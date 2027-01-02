@@ -7,6 +7,6 @@
     }
   },
   "schedules": {
-    "daily-run": { "schedule": "0 15 * * *", "function": "api/jobs/daily" }
+    "daily-run": { "schedule": "0 15-17 * * *", "function": "api/jobs/daily" }
   }
 }

@@ -1,17 +1,31 @@
 import "server-only";
-import { eq } from "drizzle-orm";
+import { and, eq, isNull, lt, or, sql } from "drizzle-orm";
 import type { Db } from "@/db";
 import { accountingConnection } from "@/db/schema";
 import { syncCompany } from "./sync";
 
-/** Syncs every connected company. One failure doesn't stop the rest. */
-export async function syncAll(db: Db) {
+/** Synced this recently is fresh enough; lets a second run go straight to what's left. */
+const FRESH_MS = 2 * 3_600_000;
+
+/** Syncs every connected company, longest-waiting first. One failure doesn't stop the rest. */
+export async function syncAll(db: Db, stopAt = Infinity) {
   const rows = await db
     .select({ companyId: accountingConnection.companyId })
     .from(accountingConnection)
-    .where(eq(accountingConnection.status, "connected"));
-  const result = { ok: 0, failed: 0 };
-  for (const { companyId } of rows) {
+    .where(
+      and(
+        eq(accountingConnection.status, "connected"),
+        or(isNull(accountingConnection.lastSyncAt), lt(accountingConnection.lastSyncAt, new Date(Date.now() - FRESH_MS))),
+      ),
+    )
+    .orderBy(sql`${accountingConnection.lastSyncAt} asc nulls first`);
+  const result = { ok: 0, failed: 0, left: 0 };
+  for (const [i, { companyId }] of rows.entries()) {
+    if (Date.now() > stopAt) {
+      result.left = rows.length - i;
+      console.error(`Accounting sync ran out of time with ${result.left} companies left`);
+      break;
+    }
     try {
       const r = await syncCompany(db, companyId);
       if (r.ok) result.ok++;

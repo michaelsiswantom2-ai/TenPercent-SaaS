@@ -13,6 +13,7 @@ import {
   saveConnection,
   syncCompany,
   verifyState,
+  recountProject,
 } from "@/server/accounting/sync";
 import { AccountingAuthError, type AccountingConnector, type NeutralInvoice } from "@/server/accounting/types";
 import { reconcileJob } from "@/server/chase";
@@ -264,6 +265,22 @@ describe("sync", () => {
     await db.insert(schema.release).values({ companyId: co.id, projectId, amountCents: 30_000, receivedOn: "2026-09-02" });
     await sync(40);
     expect((await money()).releases.map((r) => r.source)).toEqual(["manual", "manual"]);
+  });
+
+  test("a check typed by hand and entered in the books counts once", async () => {
+    const { db, co, books, sync, match, money } = await setup();
+    books.invoices = [invoice("1")];
+    await sync();
+    const projectId = await match();
+    await db.insert(schema.release).values({ companyId: co.id, projectId, amountCents: 50_000, receivedOn: "2026-09-01" });
+    books.invoices = [invoice("1"), releaseInvoice("2", 50_000)];
+    await sync(20);
+    expect((await money()).releases.map((r) => [r.source, r.amountCents])).toEqual([["manual", 50_000]]);
+
+    // Taking the typed one away brings the books' one back.
+    await db.delete(schema.release);
+    await recountProject(db, co.id, projectId);
+    expect((await money()).releases.map((r) => [r.source, r.amountCents])).toEqual([["quickbooks", 50_000]]);
   });
 
   test("an invoice already entered by hand is not counted twice", async () => {

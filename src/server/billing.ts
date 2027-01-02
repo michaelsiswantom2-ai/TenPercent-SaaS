@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import Stripe from "stripe";
 import type { Db } from "@/db";
 import { company, webhookEvent, type Company } from "@/db/schema";
@@ -9,7 +9,8 @@ import { env } from "@/lib/env";
 export function stripeClient(): Stripe {
   const key = env().STRIPE_SECRET_KEY;
   if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
-  return new Stripe(key);
+  // Short, because we call Stripe while holding database locks.
+  return new Stripe(key, { timeout: 5000, maxNetworkRetries: 1 });
 }
 
 /** Subscriptions Stripe is still billing or trying to bill. Changes to these go through the portal. */
@@ -17,6 +18,26 @@ const LIVE = new Set(["active", "trialing", "past_due", "unpaid", "paused"]);
 export const isSubscribed = (status: string | null) => status !== null && LIVE.has(status);
 
 const freshCompany = async (db: Db, id: string) => (await db.select().from(company).where(eq(company.id, id)))[0];
+
+/** One checkout or account closure per company at a time. Held until `fn` is done. */
+export const withCheckoutLock = <T>(db: Db, companyId: string, fn: (tx: Db) => Promise<T>) =>
+  db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`checkout:${companyId}`}))`);
+    return fn(tx);
+  });
+
+/** Closes every checkout page still waiting for this customer, so none of them can be paid later. */
+export async function expireOpenCheckouts(stripe: Stripe, customer: string) {
+  const { data } = await stripe.checkout.sessions.list({ customer, status: "open", limit: 100 });
+  for (const { id } of data) {
+    try {
+      await stripe.checkout.sessions.expire(id);
+    } catch (e) {
+      // It may have been paid or expired since we listed it. Anything still open is a real failure.
+      if ((await stripe.checkout.sessions.retrieve(id)).status === "open") throw e;
+    }
+  }
+}
 
 /** Returns the Stripe page to send the user to. */
 export async function startCheckout(db: Db, co: Company, planId: PlanId, stripe: Stripe = stripeClient()): Promise<string> {
@@ -28,11 +49,7 @@ export async function startCheckout(db: Db, co: Company, planId: PlanId, stripe:
   if (isSubscribed(current.subscriptionStatus) && current.stripeCustomerId) return openPortal(db, co, stripe);
 
   let customer = current.stripeCustomerId;
-  if (customer) {
-    // Our record lags behind until the webhook arrives; ask Stripe so nobody pays twice.
-    const { data } = await stripe.subscriptions.list({ customer, status: "all", limit: 20 });
-    if (data.some((s) => isSubscribed(s.status))) return openPortal(db, co, stripe);
-  } else {
+  if (!customer) {
     const created = await stripe.customers.create(
       { name: co.name, email: co.replyToEmail, metadata: { companyId: co.id } },
       { idempotencyKey: `customer-${co.id}` },
@@ -41,19 +58,34 @@ export async function startCheckout(db: Db, co: Company, planId: PlanId, stripe:
     customer = (await freshCompany(db, co.id)).stripeCustomerId!;
   }
 
-  const session = await stripe.checkout.sessions.create({
-    mode: "subscription",
-    customer,
-    client_reference_id: co.id,
-    metadata: { companyId: co.id },
-    subscription_data: { metadata: { companyId: co.id } },
-    line_items: [{ price, quantity: 1 }],
-    automatic_tax: { enabled: false },
-    success_url: `${env().APP_URL}/billing?done=1`,
-    cancel_url: `${env().APP_URL}/billing`,
+  // Two tabs must not leave two payable sessions behind.
+  return withCheckoutLock(db, co.id, async (tx) => {
+    const latest = await freshCompany(tx, co.id);
+    if (!latest) throw new Error("This account has been deleted");
+    // Our record lags behind until the webhook arrives; ask Stripe so nobody pays twice.
+    const paying = async () => {
+      const { data } = await stripe.subscriptions.list({ customer, status: "all", limit: 100 });
+      return data.some((s) => isSubscribed(s.status));
+    };
+    if (isSubscribed(latest.subscriptionStatus) || (await paying())) return openPortal(tx, co, stripe);
+    await expireOpenCheckouts(stripe, customer);
+    // An older session may have been paid just before we could expire it.
+    if (await paying()) return openPortal(tx, co, stripe);
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      customer,
+      client_reference_id: co.id,
+      metadata: { companyId: co.id },
+      subscription_data: { metadata: { companyId: co.id } },
+      line_items: [{ price, quantity: 1 }],
+      automatic_tax: { enabled: false },
+      success_url: `${env().APP_URL}/billing?done=1`,
+      cancel_url: `${env().APP_URL}/billing`,
+    });
+    if (!session.url) throw new Error("Stripe returned a checkout session without a URL");
+    return session.url;
   });
-  if (!session.url) throw new Error("Stripe returned a checkout session without a URL");
-  return session.url;
 }
 
 export async function openPortal(db: Db, co: Company, stripe: Stripe = stripeClient()): Promise<string> {
@@ -102,8 +134,9 @@ export async function applyStripeEvent(db: Db, event: Stripe.Event, stripe: Stri
     if (!fresh.length) return;
 
     // The row lock makes events for one company fetch and write one at a time, so an older read can't land last.
-    let [co] = customerId ? await tx.select().from(company).where(eq(company.stripeCustomerId, customerId)).for("update") : [];
-    if (!co && companyId) [co] = await tx.select().from(company).where(eq(company.id, companyId)).for("update");
+    // "no key update" still lets rows that reference the company be inserted while we wait on Stripe.
+    let [co] = customerId ? await tx.select().from(company).where(eq(company.stripeCustomerId, customerId)).for("no key update") : [];
+    if (!co && companyId) [co] = await tx.select().from(company).where(eq(company.id, companyId)).for("no key update");
     if (!co) {
       console.error(`Stripe event ${event.id}: no company for customer ${customerId}`);
       return;
@@ -115,6 +148,9 @@ export async function applyStripeEvent(db: Db, event: Stripe.Event, stripe: Stri
     // A replaced or abandoned subscription must not take over from the one being paid for.
     if (co.stripeSubscriptionId && co.stripeSubscriptionId !== sub.id && isSubscribed(co.subscriptionStatus) && !isSubscribed(sub.status)) {
       return;
+    }
+    if (co.stripeSubscriptionId && co.stripeSubscriptionId !== sub.id && isSubscribed(co.subscriptionStatus) && isSubscribed(sub.status)) {
+      console.error(`Two live Stripe subscriptions for one company: ${co.stripeSubscriptionId} and ${sub.id}`);
     }
 
     const priced = sub.items.data.map((item) => ({ item, plan: PLANS.find((p) => env()[p.env] === item.price.id) }));

@@ -1,11 +1,12 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import Stripe from "stripe";
 import { beforeEach, expect, test, vi } from "vitest";
 import type { Db } from "@/db";
 import { company, webhookEvent } from "@/db/schema";
-import { applyStripeEvent, openPortal, startCheckout } from "@/server/billing";
+import { applyStripeEvent, openPortal, startCheckout, stripeClient } from "@/server/billing";
 import { seedCompany, testDb } from "./db";
 
+process.env.STRIPE_SECRET_KEY = "sk_test_x";
 process.env.STRIPE_PRICE_STARTER = "price_starter";
 process.env.STRIPE_PRICE_CREW = "price_crew";
 
@@ -25,20 +26,31 @@ function sub(id: string, over: { status?: string; price?: string; customer?: str
 
 /** `subs` is what Stripe currently says. */
 function fakeStripe(subs: ReturnType<typeof sub>[] = []) {
+  const sessions: { id: string; status: "open" | "complete" | "expired" }[] = [];
   const calls = {
     retrieve: vi.fn(async (id: string) => subs.find((s) => s.id === id)!),
     list: vi.fn(async () => ({ data: subs })),
     customer: vi.fn(async () => ({ id: "cus_new" })),
-    checkout: vi.fn<(params: Stripe.Checkout.SessionCreateParams) => Promise<{ url: string }>>(async () => ({ url: "https://stripe.test/checkout" })),
+    checkout: vi.fn<(params: Stripe.Checkout.SessionCreateParams) => Promise<{ url: string }>>(async () => {
+      sessions.push({ id: `cs_${sessions.length + 1}`, status: "open" });
+      return { url: "https://stripe.test/checkout" };
+    }),
+    openSessions: vi.fn(async () => ({ data: sessions.filter((s) => s.status === "open").map((s) => ({ ...s })) })),
+    expire: vi.fn(async (id: string) => {
+      const session = sessions.find((s) => s.id === id)!;
+      if (session.status !== "open") throw new Error("Only open sessions can be expired");
+      session.status = "expired";
+    }),
+    session: vi.fn(async (id: string) => sessions.find((s) => s.id === id)!),
     portal: vi.fn(async () => ({ url: "https://stripe.test/portal" })),
   };
   const stripe = {
     subscriptions: { retrieve: calls.retrieve, list: calls.list },
     customers: { create: calls.customer },
-    checkout: { sessions: { create: calls.checkout } },
+    checkout: { sessions: { create: calls.checkout, list: calls.openSessions, expire: calls.expire, retrieve: calls.session } },
     billingPortal: { sessions: { create: calls.portal } },
   } as unknown as Stripe;
-  return { stripe, calls, subs };
+  return { stripe, calls, subs, sessions };
 }
 
 let n = 0;
@@ -143,6 +155,78 @@ test("an existing subscriber is sent to the portal, even before the webhook arri
   expect(await startCheckout(db, lagging, "crew", stripe)).toBe("https://stripe.test/portal");
   expect(calls.checkout).not.toHaveBeenCalled();
   await expect(openPortal(db, await seedCompany(db), stripe)).rejects.toThrow("no Stripe customer");
+});
+
+const open = (sessions: { id: string; status: string }[]) => sessions.filter((s) => s.status === "open").map((s) => s.id);
+
+test("a second checkout expires the first, so only one can be paid", async () => {
+  const co = await seedCompany(db, { stripeCustomerId: "cus_1" });
+  const { stripe, calls, sessions } = fakeStripe();
+  await startCheckout(db, co, "starter", stripe);
+  await startCheckout(db, co, "crew", stripe);
+  expect(calls.openSessions).toHaveBeenCalledWith({ customer: "cus_1", status: "open", limit: 100 });
+  expect(open(sessions)).toEqual(["cs_2"]);
+});
+
+test("two checkouts at once leave one open session, created under the company's lock", async () => {
+  const co = await seedCompany(db);
+  const { stripe, calls, sessions } = fakeStripe();
+  let tx: Db;
+  const transaction = db.transaction.bind(db);
+  vi.spyOn(db, "transaction").mockImplementation((fn, config) => transaction((t) => fn((tx = t)), config));
+  const locks: number[] = [];
+  const create = calls.checkout.getMockImplementation()!;
+  calls.checkout.mockImplementation(async (params) => {
+    const { rows } = (await tx.execute(
+      sql`select count(*)::int as n from pg_locks where locktype = 'advisory' and granted and objid = hashtext(${`checkout:${co.id}`})::oid`,
+    )) as unknown as { rows: { n: number }[] };
+    locks.push(rows[0].n);
+    return create(params);
+  });
+  await Promise.all([startCheckout(db, co, "starter", stripe), startCheckout(db, co, "crew", stripe)]);
+  expect(locks).toEqual([1, 1]);
+  expect(open(sessions)).toHaveLength(1);
+});
+
+test("a session paid while we were expiring it sends the user to the portal", async () => {
+  const co = await seedCompany(db, { stripeCustomerId: "cus_1" });
+  const { stripe, calls, subs, sessions } = fakeStripe();
+  await startCheckout(db, co, "starter", stripe);
+  calls.expire.mockImplementationOnce(async () => {
+    sessions[0].status = "complete";
+    subs.push(sub("sub_a"));
+    throw new Error("Only open sessions can be expired");
+  });
+  expect(await startCheckout(db, co, "crew", stripe)).toBe("https://stripe.test/portal");
+  expect(calls.checkout).toHaveBeenCalledTimes(1);
+});
+
+test("a session that stays open after a failed expiry stops the new checkout", async () => {
+  const co = await seedCompany(db, { stripeCustomerId: "cus_1" });
+  const { stripe, calls, sessions } = fakeStripe();
+  await startCheckout(db, co, "starter", stripe);
+  calls.expire.mockRejectedValueOnce(new Error("Stripe is down"));
+  await expect(startCheckout(db, co, "crew", stripe)).rejects.toThrow("Stripe is down");
+  expect(calls.checkout).toHaveBeenCalledTimes(1);
+  expect(open(sessions)).toEqual(["cs_1"]);
+});
+
+test("a second live subscription is reported by id, and still applied", async () => {
+  const co = await seedCompany(db, { stripeCustomerId: "cus_1", stripeSubscriptionId: "sub_a", subscriptionStatus: "active" });
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  const { stripe } = fakeStripe([sub("sub_a"), sub("sub_b", { status: "trialing" })]);
+  await applyStripeEvent(db, event("customer.subscription.updated", sub("sub_a")), stripe);
+  expect(error).not.toHaveBeenCalled();
+  await applyStripeEvent(db, event("customer.subscription.created", sub("sub_b")), stripe);
+  expect(error).toHaveBeenCalledExactlyOnceWith("Two live Stripe subscriptions for one company: sub_a and sub_b");
+  expect(await load(db, co.id)).toMatchObject({ stripeSubscriptionId: "sub_b", subscriptionStatus: "trialing" });
+  error.mockRestore();
+});
+
+test("the Stripe client gives up quickly, since locks are held while it works", () => {
+  const stripe = stripeClient();
+  expect(stripe.getApiField("timeout")).toBe(5000);
+  expect(stripe.getMaxNetworkRetries()).toBe(1);
 });
 
 test("a bad webhook signature is rejected and a good one accepted", () => {

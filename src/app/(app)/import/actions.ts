@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "@/db";
 import { parseCsv } from "@/domain/csv";
+import { todayIn } from "@/lib/dates";
 import { importRows, type ImportCounts } from "@/server/import";
 import { requireCompany } from "@/server/session";
 import type { FormState } from "@/ui/form";
@@ -30,7 +31,7 @@ export async function importCsv(_prev: FormState, data: FormData): Promise<FormS
   const parsedInput = input.safeParse({ text: data.get("text") });
   if (!parsedInput.success) return { error: parsedInput.error.issues[0].message };
   // Form posts turn line breaks into CRLF, which would count toward the size limit.
-  const { rows, errors } = parseCsv(parsedInput.data.text.replace(/\r\n/g, "\n"));
+  const { rows, errors } = parseCsv(parsedInput.data.text.replace(/\r\n/g, "\n"), todayIn(co.timezone));
   if (!rows.length) return { error: errors[0]?.message ?? "There's nothing to import." };
   const counts = await importRows(getDb(), co, rows);
   revalidatePath("/jobs");

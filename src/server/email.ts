@@ -15,8 +15,11 @@ export interface Email {
 
 export type SendResult =
   | { ok: true; id: string }
-  /** `retry` is true for outages and rate limits, false when the email itself was refused. */
-  | { ok: false; retry: boolean; error: string };
+  /**
+   * `retry`: certainly not sent, and worth trying again later.
+   * `unknown`: the provider may have sent it, so trying again could send it twice.
+   */
+  | { ok: false; retry: boolean; unknown?: boolean; error: string };
 
 export type Mailer = (email: Email) => Promise<SendResult>;
 
@@ -31,35 +34,48 @@ export const sendEmail: Mailer = async (email) => {
     return { ok: true, id: `log-${crypto.randomUUID()}` };
   }
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${RESEND_API_KEY}`,
-        "content-type": "application/json",
-        ...(email.idempotencyKey ? { "idempotency-key": email.idempotencyKey } : {}),
-      },
-      body: JSON.stringify({
-        from,
-        to: [email.to],
-        reply_to: email.replyTo,
-        subject: headerSafe(email.subject),
-        text: email.text,
-        attachments: email.attachments?.map((a) => ({
-          filename: a.name,
-          content: Buffer.from(a.content).toString("base64"),
-        })),
-      }),
-      signal: AbortSignal.timeout(20_000),
-    });
-    const data = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
-    if (res.ok && data.id) return { ok: true, id: data.id };
-    return {
-      ok: false,
-      retry: res.status === 429 || res.status >= 500 || res.status === 409,
-      error: data.message ?? `Email provider answered ${res.status}`,
-    };
-  } catch (e) {
-    return { ok: false, retry: true, error: e instanceof Error ? e.message : "Email provider unreachable" };
-  }
+  const body = JSON.stringify({
+    from,
+    to: [email.to],
+    reply_to: email.replyTo,
+    subject: headerSafe(email.subject),
+    text: email.text,
+    attachments: email.attachments?.map((a) => ({
+      filename: a.name,
+      content: Buffer.from(a.content).toString("base64"),
+    })),
+  });
+  const attempt = async (): Promise<SendResult> => {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          authorization: `Bearer ${RESEND_API_KEY}`,
+          "content-type": "application/json",
+          ...(email.idempotencyKey ? { "idempotency-key": email.idempotencyKey } : {}),
+        },
+        body,
+        signal: AbortSignal.timeout(20_000),
+      });
+      const data = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
+      if (res.ok && data.id) return { ok: true, id: data.id };
+      return {
+        ok: false,
+        retry: res.status === 429,
+        // 409 means this key was used before, so an earlier try may have gone through.
+        unknown: res.ok || res.status >= 500 || res.status === 409,
+        error: data.message ?? `Email provider answered ${res.status}`,
+      };
+    } catch (e) {
+      return { ok: false, retry: false, unknown: true, error: e instanceof Error ? e.message : "Email provider unreachable" };
+    }
+  };
+
+  const first = await attempt();
+  // Trying again right away is safe with a key: the provider drops the repeat and answers with the original.
+  if (first.ok || !first.unknown || !email.idempotencyKey) return first;
+  await new Promise((r) => setTimeout(r, 1_500));
+  const second = await attempt();
+  // A clear "no" to the repeat says nothing about the first try.
+  return second.ok ? second : { ...second, retry: false, unknown: true };
 };

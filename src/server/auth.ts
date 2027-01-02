@@ -1,12 +1,14 @@
 import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { magicLink } from "better-auth/plugins/magic-link";
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
 import { env } from "@/lib/env";
 import { sendEmail } from "./email";
+import { emailHash, takeSlot } from "./limits";
 
 function create() {
   const e = env();
@@ -23,6 +25,15 @@ function create() {
         expiresIn: 60 * 15,
         storeToken: "hashed",
         sendMagicLink: async ({ email, url }) => {
+          // Better Auth only limits by IP. This protects the person being emailed and our sending domain.
+          const full = await takeSlot(getDb(), [
+            { bucket: `signin:${emailHash(email)}`, max: 5, hours: 1 },
+            { bucket: "signin", max: 500, hours: 1 },
+          ]);
+          if (full) {
+            if (full.bucket === "signin") console.error("Sign-in emails reached the hourly limit for everyone");
+            throw new APIError("TOO_MANY_REQUESTS", { message: "Too many sign-in emails" });
+          }
           const link = `${e.APP_URL}/sign-in/confirm${new URL(url).search}`;
           const sent = await sendEmail({
             to: email,

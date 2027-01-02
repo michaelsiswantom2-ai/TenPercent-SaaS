@@ -9,7 +9,7 @@ import { CHASE_STEPS, plannedDates, projectSchedule } from "@/domain/chase";
 import { accruedInterest } from "@/domain/timing";
 import { daysBetween, formatDate, todayIn } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
-import { chaseBlocker, pastSteps } from "@/server/chase";
+import { chaseBlocker, pastSteps, UNRESOLVED } from "@/server/chase";
 import * as act from "@/server/job-actions";
 import { getJob, getJobDetail } from "@/server/jobs";
 import { requireCompany } from "@/server/session";
@@ -25,6 +25,7 @@ const STATUS: Record<ChaseMessage["status"], string> = {
   sending: "Sending",
   sent: "Sent",
   failed: "Couldn't be sent",
+  unknown: "May not have been sent",
   skipped: "Skipped",
   cancelled: "Withdrawn",
 };
@@ -41,7 +42,9 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const rule = getStateRule(job.state);
   const blocker = chaseBlocker(row, co);
   const interest = accruedInterest(row.outstandingCents, job, rule, today);
-  const current = d.messages.find((m) => ["draft", "approved", "sending", "failed"].includes(m.status));
+  const inBooks = d.releases.some((r) => r.source === "quickbooks");
+  const typed = d.releases.some((r) => r.source !== "quickbooks");
+  const current = d.messages.find((m) => UNRESOLVED.includes(m.status));
   const history = d.messages.filter((m) => m.status === "sent" || m.status === "skipped");
   const upcoming =
     timing.release && row.status === "owed"
@@ -84,19 +87,30 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
               <p className="note">They said they&apos;d pay by {formatDate(job.promisedOn)}. If they don&apos;t, the next request is ready two days later.</p>
             )}
 
-            {current && (current.status === "draft" || current.status === "failed") && (
+            {current && ["draft", "failed", "unknown"].includes(current.status) && (
               <div className={s.slip}>
                 <ActionForm action={act.approveAndSend.bind(null, id, current.id)} className="form" key={current.id}>
                   <p>
                     <StepTag step={current.step}>{CHASE_STEPS[current.step].name}</StepTag> to {current.toEmail}
                   </p>
                   {current.status === "failed" && <p className="note stop">This wasn&apos;t sent. {current.error}</p>}
+                  {current.status === "unknown" && (
+                    <p className="note stop">
+                      We couldn&apos;t confirm whether this was sent. Ask the GC if it arrived. If it did, mark it as sent below. If
+                      it didn&apos;t, send it again.
+                    </p>
+                  )}
                   <Field label="Subject"><input name="subject" required maxLength={200} defaultValue={current.subject} /></Field>
                   <Field label="Message" hint={d.files.length ? `Attached: ${d.files.map((f) => f.name).join(", ")}` : "Files you add on the right are attached automatically."}>
                     <textarea name="body" required maxLength={8000} defaultValue={current.body} />
                   </Field>
-                  <div className="row"><Submit busy="Sending…">Approve and send</Submit></div>
+                  <div className="row"><Submit busy="Sending…">{current.status === "unknown" ? "Send again" : "Approve and send"}</Submit></div>
                 </ActionForm>
+                {current.status === "unknown" && (
+                  <ActionForm action={async () => { "use server"; return act.markSent(id, current.id); }} className={s.skip}>
+                    <Submit className="link">It arrived, mark as sent</Submit>
+                  </ActionForm>
+                )}
                 {current.status === "draft" && (
                   <ActionForm action={async () => { "use server"; return act.skipStep(id, current.id); }} className={s.skip}>
                     <Submit className="link">Skip this one</Submit>
@@ -180,6 +194,13 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                 </div>
                 <div><Submit>Record payment</Submit></div>
               </ActionForm>
+            )}
+            {inBooks && typed && (
+              <p className="note">
+                This job has payments typed here and payments from QuickBooks. We treat them as the same money and only add
+                what QuickBooks has beyond the typed ones. If they&apos;re separate checks, enter them all in QuickBooks and
+                remove the typed ones.
+              </p>
             )}
             {d.releases.length > 0 && (
               <div className="table-scroll">

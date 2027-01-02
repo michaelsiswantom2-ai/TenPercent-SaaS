@@ -1,8 +1,8 @@
 import "server-only";
-import { and, count, eq, gt, inArray, isNull, lt, ne, or } from "drizzle-orm";
+import { and, asc, count, eq, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import { getStateRule } from "@/data/states";
 import type { Db } from "@/db";
-import { alertSent, blockedEmail, chaseMessage, company, project, projectFile, type ChaseMessage, type Company } from "@/db/schema";
+import { alertSent, blockedEmail, chaseMessage, company, project, projectFile, type ChaseMessage, type Company, type MessageStatus } from "@/db/schema";
 import { CHASE_STEPS, nextStep, plannedDates, writeLetter, type PastStep } from "@/domain/chase";
 import { accessFor } from "@/domain/plans";
 import { dueAlert } from "@/domain/timing";
@@ -10,13 +10,14 @@ import { formatDate, todayIn } from "@/lib/dates";
 import { env } from "@/lib/env";
 import { formatMoney } from "@/lib/money";
 import { sendEmail, type Mailer } from "./email";
+import { clearOldSlots, takeSlot } from "./limits";
 import { getJob, getJobDetail, listJobs, logActivity, type JobRow } from "./jobs";
 
 const MAX_ATTEMPTS = 5;
-/** A claim older than this was abandoned by a crashed sender. */
-const CLAIM_STALE_MS = 10 * 60_000;
-/** The provider only de-duplicates for 24 hours, so never auto-retry past this. */
-const CLAIM_LOST_MS = 23 * 3_600_000;
+/** A claim older than this was abandoned by a crashed sender. Runs stop after 5 minutes. */
+const CLAIM_LOST_MS = 10 * 60_000;
+/** Statuses that hold a step open until the sub or a sender settles it. */
+export const UNRESOLVED: MessageStatus[] = ["draft", "approved", "sending", "failed", "unknown"];
 
 export function pastSteps(messages: ChaseMessage[], timezone: string): PastStep[] {
   return messages
@@ -40,6 +41,23 @@ export function chaseBlocker(row: JobRow, co: Company, now = new Date()): string
   return null;
 }
 
+/** The facts a message quotes or depends on. */
+const basisOf = (row: JobRow) => JSON.stringify([row.outstandingCents, row.to.email, row.job.promisedOn]);
+
+/** A sender that crashed mid-send may or may not have sent. Never guess: flag it for the sub. */
+function flagLostClaims(db: Db, companyId: string, now: Date) {
+  return db
+    .update(chaseMessage)
+    .set({ status: "unknown", error: "The sender stopped before it heard back." })
+    .where(
+      and(
+        eq(chaseMessage.companyId, companyId),
+        eq(chaseMessage.status, "sending"),
+        lt(chaseMessage.claimedAt, new Date(now.getTime() - CLAIM_LOST_MS)),
+      ),
+    );
+}
+
 /**
  * Makes the job's unsent message match reality: withdraws it if the chase is
  * off, paid, paused or the job changed, then drafts the next step if it's due.
@@ -52,70 +70,81 @@ export async function reconcileJob(
   opts: { now?: Date; redraft?: boolean } = {},
 ): Promise<void> {
   const now = opts.now ?? new Date();
-  const row = await getJob(db, co.id, projectId);
-  if (!row) return;
-  const live = row.job.chaseState === "on" && !chaseBlocker(row, co, now);
+  await db.transaction(async (t) => {
+    const tx = t as unknown as Db;
+    // One at a time per job, so a draft can't be written from numbers that just changed.
+    await tx
+      .select({ id: project.id })
+      .from(project)
+      .where(and(eq(project.id, projectId), eq(project.companyId, co.id)))
+      .for("no key update");
+    const row = await getJob(tx, co.id, projectId);
+    if (!row) return;
+    const live = row.job.chaseState === "on" && !chaseBlocker(row, co, now);
+    const basis = basisOf(row);
 
-  if (!live || opts.redraft) {
-    await db
+    const unsent = and(
+      eq(chaseMessage.companyId, co.id),
+      eq(chaseMessage.projectId, projectId),
+      inArray(chaseMessage.status, ["draft", "approved", "failed"]),
+    );
+    await tx
       .update(chaseMessage)
       .set({ status: "cancelled" })
-      .where(
-        and(
-          eq(chaseMessage.companyId, co.id),
-          eq(chaseMessage.projectId, projectId),
-          inArray(chaseMessage.status, ["draft", "approved", "failed"]),
-        ),
-      );
-  }
-  if (!live) return;
+      .where(!live || opts.redraft ? unsent : and(unsent, ne(chaseMessage.basis, basis)));
+    if (!live) return;
 
-  const today = todayIn(co.timezone, now);
-  const detail = await getJobDetail(db, co.id, projectId);
-  // Anything still unresolved (draft, approved, sending, failed) is the current step; wait for it.
-  if (detail.messages.some((m) => ["draft", "approved", "sending", "failed"].includes(m.status))) return;
+    const today = todayIn(co.timezone, now);
+    const detail = await getJobDetail(tx, co.id, projectId);
+    // Anything still unresolved is the current step; wait for it.
+    if (detail.messages.some((m) => UNRESOLVED.includes(m.status))) return;
 
-  const next = nextStep(
-    plannedDates(row.job.completedOn!, row.timing),
-    pastSteps(detail.messages, co.timezone),
-    row.job.promisedOn,
-    row.timing.claim?.on,
-  );
-  if (!next || next.on > today) return;
+    const next = nextStep(
+      plannedDates(row.job.completedOn!, row.timing),
+      pastSteps(detail.messages, co.timezone),
+      row.job.promisedOn,
+      row.timing.claim?.on,
+    );
+    if (!next || next.on > today) return;
 
-  const letter = writeLetter(next.step, {
-    companyName: co.name,
-    senderName: co.senderName,
-    phone: co.phone,
-    gcContactName: row.to.name,
-    projectName: row.job.name,
-    jobNumber: row.job.jobNumber,
-    outstandingCents: row.outstandingCents,
-    sector: row.job.sector,
-    completedOn: row.job.completedOn!,
-    timing: row.timing,
-    rule: getStateRule(row.job.state),
-    today,
-    closeoutDone: detail.closeout.filter((c) => c.doneAt).map((c) => c.label),
-    attachments: detail.files.map((f) => f.name),
+    const letter = writeLetter(next.step, {
+      companyName: co.name,
+      senderName: co.senderName,
+      phone: co.phone,
+      gcContactName: row.to.name,
+      projectName: row.job.name,
+      jobNumber: row.job.jobNumber,
+      outstandingCents: row.outstandingCents,
+      sector: row.job.sector,
+      completedOn: row.job.completedOn!,
+      timing: row.timing,
+      rule: getStateRule(row.job.state),
+      today,
+      closeoutDone: detail.closeout.filter((c) => c.doneAt).map((c) => c.label),
+      attachments: detail.files.map((f) => f.name),
+    });
+    const auto = co.autoSend && !CHASE_STEPS[next.step].firm;
+    await tx
+      .insert(chaseMessage)
+      .values({
+        companyId: co.id,
+        projectId,
+        step: next.step,
+        status: auto ? "approved" : "draft",
+        autoApproved: auto,
+        basis,
+        dueOn: today,
+        toEmail: row.to.email!,
+        ...letter,
+      })
+      .onConflictDoNothing();
   });
-  const auto = co.autoSend && !CHASE_STEPS[next.step].firm;
-  await db
-    .insert(chaseMessage)
-    .values({
-      companyId: co.id,
-      projectId,
-      step: next.step,
-      status: auto ? "approved" : "draft",
-      dueOn: today,
-      toEmail: row.to.email!,
-      ...letter,
-    })
-    .onConflictDoNothing();
 }
 
 /** Emails a company may send to GCs in 24 hours. Low in the trial, so a throwaway account can't be used to spam. */
 const DAILY_SENDS = { trial: 10, paid: 150 };
+/** All trial accounts together, because each new sign-up would otherwise bring its own allowance. */
+const ALL_TRIALS_DAILY = 300;
 
 export type SendOutcome = { ok: true } | { ok: false; error: string };
 
@@ -130,33 +159,23 @@ export async function sendMessage(
   mail: Mailer = sendEmail,
   now = new Date(),
 ): Promise<SendOutcome> {
-  const [recent] = await db
-    .select({ n: count() })
-    .from(chaseMessage)
-    .where(and(eq(chaseMessage.companyId, co.id), gt(chaseMessage.sentAt, new Date(now.getTime() - 86_400_000))));
-  const limit = accessFor(co, now).state === "trial" ? DAILY_SENDS.trial : DAILY_SENDS.paid;
-  if (recent.n >= limit) {
-    return { ok: false, error: `You've sent ${limit} requests in the last 24 hours, the most allowed. This one is approved and will go out with tomorrow's run.` };
-  }
-
   const [msg] = await db
     .update(chaseMessage)
     .set({ status: "sending", claimedAt: now })
-    .where(
-      and(
-        eq(chaseMessage.id, messageId),
-        eq(chaseMessage.companyId, co.id),
-        or(
-          eq(chaseMessage.status, "approved"),
-          and(eq(chaseMessage.status, "sending"), lt(chaseMessage.claimedAt, new Date(now.getTime() - CLAIM_STALE_MS))),
-        ),
-      ),
-    )
+    .where(and(eq(chaseMessage.id, messageId), eq(chaseMessage.companyId, co.id), eq(chaseMessage.status, "approved")))
     .returning();
   if (!msg) return { ok: false, error: "This message was already handled." };
 
   const settle = (set: Partial<typeof chaseMessage.$inferInsert>) =>
     db.update(chaseMessage).set(set).where(eq(chaseMessage.id, msg.id));
+
+  if (msg.autoApproved) {
+    const [fresh] = await db.select({ autoSend: company.autoSend }).from(company).where(eq(company.id, co.id));
+    if (!fresh?.autoSend) {
+      await settle({ status: "draft", autoApproved: false });
+      return { ok: false, error: "Automatic sending is off, so this is waiting for your approval." };
+    }
+  }
 
   // Last look: money may have arrived since this was approved.
   const row = await getJob(db, co.id, msg.projectId);
@@ -165,12 +184,32 @@ export async function sendMessage(
     await settle({ status: "cancelled" });
     return { ok: false, error: blocker! };
   }
+  if (msg.basis !== null && msg.basis !== basisOf(row)) {
+    await settle({ status: "cancelled" });
+    await reconcileJob(db, co, msg.projectId, { now });
+    return { ok: false, error: "This job changed after the request was written, so we didn't send it. Reload the page to see the new one." };
+  }
 
   const [blocked] = await db.select().from(blockedEmail).where(eq(blockedEmail.email, msg.toEmail.toLowerCase()));
   if (blocked) {
     const error = "This address asked not to get email from TenPercent. Write to them directly, or use another contact.";
     await settle({ status: "failed", error });
     return { ok: false, error };
+  }
+
+  const trial = accessFor(co, now).state === "trial";
+  const own = { bucket: `company:${co.id}`, max: trial ? DAILY_SENDS.trial : DAILY_SENDS.paid, hours: 24 };
+  const full = await takeSlot(db, trial ? [own, { bucket: "trials", max: ALL_TRIALS_DAILY, hours: 24 }] : [own], now);
+  if (full) {
+    await settle({ status: "approved" });
+    if (full !== own) console.error(`All trial accounts together reached ${full.max} emails in 24 hours`);
+    return {
+      ok: false,
+      error:
+        full === own
+          ? `You've sent ${own.max} requests in the last 24 hours, the most allowed. This one is approved and will go out with tomorrow's run.`
+          : "We're sending more email than usual today. This one is approved and will go out with tomorrow's run.",
+    };
   }
 
   const files = await db
@@ -189,9 +228,11 @@ export async function sendMessage(
     idempotencyKey: `chase-${msg.id}`,
   });
 
+  const attempts = msg.attempts + 1;
+  const name = CHASE_STEPS[msg.step].name;
   if (result.ok) {
-    await settle({ status: "sent", sentAt: now, providerId: result.id, attempts: msg.attempts + 1, error: null });
-    await logActivity(db, co.id, msg.projectId, `${CHASE_STEPS[msg.step].name} sent to ${msg.toEmail}`);
+    await settle({ status: "sent", sentAt: now, providerId: result.id, attempts, error: null });
+    await logActivity(db, co.id, msg.projectId, `${name} sent to ${msg.toEmail}`);
     // A separate email rather than a cc, so a bounce report is always about the GC's address.
     const copy = await mail({
       to: co.replyToEmail,
@@ -203,15 +244,29 @@ export async function sendMessage(
     if (!copy.ok) console.error(`Copy of message ${msg.id} not sent: ${copy.error}`);
     return { ok: true };
   }
-  const attempts = msg.attempts + 1;
+  if (result.unknown) {
+    await settle({ status: "unknown", attempts, error: result.error });
+    await logActivity(db, co.id, msg.projectId, `${name} may not have been sent: ${result.error}`);
+    return { ok: false, error: "We couldn't confirm whether this was sent. Ask the GC if it arrived before you send it again." };
+  }
   const retry = result.retry && attempts < MAX_ATTEMPTS;
   await settle({ status: retry ? "approved" : "failed", attempts, error: result.error });
-  if (!retry) await logActivity(db, co.id, msg.projectId, `${CHASE_STEPS[msg.step].name} could not be sent: ${result.error}`);
+  if (!retry) await logActivity(db, co.id, msg.projectId, `${name} could not be sent: ${result.error}`);
   return { ok: false, error: retry ? `${result.error}. We'll try again on the next daily run.` : result.error };
 }
 
+/** The sub says an unconfirmed message did arrive, so the chase moves on from it. */
+export async function confirmSent(db: Db, companyId: string, messageId: string) {
+  const [m] = await db
+    .update(chaseMessage)
+    .set({ status: "sent", sentAt: sql`coalesce(${chaseMessage.claimedAt}, now())`, error: null })
+    .where(and(eq(chaseMessage.id, messageId), eq(chaseMessage.companyId, companyId), eq(chaseMessage.status, "unknown")))
+    .returning();
+  if (m) await logActivity(db, companyId, m.projectId, `${CHASE_STEPS[m.step].name} marked as sent`);
+}
+
 /**
- * Approves a waiting message with the user's edits. A failed one is replaced by
+ * Approves a waiting message with the user's edits. A failed or unconfirmed one is replaced by
  * a fresh copy, because the email provider ties its id to the original text.
  */
 export async function approveMessage(
@@ -224,20 +279,20 @@ export async function approveMessage(
     const mine = and(eq(chaseMessage.id, messageId), eq(chaseMessage.companyId, companyId));
     const [ok] = await tx
       .update(chaseMessage)
-      .set({ ...edit, status: "approved" })
+      .set({ ...edit, status: "approved", autoApproved: false })
       .where(and(mine, eq(chaseMessage.status, "draft")))
       .returning({ id: chaseMessage.id });
     if (ok) return ok.id;
     const [old] = await tx
       .update(chaseMessage)
       .set({ status: "cancelled" })
-      .where(and(mine, eq(chaseMessage.status, "failed")))
+      .where(and(mine, inArray(chaseMessage.status, ["failed", "unknown"])))
       .returning();
     if (!old) return null;
-    const { companyId: c, projectId, step, dueOn, toEmail } = old;
+    const { companyId: c, projectId, step, dueOn, toEmail, basis } = old;
     const [copy] = await tx
       .insert(chaseMessage)
-      .values({ companyId: c, projectId, step, dueOn, toEmail, ...edit, status: "approved" })
+      .values({ companyId: c, projectId, step, dueOn, toEmail, basis, ...edit, status: "approved" })
       .returning({ id: chaseMessage.id });
     return copy.id;
   });
@@ -259,32 +314,38 @@ export async function countChasing(db: Db, companyId: string, exceptProjectId?: 
   return r.n;
 }
 
+/** Stops the newest chases beyond what the plan covers, e.g. after a downgrade. Returns their names. */
+async function enforcePlan(db: Db, co: Company, now: Date): Promise<string[]> {
+  const access = accessFor(co, now);
+  if (!access.canSend || access.activeJobs === null) return [];
+  const chasing = await db
+    .select({ id: project.id, name: project.name })
+    .from(project)
+    .where(and(eq(project.companyId, co.id), inArray(project.chaseState, ["on", "paused"]), isNull(project.closedAt)))
+    .orderBy(asc(project.createdAt), asc(project.id));
+  const over = chasing.slice(access.activeJobs);
+  if (!over.length) return [];
+  await db.update(project).set({ chaseState: "off" }).where(inArray(project.id, over.map((p) => p.id)));
+  for (const p of over) await logActivity(db, co.id, p.id, "Chase stopped: over the number of jobs the plan covers");
+  return over.map((p) => p.name);
+}
+
 /** The daily run for one company: draft what's due, send what's approved, warn about deadlines. */
 export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmail, now = new Date()) {
   const today = todayIn(co.timezone, now);
-
-  // A claim this old may or may not have gone out. Don't risk sending it twice.
-  await db
-    .update(chaseMessage)
-    .set({ status: "failed", error: "We couldn't confirm whether this was sent. Check your inbox for the copy before resending." })
-    .where(
-      and(
-        eq(chaseMessage.companyId, co.id),
-        eq(chaseMessage.status, "sending"),
-        lt(chaseMessage.claimedAt, new Date(now.getTime() - CLAIM_LOST_MS)),
-      ),
-    );
+  await flagLostClaims(db, co.id, now);
 
   const before = await listJobs(db, co.id);
   // Paid jobs leave the chase, which frees their slot on the plan.
   const paid = before.filter((r) => r.status === "paid" && r.job.chaseState !== "off").map((r) => r.job.id);
   if (paid.length) await db.update(project).set({ chaseState: "off" }).where(inArray(project.id, paid));
+  const stopped = await enforcePlan(db, co, now);
   for (const r of before) if (r.job.chaseState !== "off") await reconcileJob(db, co, r.job.id, { now });
 
   const sendable = await db
     .select({ id: chaseMessage.id })
     .from(chaseMessage)
-    .where(and(eq(chaseMessage.companyId, co.id), inArray(chaseMessage.status, ["approved", "sending"])));
+    .where(and(eq(chaseMessage.companyId, co.id), eq(chaseMessage.status, "approved")));
   let sent = 0;
   for (const m of sendable) if ((await sendMessage(db, co, m.id, mail, now)).ok) sent++;
 
@@ -292,6 +353,9 @@ export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmai
   const rows = (await listJobs(db, co.id)).filter((r) => r.status === "owed" && r.outstandingCents > 0);
   const lines: string[] = [];
   const keys: { projectId: string; key: string }[] = [];
+  if (stopped.length) {
+    lines.push(`CHASE STOPPED: your plan covers fewer jobs than you were chasing, so we stopped ${stopped.join(", ")}. Move up a plan to start them again.`);
+  }
   const already = new Set(
     (await db.select().from(alertSent).where(eq(alertSent.companyId, co.id))).map((a) => `${a.projectId}|${a.key}`),
   );
@@ -320,28 +384,50 @@ export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmai
     const res = await mail({
       to: co.replyToEmail,
       fromName: "TenPercent",
-      subject: keys.some((k) => !k.key.startsWith("draft:")) ? "A claim deadline is coming up" : "Retainage requests ready to send",
+      subject: keys.some((k) => !k.key.startsWith("draft:"))
+        ? "A claim deadline is coming up"
+        : stopped.length
+          ? "Some chases have stopped"
+          : "Retainage requests ready to send",
       text: `${lines.join("\n\n")}\n\nReview and send: ${env().APP_URL}/jobs\n\nDates come from our state rules table and the dates you entered. They are not legal advice.`,
       idempotencyKey: `digest-${co.id}-${today}`,
     });
     // Only remember alerts that went out, so a failed email is tried again tomorrow.
-    if (res.ok) await db.insert(alertSent).values(keys.map((k) => ({ ...k, companyId: co.id }))).onConflictDoNothing();
+    if (res.ok && keys.length) await db.insert(alertSent).values(keys.map((k) => ({ ...k, companyId: co.id }))).onConflictDoNothing();
   }
   return { sent, alerts: lines.length };
 }
 
+/** Later runs on the same day only pick up companies an earlier run didn't finish. */
+const RUN_GAP_MS = 12 * 3_600_000;
+
 /** Entry point for the schedule. One company failing doesn't stop the rest. */
-export async function runDaily(db: Db, mail: Mailer = sendEmail, now = new Date()) {
-  const companies = await db.select().from(company);
-  const result = { companies: companies.length, sent: 0, alerts: 0, failed: 0 };
-  for (const co of companies) {
+export async function runDaily(db: Db, mail: Mailer = sendEmail, now = new Date(), stopAt = Infinity) {
+  await clearOldSlots(db, now);
+  const due = await db
+    .select({ id: company.id })
+    .from(company)
+    .where(or(isNull(company.lastRunAt), lt(company.lastRunAt, new Date(now.getTime() - RUN_GAP_MS))))
+    .orderBy(sql`${company.lastRunAt} asc nulls first`);
+  const result = { companies: 0, sent: 0, alerts: 0, failed: 0, left: 0 };
+  for (const [i, { id }] of due.entries()) {
+    if (Date.now() > stopAt) {
+      result.left = due.length - i;
+      console.error(`Daily run ran out of time with ${result.left} companies left`);
+      break;
+    }
     try {
+      // Read now, not in the list above: settings may have changed while the run was busy.
+      const [co] = await db.select().from(company).where(eq(company.id, id));
+      if (!co) continue;
       const r = await runCompanyDay(db, co, mail, now);
+      await db.update(company).set({ lastRunAt: now }).where(eq(company.id, id));
+      result.companies++;
       result.sent += r.sent;
       result.alerts += r.alerts;
     } catch (e) {
       result.failed++;
-      console.error(`Daily run failed for company ${co.id}`, e);
+      console.error(`Daily run failed for company ${id}`, e);
     }
   }
   return result;

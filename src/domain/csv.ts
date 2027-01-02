@@ -1,6 +1,6 @@
 import Papa from "papaparse";
 import type { Sector } from "@/db/schema";
-import { isYmd, type Ymd } from "@/lib/dates";
+import { isYmd, todayIn, type Ymd } from "@/lib/dates";
 import { parseMoney } from "@/lib/money";
 
 export const MAX_ROWS = 2000;
@@ -92,7 +92,7 @@ function parseDate(v: string): Ymd | null {
 
 const fail = (message: string): ParsedCsv => ({ rows: [], errors: [{ row: 1, message }], ignored: [] });
 
-export function parseCsv(input: string): ParsedCsv {
+export function parseCsv(input: string, today: Ymd = todayIn("America/New_York")): ParsedCsv {
   if (new TextEncoder().encode(input).length > MAX_BYTES) return fail("This file is over 1 MB. Split it into smaller files.");
   const { data } = Papa.parse<string[]>(input.replace(/^\uFEFF/, ""), { delimitersToGuess: [",", "\t", ";", "|"] });
   const [header = [], ...body] = data;
@@ -176,6 +176,9 @@ export function parseCsv(input: string): ParsedCsv {
       billedCents: money("billedCents"),
       receivedCents: money("receivedCents"),
     };
+
+    // A wrong year here would show the lien deadline a year late.
+    if (parsed.completedOn && parsed.completedOn > today) problems.push("The day your work finished can't be in the future. Leave it empty if you're still working.");
 
     if (!problems.length) {
       const job = JSON.stringify([gcName!.toLowerCase(), jobName!.toLowerCase()]);
