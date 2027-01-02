@@ -10,7 +10,7 @@ import { formatDate, todayIn } from "@/lib/dates";
 import { env } from "@/lib/env";
 import { formatMoney } from "@/lib/money";
 import { sendEmail, type Mailer } from "./email";
-import { clearOldSlots, takeSlot } from "./limits";
+import { clearOldSlots, emailHash, takeSlot } from "./limits";
 import { getJob, getJobDetail, listJobs, logActivity, type JobRow } from "./jobs";
 
 const MAX_ATTEMPTS = 5;
@@ -141,10 +141,14 @@ export async function reconcileJob(
   });
 }
 
-/** Emails a company may send to GCs in 24 hours. Low in the trial, so a throwaway account can't be used to spam. */
+/** Emails a company may send to GCs in a day. Low in the trial, so a throwaway account can't be used to spam. */
 const DAILY_SENDS = { trial: 10, paid: 150 };
 /** All trial accounts together, because each new sign-up would otherwise bring its own allowance. */
 const ALL_TRIALS_DAILY = 300;
+/** Under a full day, so messages held back last night do go out in the next daily run. */
+const LIMIT_HOURS = 18;
+/** Why a chase was switched off by us. Cleared once the sub has been told. */
+const OVER_PLAN = "Over the number of jobs the plan covers";
 
 export type SendOutcome = { ok: true } | { ok: false; error: string };
 
@@ -198,17 +202,18 @@ export async function sendMessage(
   }
 
   const trial = accessFor(co, now).state === "trial";
-  const own = { bucket: `company:${co.id}`, max: trial ? DAILY_SENDS.trial : DAILY_SENDS.paid, hours: 24 };
-  const full = await takeSlot(db, trial ? [own, { bucket: "trials", max: ALL_TRIALS_DAILY, hours: 24 }] : [own], now);
+  // By sign-in address, which survives deleting the account and can't be edited.
+  const own = { bucket: `sender:${emailHash(co.replyToEmail)}`, max: trial ? DAILY_SENDS.trial : DAILY_SENDS.paid, hours: LIMIT_HOURS };
+  const full = await takeSlot(db, trial ? [own, { bucket: "trials", max: ALL_TRIALS_DAILY, hours: LIMIT_HOURS }] : [own], now);
   if (full) {
     await settle({ status: "approved" });
-    if (full !== own) console.error(`All trial accounts together reached ${full.max} emails in 24 hours`);
+    if (full !== own) console.error(`All trial accounts together reached ${full.max} emails in a day`);
     return {
       ok: false,
       error:
         full === own
-          ? `You've sent ${own.max} requests in the last 24 hours, the most allowed. This one is approved and will go out with tomorrow's run.`
-          : "We're sending more email than usual today. This one is approved and will go out with tomorrow's run.",
+          ? `You've sent ${own.max} requests in the last day, the most allowed. This one is approved and will go out with the next daily run.`
+          : "We're sending more email than usual today. This one is approved and will go out with the next daily run.",
     };
   }
 
@@ -314,24 +319,23 @@ export async function countChasing(db: Db, companyId: string, exceptProjectId?: 
   return r.n;
 }
 
-/** Stops the newest chases beyond what the plan covers, e.g. after a downgrade. Returns their names. */
-async function enforcePlan(db: Db, co: Company, now: Date): Promise<string[]> {
+/** Stops the newest chases beyond what the plan covers, e.g. after a downgrade. */
+async function enforcePlan(db: Db, co: Company, now: Date): Promise<void> {
   const access = accessFor(co, now);
-  if (!access.canSend || access.activeJobs === null) return [];
+  if (!access.canSend || access.activeJobs === null) return;
   const chasing = await db
     .select({ id: project.id, name: project.name })
     .from(project)
     .where(and(eq(project.companyId, co.id), inArray(project.chaseState, ["on", "paused"]), isNull(project.closedAt)))
     .orderBy(asc(project.createdAt), asc(project.id));
   const over = chasing.slice(access.activeJobs);
-  if (!over.length) return [];
-  await db.update(project).set({ chaseState: "off" }).where(inArray(project.id, over.map((p) => p.id)));
+  if (!over.length) return;
+  await db.update(project).set({ chaseState: "off", pausedReason: OVER_PLAN }).where(inArray(project.id, over.map((p) => p.id)));
   for (const p of over) await logActivity(db, co.id, p.id, "Chase stopped: over the number of jobs the plan covers");
-  return over.map((p) => p.name);
 }
 
 /** The daily run for one company: draft what's due, send what's approved, warn about deadlines. */
-export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmail, now = new Date()) {
+export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmail, now = new Date(), stopAt = Infinity) {
   const today = todayIn(co.timezone, now);
   await flagLostClaims(db, co.id, now);
 
@@ -339,7 +343,7 @@ export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmai
   // Paid jobs leave the chase, which frees their slot on the plan.
   const paid = before.filter((r) => r.status === "paid" && r.job.chaseState !== "off").map((r) => r.job.id);
   if (paid.length) await db.update(project).set({ chaseState: "off" }).where(inArray(project.id, paid));
-  const stopped = await enforcePlan(db, co, now);
+  await enforcePlan(db, co, now);
   for (const r of before) if (r.job.chaseState !== "off") await reconcileJob(db, co, r.job.id, { now });
 
   const sendable = await db
@@ -347,14 +351,27 @@ export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmai
     .from(chaseMessage)
     .where(and(eq(chaseMessage.companyId, co.id), eq(chaseMessage.status, "approved")));
   let sent = 0;
-  for (const m of sendable) if ((await sendMessage(db, co, m.id, mail, now)).ok) sent++;
+  // False leaves the company for the next hourly run.
+  let done = true;
+  for (const m of sendable) {
+    if (Date.now() > stopAt) {
+      done = false;
+      break;
+    }
+    if ((await sendMessage(db, co, m.id, mail, now)).ok) sent++;
+  }
 
   // One email to the sub: new drafts to approve, and claim deadlines coming up.
   const rows = (await listJobs(db, co.id)).filter((r) => r.status === "owed" && r.outstandingCents > 0);
   const lines: string[] = [];
   const keys: { projectId: string; key: string }[] = [];
+  const stopped = await db
+    .select({ id: project.id, name: project.name })
+    .from(project)
+    .where(and(eq(project.companyId, co.id), eq(project.chaseState, "off"), eq(project.pausedReason, OVER_PLAN)))
+    .orderBy(asc(project.createdAt), asc(project.id));
   if (stopped.length) {
-    lines.push(`CHASE STOPPED: your plan covers fewer jobs than you were chasing, so we stopped ${stopped.join(", ")}. Move up a plan to start them again.`);
+    lines.push(`CHASE STOPPED: your plan covers fewer jobs than you were chasing, so we stopped ${stopped.map((p) => p.name).join(", ")}. Move up a plan to start them again.`);
   }
   const already = new Set(
     (await db.select().from(alertSent).where(eq(alertSent.companyId, co.id))).map((a) => `${a.projectId}|${a.key}`),
@@ -368,34 +385,44 @@ export async function runCompanyDay(db: Db, co: Company, mail: Mailer = sendEmai
     );
     keys.push({ projectId: r.job.id, key: a.key });
   }
-  const drafts = await db
-    .select({ id: chaseMessage.id, projectId: chaseMessage.projectId, step: chaseMessage.step })
+  const waiting = await db
+    .select({ id: chaseMessage.id, projectId: chaseMessage.projectId, step: chaseMessage.step, status: chaseMessage.status })
     .from(chaseMessage)
-    .where(and(eq(chaseMessage.companyId, co.id), eq(chaseMessage.status, "draft")));
-  for (const d of drafts) {
-    const key = `draft:${d.id}`;
+    .where(and(eq(chaseMessage.companyId, co.id), inArray(chaseMessage.status, ["draft", "failed", "unknown"])));
+  for (const d of waiting) {
+    const key = `${d.status}:${d.id}`;
     if (already.has(`${d.projectId}|${key}`)) continue;
     const r = rows.find((x) => x.job.id === d.projectId);
     if (!r) continue;
-    lines.push(`READY TO SEND: ${CHASE_STEPS[d.step].name} for ${r.job.name}, ${formatMoney(r.outstandingCents)} held by ${r.gc.name}.`);
+    const what = `${CHASE_STEPS[d.step].name} for ${r.job.name}, ${formatMoney(r.outstandingCents)} held by ${r.gc.name}.`;
+    lines.push(
+      d.status === "draft"
+        ? `READY TO SEND: ${what}`
+        : d.status === "failed"
+          ? `NOT SENT: ${what} Open the job to see why and send it again.`
+          : `CHECK THIS ONE: ${what} We couldn't confirm whether it was sent. The chase waits until you tell us.`,
+    );
     keys.push({ projectId: d.projectId, key });
   }
   if (lines.length) {
     const res = await mail({
       to: co.replyToEmail,
       fromName: "TenPercent",
-      subject: keys.some((k) => !k.key.startsWith("draft:"))
+      subject: lines.some((l) => l.startsWith("DEADLINE"))
         ? "A claim deadline is coming up"
-        : stopped.length
-          ? "Some chases have stopped"
-          : "Retainage requests ready to send",
+        : lines.every((l) => l.startsWith("READY"))
+          ? "Retainage requests ready to send"
+          : "A retainage chase needs you",
       text: `${lines.join("\n\n")}\n\nReview and send: ${env().APP_URL}/jobs\n\nDates come from our state rules table and the dates you entered. They are not legal advice.`,
-      idempotencyKey: `digest-${co.id}-${today}`,
+      // By the hour, because a later run on the same day may have more to say.
+      idempotencyKey: `digest-${co.id}-${now.toISOString().slice(0, 13)}`,
     });
-    // Only remember alerts that went out, so a failed email is tried again tomorrow.
+    // Only remember what went out, so a failed email is tried again in the next run.
+    if (!res.ok) done = false;
+    if (res.ok && stopped.length) await db.update(project).set({ pausedReason: null }).where(inArray(project.id, stopped.map((p) => p.id)));
     if (res.ok && keys.length) await db.insert(alertSent).values(keys.map((k) => ({ ...k, companyId: co.id }))).onConflictDoNothing();
   }
-  return { sent, alerts: lines.length };
+  return { sent, alerts: lines.length, done };
 }
 
 /** Later runs on the same day only pick up companies an earlier run didn't finish. */
@@ -420,8 +447,8 @@ export async function runDaily(db: Db, mail: Mailer = sendEmail, now = new Date(
       // Read now, not in the list above: settings may have changed while the run was busy.
       const [co] = await db.select().from(company).where(eq(company.id, id));
       if (!co) continue;
-      const r = await runCompanyDay(db, co, mail, now);
-      await db.update(company).set({ lastRunAt: now }).where(eq(company.id, id));
+      const r = await runCompanyDay(db, co, mail, now, stopAt);
+      if (r.done) await db.update(company).set({ lastRunAt: now }).where(eq(company.id, id));
       result.companies++;
       result.sent += r.sent;
       result.alerts += r.alerts;

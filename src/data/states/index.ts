@@ -11,6 +11,7 @@ import MA from "./MA.json";
 import MD from "./MD.json";
 import ME from "./ME.json";
 import MI from "./MI.json";
+import MN from "./MN.json";
 import MO from "./MO.json";
 import MS from "./MS.json";
 import ND from "./ND.json";
@@ -31,4 +32,4 @@ import WI from "./WI.json";
 import WV from "./WV.json";
 import WY from "./WY.json";
 
-export const stateRules = [AK, AL, AR, AZ, CA, KY, LA, MA, MD, ME, MI, MO, MS, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY] as StateRule[];
+export const stateRules = [AK, AL, AR, AZ, CA, KY, LA, MA, MD, ME, MI, MN, MO, MS, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY] as StateRule[];

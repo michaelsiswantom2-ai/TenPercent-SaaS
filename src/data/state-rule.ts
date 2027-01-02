@@ -52,14 +52,14 @@ export const stateRuleSchema = z.object({
   bondClaim: deadline,
   /** Early notices a sub must already have sent to have lien or bond rights. */
   preliminaryNotice: z.string(),
-  sources: z
-    .array(z.object({ url: z.url(), title: z.string(), supports: z.string() }))
-    .min(1),
+  /** Only pages someone read. Empty = nobody has looked this state up yet, so it gets no public guide. */
+  sources: z.array(z.object({ url: z.url(), title: z.string(), supports: z.string() })),
   /** high = statute text read; medium = consistent secondary sources; low = thin or conflicting. */
   confidence: z.enum(["high", "medium", "low"]),
   /** What a construction attorney should check first. */
   openQuestions: z.array(z.string()),
   asOf: z.iso.date(),
-});
+})
+  .refine((r) => r.sources.length > 0 || r.confidence === "low", "A rule without sources must be low confidence");
 
 export type StateRule = z.infer<typeof stateRuleSchema>;

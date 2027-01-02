@@ -306,7 +306,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
               <p className="note warn small">
                 {rule.confidence === "low" && "We haven't confirmed this state's rules. "}
                 This is our reading of the rules, not legal advice. Confirm every deadline with a construction attorney.{" "}
-                <Link href={`/guides/${stateSlug(rule)}`}>See the {rule.name} rules and sources</Link>
+                {rule.sources.length > 0 && <Link href={`/guides/${stateSlug(rule)}`}>See the {rule.name} rules and sources</Link>}
               </p>
             )}
             <details className={s.fold} open={!job.completedOn}>

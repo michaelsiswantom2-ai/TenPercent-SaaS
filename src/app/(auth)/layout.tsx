@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Brand } from "@/ui/brand";
 
+/** Never built ahead of time: builds run without secrets. */
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { robots: { index: false } };
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {

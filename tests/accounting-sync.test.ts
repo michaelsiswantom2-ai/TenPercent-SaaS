@@ -16,7 +16,9 @@ import {
   recountProject,
 } from "@/server/accounting/sync";
 import { AccountingAuthError, type AccountingConnector, type NeutralInvoice } from "@/server/accounting/types";
+import { parseCsv } from "@/domain/csv";
 import { reconcileJob } from "@/server/chase";
+import { importRows } from "@/server/import";
 import { seedCompany, seedJob, testDb } from "./db";
 
 const T0 = new Date("2026-10-01T12:00:00Z");
@@ -281,6 +283,20 @@ describe("sync", () => {
     await db.delete(schema.release);
     await recountProject(db, co.id, projectId);
     expect((await money()).releases.map((r) => [r.source, r.amountCents])).toEqual([["quickbooks", 50_000]]);
+  });
+
+  test("a payment brought in from a file and from the books counts once, right away", async () => {
+    const { db, co, books, sync, match, money } = await setup();
+    books.invoices = [invoice("1"), releaseInvoice("2", 50_000)];
+    await sync();
+    const projectId = await match();
+    expect((await money()).releases).toMatchObject([{ source: "quickbooks", amountCents: 50_000 }]);
+    const [job] = await db.select().from(schema.project).where(eq(schema.project.id, projectId));
+    const [gc] = await db.select().from(schema.contractor).where(eq(schema.contractor.id, job.contractorId));
+    const { rows } = parseCsv(`GC,Job,State,Invoice,Retainage held,Retainage received\n${gc.name},${job.name},${job.state},F1,10,500\n`);
+    expect(rows).toHaveLength(1);
+    await importRows(db, co, rows);
+    expect((await money()).releases.map((r) => [r.source, r.amountCents])).toEqual([["csv", 50_000]]);
   });
 
   test("an invoice already entered by hand is not counted twice", async () => {

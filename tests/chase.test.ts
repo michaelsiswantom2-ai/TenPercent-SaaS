@@ -233,6 +233,35 @@ describe("the daily run", () => {
     expect(on).toHaveLength(10);
     expect(on).not.toContain("Job 11");
     expect(outbox[0].text).toContain("Job 10, Job 11");
+    outbox = [];
+    await runCompanyDay(db, co, mail, day("2026-09-03"));
+    expect(outbox.some((e) => e.text.includes("CHASE STOPPED"))).toBe(false);
+  });
+
+  test("says when a message is stuck, and a digest that failed goes out in the next run", async () => {
+    await seedJob(db, co.id);
+    await runDaily(db, mail, day("2026-09-02"));
+    await db.update(chaseMessage).set({ status: "unknown" });
+    outbox = [];
+    reply = { ok: false, retry: false, unknown: true, error: "down" };
+    await runDaily(db, mail, new Date("2026-09-03T15:00:00Z"));
+    reply = { ok: true, id: "re_9" };
+    await runDaily(db, mail, new Date("2026-09-03T16:00:00Z"));
+    await runDaily(db, mail, new Date("2026-09-03T17:00:00Z"));
+    expect(outbox).toHaveLength(2);
+    expect(outbox[1].text).toContain("CHECK THIS ONE");
+    expect(outbox[0].idempotencyKey).not.toBe(outbox[1].idempotencyKey);
+  });
+
+  test("out of time: sending stops, warnings still go out, and the next run finishes", async () => {
+    await seedJob(db, co.id);
+    await runCompanyDay(db, co, mail, day("2026-09-02"));
+    await db.update(chaseMessage).set({ status: "approved" });
+    outbox = [];
+    expect(await runCompanyDay(db, co, mail, day("2026-11-02"), 0)).toMatchObject({ sent: 0, done: false });
+    expect(outbox).toHaveLength(1);
+    expect(outbox[0].text).toContain("DEADLINE");
+    expect(await runCompanyDay(db, co, mail, day("2026-11-02"))).toMatchObject({ sent: 1, done: true });
   });
 
   test("a second run the same day only does what the first left", async () => {

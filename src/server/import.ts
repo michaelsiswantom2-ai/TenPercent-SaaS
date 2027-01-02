@@ -5,6 +5,7 @@ import type { Db } from "@/db";
 import { company, contractor, project, release, retainageItem, type Company } from "@/db/schema";
 import type { ImportRow } from "@/domain/csv";
 import { todayIn } from "@/lib/dates";
+import { recountProject } from "./accounting/sync";
 import { addDefaultCloseout, dropTypedTotal } from "./contractors";
 import { reconcileJob } from "./chase";
 import { logActivity } from "./jobs";
@@ -41,7 +42,7 @@ export async function importRows(db: Db, co: Company, rows: ImportRow[]): Promis
 
   await db.transaction(async (tx) => {
     // Two imports at once would each create the same jobs; make the second wait.
-    await tx.select({ id: company.id }).from(company).where(eq(company.id, co.id)).for("update");
+    await tx.select({ id: company.id }).from(company).where(eq(company.id, co.id)).for("no key update");
 
     const gcs = new Map((await tx.select().from(contractor).where(eq(contractor.companyId, co.id))).map((g) => [norm(g.name), g]));
     const jobs = new Map(
@@ -185,6 +186,8 @@ export async function importRows(db: Db, co: Company, rows: ImportRow[]): Promis
     }
 
     for (const projectId of itemised) await dropTypedTotal(tx, co.id, projectId);
+    // QuickBooks may hold the same invoices and payments; count them against what the file brought.
+    for (const projectId of new Set([...itemised, ...changed])) await recountProject(tx, co.id, projectId);
     for (const projectId of new Set([...added, ...changed])) {
       await logActivity(tx, co.id, projectId, added.has(projectId) ? "Added from an imported file" : "Updated from an imported file");
     }

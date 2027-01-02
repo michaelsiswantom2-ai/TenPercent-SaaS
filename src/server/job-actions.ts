@@ -127,6 +127,11 @@ export async function saveDates(projectId: string, _: FormState, data: FormData)
   if (input.data.completedOn && input.data.completedOn > todayIn(co.timezone)) {
     return { error: FUTURE_FINISH };
   }
+  // Deadlines can run from these too. Only the contract's release date may be ahead.
+  const { substantialCompletionOn, finalCompletionOn, gcPaidOn } = input.data;
+  if ([substantialCompletionOn, finalCompletionOn, gcPaidOn].some((d) => d && d > todayIn(co.timezone))) {
+    return { error: "Only enter dates for things that have already happened. The release date in your subcontract can be in the future." };
+  }
   await db.update(project).set(input.data).where(mine(co, projectId));
   await reconcileJob(db, co, projectId, { redraft: true });
   revalidatePath(path(projectId));
@@ -149,6 +154,7 @@ export async function addInvoice(projectId: string, _: FormState, data: FormData
   await db
     .insert(retainageItem)
     .values({ ...rest, billedCents: billed, retainedCents: retained, companyId: co.id, projectId });
+  await recountProject(db, co.id, projectId);
   await reconcileJob(db, co, projectId, { redraft: true });
   revalidatePath(path(projectId));
   return { ok: "Invoice added." };
@@ -159,6 +165,7 @@ export async function deleteInvoice(projectId: string, itemId: string): Promise<
   await db
     .delete(retainageItem)
     .where(and(eq(retainageItem.id, itemId), eq(retainageItem.projectId, projectId), eq(retainageItem.companyId, co.id)));
+  await recountProject(db, co.id, projectId);
   await reconcileJob(db, co, projectId, { redraft: true });
   revalidatePath(path(projectId));
   return null;

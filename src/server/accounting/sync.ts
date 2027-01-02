@@ -373,7 +373,7 @@ const invoiceNumberKey = (n: string | null) => n?.trim().toLowerCase() || null;
 /**
  * Copies the synced invoices of every accounting job matched to the same project
  * as this one into the project's retainage and releases. Rows typed or imported
- * by hand are never touched, only counted.
+ * by hand are never touched, only counted. Run inside a transaction.
  */
 export async function applyJob(db: Db, companyId: string, externalJobId: string) {
   const [job] = await db
@@ -383,6 +383,8 @@ export async function applyJob(db: Db, companyId: string, externalJobId: string)
   if (!job?.projectId) return;
   const projectId = job.projectId;
   const source = job.provider;
+  // So a payment typed during a sync is counted by whichever of the two comes second.
+  await db.select({ id: project.id }).from(project).where(eq(project.id, projectId)).for("no key update");
 
   const invoices: ExternalInvoice[] = (
     await db
@@ -468,12 +470,14 @@ export async function applyJob(db: Db, companyId: string, externalJobId: string)
 
 /** Re-counts the books against payments typed by hand. Call after adding or removing one. */
 export async function recountProject(db: Db, companyId: string, projectId: string) {
-  const [job] = await db
-    .select({ id: externalJob.id })
-    .from(externalJob)
-    .where(and(eq(externalJob.companyId, companyId), eq(externalJob.projectId, projectId)))
-    .limit(1);
-  if (job) await applyJob(db, companyId, job.id);
+  await db.transaction(async (tx) => {
+    const [job] = await tx
+      .select({ id: externalJob.id })
+      .from(externalJob)
+      .where(and(eq(externalJob.companyId, companyId), eq(externalJob.projectId, projectId)))
+      .limit(1);
+    if (job) await applyJob(tx, companyId, job.id);
+  });
 }
 
 /* ---------- Matching ---------- */

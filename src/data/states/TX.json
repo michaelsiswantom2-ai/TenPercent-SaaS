@@ -3,59 +3,64 @@
   "name": "Texas",
   "private": {
     "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
+    "capNote": "No cap on what a prime may hold from a sub was confirmed. Private law requires the OWNER to reserve retainage (about 10%) until 30 days after completion.",
     "releaseDays": null,
     "releaseTrigger": null,
-    "releaseNote": "Not researched.",
+    "releaseNote": "Levelset: owner retainage appears releasable about 30 days after completion. No sub release date confirmed.",
     "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "interestNote": "No late-payment rate confirmed.",
+    "citations": [
+      "Tex. Prop. Code ch. 53, subch. E"
+    ]
   },
   "public": {
-    "capPercent": null,
-    "capNote": "Not researched. Do not read this as 'no cap'.",
+    "capPercent": 10,
+    "capNote": "Up to 10% on contracts under $5 million, 5% at $5 million or more (dams 10%). A prime may not hold a higher percentage from a sub than the public entity holds from the prime.",
     "releaseDays": null,
     "releaseTrigger": null,
-    "releaseNote": "Not researched.",
+    "releaseNote": "Entity may not keep withholding after the prime completes its work, with limited exceptions. No sub release period confirmed.",
     "interestAnnualPercent": null,
-    "interestNote": "Not researched.",
-    "citations": []
+    "interestNote": "No fixed late-payment rate confirmed.",
+    "citations": [
+      "Tex. Gov't Code ch. 2252, subch. B"
+    ]
   },
   "lien": {
-    "days": null,
+    "days": 2,
     "months": null,
-    "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "trigger": "project_completion",
+    "note": "RETAINAGE lien: file by the 15th day of the 3rd month after the month the original contract is completed, terminated or abandoned (2 months used, to be early). Other unpaid amounts: 15th day of the 4th month after your last month of work. Notices are also required.",
+    "citations": [
+      "Tex. Prop. Code \u00a7 53.052(b), (d)"
+    ]
   },
   "bondClaim": {
     "days": null,
     "months": null,
     "trigger": null,
-    "note": "Not researched. A deadline does exist or may exist; do not rely on this app for it.",
-    "citations": []
+    "note": "Not verified. Texas public bond claims have short monthly notice deadlines (Gov't Code \u00a7 2253.041); read it now and do not rely on this app.",
+    "citations": [
+      "Tex. Gov't Code \u00a7 2253.041"
+    ]
   },
-  "preliminaryNotice": "Not researched. Preliminary notices may be required.",
+  "preliminaryNotice": "Texas requires written notices from subs to preserve lien claims, including a separate retainage notice (Prop. Code ch. 53). Their deadlines were not verified here.",
   "sources": [
     {
-      "url": "https://www.levelset.com/tools/lien-and-notice-deadline-chart-for-subcontractors/",
-      "title": "Levelset lien deadline chart (not read)",
-      "supports": "Nothing yet; starting point for research"
+      "url": "https://texas.public.law/statutes/tex._prop._code_section_53.052",
+      "title": "Tex. Prop. Code \u00a7 53.052",
+      "supports": "Lien affidavit deadlines, including retainage"
     },
     {
-      "url": "https://www.levelset.com/tools/bond-claim-and-notice-deadline-chart-for-subcontractors/",
-      "title": "Levelset bond claim chart (not read)",
-      "supports": "Nothing yet; starting point for research"
-    },
-    {
-      "url": "https://www.seyfarth.com/dir_docs/brochure/seyfarth-shaw-50-state-lien-guide-2025-final.pdf",
-      "title": "Seyfarth 50-state lien guide 2025 (not read)",
-      "supports": "Nothing yet; starting point for research"
+      "url": "https://www.levelset.com/?p=29145",
+      "title": "Levelset Texas retainage FAQ",
+      "supports": "Owner retainage; public caps by contract size"
     }
   ],
   "confidence": "low",
   "openQuestions": [
-    "This state has NOT been researched: the web-fetch budget ran out. All fields are placeholders."
+    "Payment bond notice deadline (Gov't Code \u00a7 2253.041, and retainage notice rules) must be verified.",
+    "Pre-lien notice deadlines (Prop. Code \u00a7\u00a7 53.056, 53.057) must be verified.",
+    "Private prompt payment timing and interest (Prop. Code ch. 28) must be verified."
   ],
   "asOf": "2027-01-02"
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { allStateRules, stateSlug } from "@/data/states";
+import { guideStates, stateSlug } from "@/data/states";
 import styles from "../prose.module.css";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesPage() {
-  const rules = allStateRules();
+  const rules = guideStates();
   return (
     <div className={`narrow stack ${styles.prose}`}>
       <h1>Retainage guides for subcontractors</h1>

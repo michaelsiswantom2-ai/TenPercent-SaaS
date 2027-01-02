@@ -36,26 +36,10 @@
     "citations": []
   },
   "preliminaryNotice": "Not researched. Preliminary notices may be required.",
-  "sources": [
-    {
-      "url": "https://www.levelset.com/tools/lien-and-notice-deadline-chart-for-subcontractors/",
-      "title": "Levelset lien deadline chart (not read)",
-      "supports": "Nothing yet; starting point for research"
-    },
-    {
-      "url": "https://www.levelset.com/tools/bond-claim-and-notice-deadline-chart-for-subcontractors/",
-      "title": "Levelset bond claim chart (not read)",
-      "supports": "Nothing yet; starting point for research"
-    },
-    {
-      "url": "https://www.seyfarth.com/dir_docs/brochure/seyfarth-shaw-50-state-lien-guide-2025-final.pdf",
-      "title": "Seyfarth 50-state lien guide 2025 (not read)",
-      "supports": "Nothing yet; starting point for research"
-    }
-  ],
+  "sources": [],
   "confidence": "low",
   "openQuestions": [
-    "This state has NOT been researched: the web-fetch budget ran out. All fields are placeholders."
+    "Not researched yet. Every field is empty."
   ],
   "asOf": "2027-01-02"
 }

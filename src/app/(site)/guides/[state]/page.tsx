@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { StateRule } from "@/data/state-rule";
-import { allStateRules, getStateBySlug, stateSlug } from "@/data/states";
+import { guideStates, getStateBySlug, stateSlug } from "@/data/states";
 import { TRIAL_DAYS } from "@/domain/plans";
 import { formatDate } from "@/lib/dates";
 import styles from "../../prose.module.css";
@@ -13,7 +13,7 @@ type Props = { params: Promise<{ state: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return allStateRules().map((r) => ({ state: stateSlug(r) }));
+  return guideStates().map((r) => ({ state: stateSlug(r) }));
 }
 
 const title = (rule: StateRule) => `${rule.name} retainage rules for subcontractors`;

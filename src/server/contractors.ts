@@ -53,5 +53,6 @@ export async function dropTypedTotal(db: Db, companyId: string, projectId: strin
   }
 }
 
-/** Row lock on the company, for checks that must not race. Run inside a transaction. */
-export const lockCompany = (companyId: string) => sql`select 1 from ${company} where ${company.id} = ${companyId} for update`;
+/** Row lock on the company, for checks that must not race. Run inside a transaction.
+ * "No key", so it doesn't wait on a job that is adding rows for this company while we wait on that job. */
+export const lockCompany = (companyId: string) => sql`select 1 from ${company} where ${company.id} = ${companyId} for no key update`;

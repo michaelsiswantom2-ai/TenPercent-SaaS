@@ -414,6 +414,8 @@ export const accountingConnection = pgTable(
     /** Set while a sync runs; stale locks expire. */
     lockedAt: at("locked_at"),
     lastSyncAt: at("last_sync_at"),
+    /** Last try, worked or not, so one that keeps failing goes to the back of the line. */
+    lastAttemptAt: at("last_attempt_at"),
     lastError: text("last_error"),
     createdAt: createdAt(),
   },

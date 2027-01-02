@@ -2,6 +2,7 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
+import { eq } from "drizzle-orm";
 import { nextCookies } from "better-auth/next-js";
 import { magicLink } from "better-auth/plugins/magic-link";
 import { getDb } from "@/db";
@@ -26,12 +27,16 @@ function create() {
         storeToken: "hashed",
         sendMagicLink: async ({ email, url }) => {
           // Better Auth only limits by IP. This protects the person being emailed and our sending domain.
-          const full = await takeSlot(getDb(), [
+          const db = getDb();
+          const [known] = await db.select({ id: schema.user.id }).from(schema.user).where(eq(schema.user.email, email));
+          // The shared limit is for new addresses only, so filling it can't lock customers out.
+          const newcomers = { bucket: "signin-new", max: 300, hours: 1 };
+          const full = await takeSlot(db, [
             { bucket: `signin:${emailHash(email)}`, max: 5, hours: 1 },
-            { bucket: "signin", max: 500, hours: 1 },
+            ...(known ? [] : [newcomers]),
           ]);
           if (full) {
-            if (full.bucket === "signin") console.error("Sign-in emails reached the hourly limit for everyone");
+            if (full === newcomers) console.error("Sign-in emails to new addresses reached the hourly limit");
             throw new APIError("TOO_MANY_REQUESTS", { message: "Too many sign-in emails" });
           }
           const link = `${e.APP_URL}/sign-in/confirm${new URL(url).search}`;

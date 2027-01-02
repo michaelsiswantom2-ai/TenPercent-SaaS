@@ -5,6 +5,8 @@ import { Brand } from "@/ui/brand";
 import { AppNav } from "./nav";
 import Link from "next/link";
 
+/** Never built ahead of time: every page is one company's data, and builds run without secrets. */
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { robots: { index: false } };
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
